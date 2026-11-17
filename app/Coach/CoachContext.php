@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Coach;
 
+use App\Interpretation\Aside;
 use App\Limitations\ExerciseLoads;
 use App\Models\ActivityLog;
 use App\Models\CoachTurn;
@@ -13,13 +14,18 @@ use App\Models\User;
 use App\Models\WaitingMessage;
 use App\Profile\ProfileFacts;
 use App\Services\Exercises\ExerciseLine;
+use Carbon\CarbonImmutable;
+use Illuminate\Support\Collection;
 
 /**
- * The living context the coach answers from: what plain code computed
- * (ProfileFacts), the written profile notes, the person's own recent
- * messages with the exercises saved from each (sets and loads, worded as
- * their receipts were), their stated limitations with how each is going and what loads
- * it, and the last few questions they asked with the answers given.
+ * The living context the coach answers from: today (what was logged, what
+ * was said about a limitation, what they said they would do today), what
+ * plain code computed (ProfileFacts), the written profile notes, the
+ * person's own recent messages with the exercises saved from each (sets and
+ * loads, worded as their receipts were) and what they said beside the sets,
+ * their stated limitations with how each is going and what loads it, and
+ * the last few exchanges, each plan marked with whether it was logged
+ * afterwards.
  *
  * Everything here is either a stored fact or the person's own words. The
  * model gets nothing else, so it cannot "remember" what it was never told.
@@ -38,7 +44,7 @@ final readonly class CoachContext
         unset($facts['limitations']);
 
         return new self([
-            'today' => today()->toDateString(),
+            'today' => self::today($user),
             'facts' => $facts,
             'profile_notes' => array_column($user->profileVersions()->first()?->notes ?? [], 'text'),
             'limitations' => self::limitations($user),
@@ -46,6 +52,48 @@ final readonly class CoachContext
             'recent_exchanges' => self::recentTurns($user),
             'messages_not_handled_yet' => self::waitingMessages($user),
         ]);
+    }
+
+    /**
+     * The day so far: what was logged, what they said about a limitation,
+     * and what they said on an earlier day they would do today.
+     *
+     * @return array<string, mixed>
+     */
+    private static function today(User $user): array
+    {
+        $today = CarbonImmutable::today();
+        $lines = app(ExerciseLine::class);
+        $logs = $user->activityLogs()->with(['exerciseEntries', 'limitationUpdate'])->whereDate('logged_on', $today)->oldest()->get();
+
+        return [
+            'date' => $today->toDateString(),
+            'logged' => $logs->reject(static fn (ActivityLog $log): bool => $log->limitationUpdate !== null)
+                ->flatMap(static fn (ActivityLog $log): array => $log->exerciseEntries->isEmpty() ? [$log->summary] : $lines->forAll($log->exerciseEntries->sortBy('sort_order')))
+                ->values()->all(),
+            'said_about_limitations' => $logs->filter(static fn (ActivityLog $log): bool => $log->limitationUpdate !== null)
+                ->map(static fn (ActivityLog $log): string => $log->limitationUpdate->note)
+                ->values()->all(),
+            'planned' => self::plannedFor($user, $today),
+        ];
+    }
+
+    /**
+     * What they said, on an earlier day, they would do on this one: "you said
+     * bench 85 today" (an intention aside with this day on it).
+     *
+     * @return list<array{said_on: string, plan: string}>
+     */
+    private static function plannedFor(User $user, CarbonImmutable $day): array
+    {
+        return $user->activityLogs()->whereNotNull('aside')->where('logged_on', '<', $day->toDateString())
+            ->where('logged_on', '>=', $day->subDays((int) config('coach.context.planned_days'))->toDateString())
+            ->get()
+            ->flatMap(static fn (ActivityLog $log): array => array_map(
+                static fn (Aside $aside): array => ['said_on' => $log->logged_on->toDateString(), 'plan' => $aside->said],
+                array_values(array_filter($log->asides(), static fn (Aside $aside): bool => $aside->isFor($day))),
+            ))
+            ->values()->all();
     }
 
     /**
@@ -116,13 +164,14 @@ final readonly class CoachContext
     {
         $chars = (int) config('coach.context.message_chars');
 
-        return [
+        return array_filter([
             'date' => $log->logged_on->toDateString(),
             'kind' => $log->log_type->value,
             'message' => mb_strimwidth($log->raw_message, 0, $chars, '…'),
             'saved_as' => mb_strimwidth($log->summary, 0, $chars, '…'),
             'exercises' => $lines->forAll($log->exerciseEntries->sortBy('sort_order')),
-        ];
+            'also_said' => array_map(static fn (Aside $aside): string => $aside->kind->value.': '.$aside->said, $log->asides()),
+        ], static fn (mixed $value): bool => $value !== []);
     }
 
     /**
@@ -141,33 +190,56 @@ final readonly class CoachContext
     /**
      * The last few exchanges within the window, oldest first so they read as
      * a conversation. A morning message and a comment on a log are the
-     * coach's own words, never something they asked.
+     * coach's own words, never something they asked. A plan says whether it
+     * was logged afterwards.
      *
      * @return list<array<string, string>>
      */
     private static function recentTurns(User $user): array
     {
-        return $user->coachTurns()
+        $turns = $user->coachTurns()
             ->where('created_at', '>=', now()->subHours((int) config('coach.context.turn_hours')))
             ->limit((int) config('coach.context.turns'))
             ->get()
-            ->reverse()
-            ->map(self::exchange(...))
-            ->values()->all();
+            ->reverse();
+        $since = $turns->first()?->created_at;
+        $logs = $since === null ? collect() : $user->activityLogs()->with('exerciseEntries')->where('created_at', '>', $since)->get();
+
+        return $turns->map(static fn (CoachTurn $turn): array => self::exchange($turn, $logs))->values()->all();
     }
 
     /**
+     * @param  Collection<int, ActivityLog>  $logsAfterTheFirstTurn
      * @return array<string, string>
      */
-    private static function exchange(CoachTurn $turn): array
+    private static function exchange(CoachTurn $turn, Collection $logsAfterTheFirstTurn): array
     {
         $chars = (int) config('coach.context.turn_chars');
         $at = $turn->created_at->format('Y-m-d H:i');
+        $answer = mb_strimwidth($turn->answer, 0, $chars, '…');
 
-        return match (true) {
-            $turn->isDaily() => ['at' => $at, 'you_wrote_first' => mb_strimwidth($turn->answer, 0, $chars, '…')],
-            $turn->isComment() => ['at' => $at, 'you_commented_on_their_log' => mb_strimwidth($turn->answer, 0, $chars, '…')],
-            default => ['at' => $at, 'they_asked' => mb_strimwidth($turn->question, 0, $chars, '…'), 'you_answered' => mb_strimwidth($turn->answer, 0, $chars, '…')],
+        $exchange = match (true) {
+            $turn->isDaily() => ['at' => $at, 'you_wrote_first' => $answer],
+            $turn->isComment() => ['at' => $at, 'you_commented_on_their_log' => $answer],
+            default => ['at' => $at, 'they_asked' => mb_strimwidth($turn->question, 0, $chars, '…'), 'you_answered' => $answer],
         };
+
+        return $exchange + array_filter(['logged_afterwards' => self::loggedAfterwards($turn, $logsAfterTheFirstTurn)]);
+    }
+
+    /**
+     * @param  Collection<int, ActivityLog>  $logs
+     */
+    private static function loggedAfterwards(CoachTurn $turn, Collection $logs): ?string
+    {
+        if ($turn->depth !== AnswerDepth::Plan->value) {
+            return null;
+        }
+
+        $names = $logs->where('created_at', '>', $turn->created_at)
+            ->flatMap(static fn (ActivityLog $log) => $log->exerciseEntries->pluck('exercise_name'))
+            ->all();
+
+        return LoggedAfterwards::verdict($turn->answer, $names);
     }
 }

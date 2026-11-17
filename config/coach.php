@@ -16,6 +16,8 @@ return [
         'turns' => 6,
         'turn_hours' => 72,
         'turn_chars' => 600,
+        // An intention with a day ("tomorrow bench 85") reaches the coach on that day when said within this many days.
+        'planned_days' => 14,
     ],
 
     // Output budget per answer depth (App\Coach\AnswerDepth).

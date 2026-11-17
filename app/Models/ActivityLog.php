@@ -112,4 +112,10 @@ final class ActivityLog extends Model
     {
         return $this->hasOne(Limitation::class);
     }
+
+    /** @return HasOne<LimitationUpdate, $this> */
+    public function limitationUpdate(): HasOne
+    {
+        return $this->hasOne(LimitationUpdate::class);
+    }
 }

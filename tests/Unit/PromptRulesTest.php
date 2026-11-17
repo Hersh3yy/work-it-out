@@ -53,6 +53,13 @@ it('makes the coach answer first, keep goals in words and never claim a save', f
         ->toContain('never send it again unchanged');
 });
 
+it('tells the coach what today, also_said and logged_afterwards are', function (): void {
+    expect(new CoachAgent(TrainerPersona::LtSurge, '{}')->instructions())
+        ->toContain('today (what they logged today')
+        ->toContain('also_said (what they said beside the sets')
+        ->toContain('A plan you gave carries logged_afterwards: yes, partly or no');
+});
+
 it('tells the coach what level, power, readiness and a goal\'s phase mean, and never to number an unmeasured quality', function (): void {
     expect(new CoachAgent(TrainerPersona::Shen, '{}')->instructions())
         ->toContain('level is training history and only grows')
