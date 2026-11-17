@@ -18,7 +18,8 @@ use App\Services\Ai\AiCall;
 
 /**
  * One coach message, in this person's coach's voice, over everything the
- * coach may know, shaped by the caller's named rules, kept as a coach turn.
+ * coach may know, checked by the depth's named rules and the caller's,
+ * kept as a coach turn.
  * Shared by a question they asked, the morning message the coach writes
  * first and the comment on a log.
  */
@@ -38,7 +39,7 @@ final readonly class TakeCoachTurn
         $persona = $user->trainer_persona ?? TrainerPersona::LtSurge;
         $answer = $this->ai->run($user, CoachAgent::class, fn (): string => $this->advisor->answer($context, $persona, $prompt, $depth));
 
-        foreach ($rules as $rule) {
+        foreach ([...$depth->rules(), ...$rules] as $rule) {
             $answer = $rule->apply($answer);
         }
 

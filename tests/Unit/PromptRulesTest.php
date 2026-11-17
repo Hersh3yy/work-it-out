@@ -7,6 +7,7 @@ use App\Ai\Agents\CoachAgent;
 use App\Ai\Agents\LimitationAgent;
 use App\Ai\Agents\ProfileAgent;
 use App\Ai\Agents\SmartLogAgent;
+use App\Coach\AnswerDepth;
 use App\Enums\TrainerPersona;
 use Laravel\Ai\Attributes\TopP;
 
@@ -50,7 +51,7 @@ it('makes the coach answer first, keep goals in words and never claim a save', f
         ->toContain('never with "Understood."')
         ->toContain('Goals are not only facts.main_goal')
         ->toContain('Never say it was saved when CONTEXT does not show it')
-        ->toContain('never send it again unchanged');
+        ->toContain('is never sent again unchanged');
 });
 
 it('tells the coach what today, also_said and logged_afterwards are', function (): void {
@@ -58,6 +59,16 @@ it('tells the coach what today, also_said and logged_afterwards are', function (
         ->toContain('today (what they logged today')
         ->toContain('also_said (what they said beside the sets')
         ->toContain('A plan you gave carries logged_afterwards: yes, partly or no');
+});
+
+it('makes every plan new, reacts to what was just logged, and keeps the limitation line for when it matters', function (): void {
+    expect(new CoachAgent(TrainerPersona::LtSurge, '{}')->instructions())
+        ->toContain('Its first line reacts to what was just said or logged')
+        ->toContain('Each plan is new. Never copy a previous answer')
+        ->toContain('A plan with logged_afterwards "no" or "partly"')
+        ->toContain('Otherwise not a word about what is off the table')
+        ->and(AnswerDepth::Plan->instruction())->toContain('Line 1: what today is for', 'Line 2: "Warm-up: "', '"1. Exercise sets x reps @ kg"', 'Last line: one ask')
+        ->and(TrainerPersona::LtSurge->voice())->not->toContain('Off the table');
 });
 
 it('tells the coach what level, power, readiness and a goal\'s phase mean, and never to number an unmeasured quality', function (): void {
