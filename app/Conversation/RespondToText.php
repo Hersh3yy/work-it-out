@@ -75,7 +75,7 @@ final readonly class RespondToText
             $lines[] = $this->checkIn->next($user);
         }
 
-        return $this->thenTheCoach($user, $text, implode("\n\n", array_filter($lines)));
+        return $this->thenTheCoach($user, $text, implode("\n\n", array_filter($lines)), $result->log->asksTheCoach());
     }
 
     private function goalLine(User $user, Interpretation $interpretation, ActivityLog $log): ?string
@@ -94,10 +94,12 @@ final readonly class RespondToText
     /**
      * Runs after something was saved, so a coach outage here must not throw:
      * the kept-message retry would replay the whole text and save it twice.
+     * The message asks the coach by its words (AsksTheCoach) or because the
+     * reader found a question beside the sets.
      */
-    private function thenTheCoach(User $user, string $text, string $reply): string
+    private function thenTheCoach(User $user, string $text, string $reply, bool $readerFoundAQuestion = false): string
     {
-        if (! AsksTheCoach::in($text)) {
+        if (! $readerFoundAQuestion && ! AsksTheCoach::in($text)) {
             return $reply;
         }
 

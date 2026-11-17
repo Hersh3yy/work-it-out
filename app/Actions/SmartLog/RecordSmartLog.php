@@ -47,6 +47,7 @@ final readonly class RecordSmartLog
                 'raw_message' => $message,
                 'summary' => $summary,
                 'questions' => ($parsed['questions'] ?? []) ?: null,
+                'aside' => ($parsed['aside'] ?? []) ?: null,
                 'logged_on' => $loggedOn->toDateString(),
             ]);
 

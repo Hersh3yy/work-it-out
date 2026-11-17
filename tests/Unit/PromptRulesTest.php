@@ -38,6 +38,13 @@ it('tells the log reader every way a workout is texted, and to leave the sums to
         ->toContain('"3 more sets of bench press 70" is Bench Press sets 3 weight 70 with the reps left empty');
 });
 
+it('tells the log reader to keep the rest of the message as a typed aside', function (): void {
+    expect(new SmartLogAgent('2026-11-17')->instructions())
+        ->toContain('aside: everything in the message that is not a set')
+        ->toContain('"intention" is what they plan to do, with day as YYYY-MM-DD')
+        ->toContain('in the second person where it is about them');
+});
+
 it('makes the coach answer first, keep goals in words and never claim a save', function (): void {
     expect(new CoachAgent(TrainerPersona::LtSurge, '{}')->instructions())
         ->toContain('never with "Understood."')

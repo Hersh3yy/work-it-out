@@ -8,6 +8,7 @@ use App\Ai\Agents\SmartLogAgent;
 use App\Contracts\Ai\SmartLogParser;
 use App\Enums\LogType;
 use App\Exceptions\AiUnavailable;
+use App\Interpretation\Aside;
 use App\Models\User;
 
 /**
@@ -75,6 +76,7 @@ final readonly class SdkSmartLogParser implements SmartLogParser
                 self::question(...),
                 is_array($raw['questions'] ?? null) ? $raw['questions'] : [],
             ))), 0, 1),
+            'aside' => Aside::toArrays(Aside::fromPayload($raw['aside'] ?? null)),
         ];
     }
 

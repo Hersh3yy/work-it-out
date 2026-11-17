@@ -10,7 +10,9 @@ use App\Models\ExerciseEntry;
 use App\Services\Exercises\ExerciseLine;
 
 /**
- * Plain-text chat replies: the receipt for a log and one line per entry.
+ * Plain-text chat replies: the receipt for a log (what was saved, what was
+ * read beside the sets, what it trained, the one open question) and one
+ * line per entry.
  */
 final readonly class ReplyComposer
 {
@@ -28,6 +30,8 @@ final readonly class ReplyComposer
                 : 'Noted: '.$log->summary,
             default => 'Noted: '.$log->summary,
         }];
+
+        $lines = [...$lines, ...AsideLine::forAll($log->asides())];
 
         if ($log->log_type === LogType::Workout) {
             $lines[] = ExerciseLine::trained($result->entries);

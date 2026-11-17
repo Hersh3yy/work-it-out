@@ -6,6 +6,8 @@ namespace App\Models;
 
 use App\Enums\LogSource;
 use App\Enums\LogType;
+use App\Interpretation\Aside;
+use App\Interpretation\AsideKind;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
@@ -31,6 +33,7 @@ use Illuminate\Support\Carbon;
  * @property string|null $loggable_type
  * @property string|null $loggable_id
  * @property list<array{field: string, question: string}>|null $questions
+ * @property list<array<string, mixed>>|null $aside what they said beside the sets (App\Interpretation\Aside)
  * @property Carbon $logged_on
  */
 #[Fillable([
@@ -42,6 +45,7 @@ use Illuminate\Support\Carbon;
     'loggable_type',
     'loggable_id',
     'questions',
+    'aside',
     'logged_on',
 ])]
 final class ActivityLog extends Model
@@ -54,8 +58,23 @@ final class ActivityLog extends Model
             'source' => LogSource::class,
             'log_type' => LogType::class,
             'questions' => 'array',
+            'aside' => 'array',
             'logged_on' => 'date',
         ];
+    }
+
+    /**
+     * @return list<Aside>
+     */
+    public function asides(): array
+    {
+        return Aside::fromPayload($this->aside);
+    }
+
+    /** The message asked the coach something beside the sets. */
+    public function asksTheCoach(): bool
+    {
+        return array_any($this->asides(), static fn (Aside $aside): bool => $aside->kind === AsideKind::Question);
     }
 
     /** @return BelongsTo<User, $this> */

@@ -7,6 +7,7 @@ namespace App\Ai\Agents;
 use App\Ai\Agents\Concerns\ReasonsAsItsJobSays;
 use App\Ai\AiJob;
 use App\Enums\LogType;
+use App\Interpretation\AsideKind;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Laravel\Ai\Attributes\Temperature;
 use Laravel\Ai\Contracts\Agent;
@@ -23,7 +24,9 @@ use Laravel\Ai\Promptable;
  * no guesses, no arithmetic: pounds, miles, plates per side and a pace are
  * passed on as said and converted in PHP (app/Interpretation/Rules). Every
  * number the app shows is computed in PHP from these facts (PLAN.md
- * section 4, 2026-10-04).
+ * section 4, 2026-10-04). The rest of the message (a past load, a reason,
+ * a plan for another day, a feeling, a question) comes back typed as aside,
+ * so nothing the person said is dropped on the floor.
  *
  * Nothing about the user is sent; the message alone is enough to parse.
  */
@@ -77,6 +80,7 @@ Rules:
 - On an assisted machine (assisted pull-up, assisted dip, "30kg assist") the kg is help, not load: assisted true with weight_kg the help (45) and the name "Assisted Pull-up". No record and no volume come from it.
 - Something done without a number that is not a sport (stretching, rehab, mobility, a warm-up, "a light attempt") is not an exercise: put it in workout_notes in their words.
 - A goal or a plan said in the same message ("want 2 pull-ups by Sunday", "maybe rows next", "next week I want 40kg x 3") goes into workout_notes in their words; it is never an exercise. A message that is only a goal or a plan is log_type "general".
+- aside: everything in the message that is not a set, a load, a time or a distance, as short typed items, so nothing they said is lost. kind: "history" is a past load or ability ("I pulled 140 before my back went"); "reason" is why they did it this way ("light, for the hinge"); "intention" is what they plan to do, with day as YYYY-MM-DD when they name one ("Thursday", "tomorrow", "next week" is null); "feeling" is how it went or feels ("heavy for me", "felt great"); "question" is something they ask the coach ("what else, two things?", "suggest"). said: that part in a few words, their numbers kept, in the second person where it is about them ("you pulled 140 before your back went", "light, for the hinge", "Thursday: press, one set of 50 kg"). exercise: the exercise it is about when it is about one, named as in exercises, else null. A plain log ("bench 3x8 80") has an empty aside; a goal or plan still also goes into workout_notes.
 - A message that only adds to or answers an earlier one ("3 more sets of bench 70", "one more set at 85", "5 reps each set") is read on its own: "3 more sets of bench press 70" is Bench Press sets 3 weight 70 with the reps left empty, so the app asks; a bare "5 reps each set" has no exercise and is "general".
 
 Examples (message, then the important fields):
@@ -94,6 +98,7 @@ Examples (message, then the important fields):
 - "deadlift 3x5 140 rpe 8" -> workout; Deadlift sets 3 reps 5 weight 140 rpe 8.
 - "bench 3x8 185 lb" -> workout; Bench Press sets 3 reps 8 weight_lb 185 weight_kg null.
 - "squat 5x5 20 a side" -> workout; Squat sets 5 reps 5 per_side_kg 20 weight_kg null.
+- "row 4x10 at 40, deadlift 60 (I pulled 140 before my back went, so this is light, for the hinge). Thursday I'll do press, one set of 50. What else, two things?" -> workout; Row sets 4 reps 10 weight 40; Deadlift sets null reps null weight 60; questions: one asking the deadlift sets; aside: history "you pulled 140 before your back went" exercise "Deadlift"; reason "light, for the hinge" exercise "Deadlift"; intention "Thursday: press, one set of 50 kg" day that Thursday's date; question "what else, two things?".
 
 - questions: when a value an entry needs is missing, add one item with the field (for example "exercises.1.weight_kg") and one short question ("What weight for the incline press?"). A weighted lift needs sets, reps and weight; a bodyweight or timed exercise needs no weight; cardio needs a time or a distance; an interval needs no time. At most one question; pick the most important. Empty when nothing is missing.
 INSTRUCTIONS;
@@ -136,6 +141,13 @@ INSTRUCTIONS;
             'question' => $schema->string()->required(),
         ]);
 
+        $asideItem = $schema->object([
+            'kind' => $schema->string()->enum(AsideKind::values())->required(),
+            'said' => $schema->string()->required(),
+            'exercise' => $schema->string()->nullable(),
+            'day' => $schema->string()->description('YYYY-MM-DD when an intention names a day')->nullable(),
+        ]);
+
         return [
             'log_type' => $schema->string()
                 ->enum(LogType::values())
@@ -158,6 +170,7 @@ INSTRUCTIONS;
             'weight_kg_stat' => $schema->number()->nullable(),
 
             'questions' => $schema->array()->items($questionItem)->required(),
+            'aside' => $schema->array()->items($asideItem)->required(),
         ];
     }
 }
