@@ -140,8 +140,8 @@ final readonly class CoachContext
 
     /**
      * The last few exchanges within the window, oldest first so they read as
-     * a conversation. A morning message is the coach's own words, never
-     * something they asked.
+     * a conversation. A morning message and a comment on a log are the
+     * coach's own words, never something they asked.
      *
      * @return list<array<string, string>>
      */
@@ -164,8 +164,10 @@ final readonly class CoachContext
         $chars = (int) config('coach.context.turn_chars');
         $at = $turn->created_at->format('Y-m-d H:i');
 
-        return $turn->isDaily()
-            ? ['at' => $at, 'you_wrote_first' => mb_strimwidth($turn->answer, 0, $chars, '…')]
-            : ['at' => $at, 'they_asked' => mb_strimwidth($turn->question, 0, $chars, '…'), 'you_answered' => mb_strimwidth($turn->answer, 0, $chars, '…')];
+        return match (true) {
+            $turn->isDaily() => ['at' => $at, 'you_wrote_first' => mb_strimwidth($turn->answer, 0, $chars, '…')],
+            $turn->isComment() => ['at' => $at, 'you_commented_on_their_log' => mb_strimwidth($turn->answer, 0, $chars, '…')],
+            default => ['at' => $at, 'they_asked' => mb_strimwidth($turn->question, 0, $chars, '…'), 'you_answered' => mb_strimwidth($turn->answer, 0, $chars, '…')],
+        };
     }
 }

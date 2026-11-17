@@ -59,8 +59,9 @@ it('gives the coach what was logged today and the last exchange', function (): v
     expect($context['recent_logs'][0]['message'])->toBe('lat pulldown 3x10 50')
         ->and($context['recent_logs'][0]['date'])->toBe(today()->toDateString())
         ->and($context['recent_logs'][0]['exercises'])->toBe(['Lat Pulldown 3x10 @ 50 kg'])
-        ->and($context['recent_exchanges'])->toHaveCount(1)
-        ->and($context['recent_exchanges'][0]['they_asked'])->toBe('make a plan for 40 min');
+        ->and($context['recent_exchanges'])->toHaveCount(2)
+        ->and($context['recent_exchanges'][0])->toHaveKey('you_commented_on_their_log')
+        ->and($context['recent_exchanges'][1]['they_asked'])->toBe('make a plan for 40 min');
 });
 
 it('caps coach questions per day without touching logging', function (): void {

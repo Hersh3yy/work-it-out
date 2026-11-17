@@ -29,7 +29,7 @@ it('notes an injury, asks where exactly, and stores the answer', function (): vo
 
     $reply = $chat->handle(telegramText('i hurt my back and need to go slow for 2 weeks'));
 
-    expect($reply)->toBe("Noted, I'll keep that in mind. Where exactly? 1) lower back 2) upper back 3) other")
+    expect($reply)->toStartWith("Noted, I'll keep that in mind. Where exactly? 1) lower back 2) upper back 3) other")
         ->and($logParser->calls)->toBe([]);
     $limitation = $user->limitations()->first();
     expect($limitation->body_area)->toBeNull()
@@ -61,7 +61,7 @@ it('notes a clear area straight away', function (): void {
     fakeLimitationParser(FakeLimitationParser::knee());
 
     expect(app(HandleInboundMessage::class)->handle(telegramText('my left knee hurts a bit when I squat')))
-        ->toBe("Noted: knee: left knee hurts when squatting.\n\n".RedFlagScreen::QUESTION);
+        ->toStartWith("Noted: knee: left knee hurts when squatting.\n\n".RedFlagScreen::QUESTION);
     $this->assertDatabaseHas('limitations', ['body_area' => 'knee', 'severity' => 'mild', 'expected_until' => null]);
 });
 

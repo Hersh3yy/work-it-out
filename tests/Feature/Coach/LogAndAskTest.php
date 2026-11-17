@@ -44,14 +44,17 @@ it('answers the question inside a goal message after noting it', function (): vo
         ->and($coach->calls)->toHaveCount(1);
 });
 
-it('leaves a plain log without a coach answer', function (): void {
+it('gives a plain log a comment, not an answer', function (): void {
     linkedUser();
     classifierSays(MessageKind::Workout);
     fakeSmartLogParser();
     $coach = fakeCoach();
 
-    expect(app(HandleInboundMessage::class)->handle(telegramText('bench 3x8 80')))->not->toContain('Chest-supported')
-        ->and($coach->calls)->toBe([]);
+    app(HandleInboundMessage::class)->handle(telegramText('bench 3x8 80'));
+
+    expect($coach->calls)->toHaveCount(1)
+        ->and($coach->calls[0]['question'])->not->toBe('bench 3x8 80');
+    $this->assertDatabaseHas('coach_turns', ['kind' => 'comment']);
 });
 
 it('keeps the log and says the coach is busy when only the coach is down', function (): void {

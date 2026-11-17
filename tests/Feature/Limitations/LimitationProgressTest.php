@@ -71,7 +71,7 @@ it('records how an active limitation is going instead of a second injury', funct
 
     $reply = app(HandleInboundMessage::class)->handle(telegramText('back pain is still at least 70% of yesterday'));
 
-    expect($reply)->toBe('Noted for your lower back, day 9. Say /better when it has healed.')
+    expect($reply)->toStartWith('Noted for your lower back, day 9. Say /better when it has healed.')
         ->and($user->limitations()->count())->toBe(1)
         ->and($back->updates()->first()->note)->toBe('back pain is still at least 70% of yesterday');
     $this->assertDatabaseHas('activity_logs', ['user_id' => $user->id, 'summary' => 'Update on lower back: back pain is still at least 70% of yesterday']);

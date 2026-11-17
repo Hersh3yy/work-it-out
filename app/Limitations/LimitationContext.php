@@ -68,9 +68,6 @@ final readonly class LimitationContext
     /** The question the coach's last answer ended with, when recent. */
     private static function lastCoachQuestion(User $user): ?string
     {
-        $turn = $user->coachTurns()->where('created_at', '>=', now()->subDays(self::COACH_QUESTION_DAYS))->first();
-        $lastLine = $turn === null ? '' : trim((string) last(array_filter(preg_split('/\n+/', $turn->answer) ?: [])));
-
-        return str_ends_with($lastLine, '?') ? $lastLine : null;
+        return $user->coachTurns()->where('created_at', '>=', now()->subDays(self::COACH_QUESTION_DAYS))->first()?->ask();
     }
 }

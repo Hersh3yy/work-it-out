@@ -55,7 +55,8 @@ it('stores what was said beside the sets, typed, and words it back in the receip
         ->and($log->aside)->toHaveCount(3)
         ->and($log->asides()[0]->kind)->toBe(AsideKind::History)
         ->and($log->asides()[2]->day?->toDateString())->toBe(today()->addDay()->toDateString())
-        ->and($coach->calls)->toBe([]);
+        ->and($coach->calls)->toHaveCount(1)
+        ->and($coach->calls[0]['question'])->toContain('They just sent a log');
 });
 
 it('sends the message to the coach when the reader found a question in it, without a question word', function (): void {
@@ -79,7 +80,7 @@ it('leaves a plain log without an aside line', function (): void {
     fakeSmartLogParser();
 
     expect(app(HandleInboundMessage::class)->handle(telegramText('bench 3x5 100')))
-        ->toBe("Logged: Bench Press 3x5 @ 100 kg\nTrained: strength");
+        ->toStartWith("Logged: Bench Press 3x5 @ 100 kg\nTrained: strength\n\n");
     expect(User::query()->first()->activityLogs()->first()->aside)->toBeNull();
 });
 

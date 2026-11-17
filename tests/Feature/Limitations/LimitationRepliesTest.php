@@ -31,7 +31,7 @@ it('reads a short reply after the coach asked as an update to the back', functio
 
     $reply = app(HandleInboundMessage::class)->handle(telegramText('98%'));
 
-    expect($reply)->toBe('Noted for your lower back, day 7. Say /better when it has healed.')
+    expect($reply)->toStartWith('Noted for your lower back, day 7. Say /better when it has healed.')
         ->and($back->updates()->count())->toBe(1)
         ->and($back->updates()->first()->note)->toBe('98%')
         ->and($reader->contexts[0]['active'][0]['area'])->toBe('lower back')

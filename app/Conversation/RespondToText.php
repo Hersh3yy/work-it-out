@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Conversation;
 
 use App\Actions\Coach\AnswerCoachQuestion;
+use App\Actions\Coach\CommentOnLog;
 use App\Actions\Goals\RecordGoal;
 use App\Actions\SmartLog\RecordSmartLog;
 use App\Channels\ReplyComposer;
@@ -24,7 +25,8 @@ use App\Profile\ProfileCheckIn;
  * limitation and a coach question, and this acts on it. A message can do
  * two things at once: log a workout and say how the back is, or log and
  * ask ("bench 3x5 70, what next?"); then the receipt comes first and the
- * coach answers the same message after it. Used by the chat front desk and,
+ * coach answers the same message after it. A message that logs and asks
+ * nothing gets the coach's comment after the receipt. Used by the chat front desk and,
  * when the AI was down, by the job that retries a kept message, so both
  * take exactly the same path.
  */
@@ -40,6 +42,7 @@ final readonly class RespondToText
         private ProfileCheckIn $checkIn,
         private LimitationConversation $limitations,
         private AnswerCoachQuestion $coach,
+        private CommentOnLog $comments,
         private RecordGoal $goals,
     ) {}
 
@@ -51,7 +54,7 @@ final readonly class RespondToText
         $interpretation = $this->interpreter->interpret($user, $text);
 
         if ($interpretation->isLimitation()) {
-            return $this->thenTheCoach($user, $text, $this->limitations->reply($user, $text, $interpretation->limitation, $source));
+            return $this->thenTheCoach($user, $text, $this->limitations->reply($user, $text, $interpretation->limitation, $source), null);
         }
 
         if ($interpretation->isCoachQuestion() || ($interpretation->isNotUnderstood() && $this->coach->isTalkingWith($user))) {
@@ -75,7 +78,7 @@ final readonly class RespondToText
             $lines[] = $this->checkIn->next($user);
         }
 
-        return $this->thenTheCoach($user, $text, implode("\n\n", array_filter($lines)), $result->log->asksTheCoach());
+        return $this->thenTheCoach($user, $text, implode("\n\n", array_filter($lines)), $result->log);
     }
 
     private function goalLine(User $user, Interpretation $interpretation, ActivityLog $log): ?string
@@ -92,15 +95,17 @@ final readonly class RespondToText
     }
 
     /**
-     * Runs after something was saved, so a coach outage here must not throw:
+     * The coach's turn after something was saved: an answer when the message
+     * asks (by its words, AsksTheCoach, or because the reader found a question
+     * beside the sets), else a comment. A coach outage here must not throw:
      * the kept-message retry would replay the whole text and save it twice.
-     * The message asks the coach by its words (AsksTheCoach) or because the
-     * reader found a question beside the sets.
      */
-    private function thenTheCoach(User $user, string $text, string $reply, bool $readerFoundAQuestion = false): string
+    private function thenTheCoach(User $user, string $text, string $reply, ?ActivityLog $log): string
     {
-        if (! $readerFoundAQuestion && ! AsksTheCoach::in($text)) {
-            return $reply;
+        if (! AsksTheCoach::in($text) && $log?->asksTheCoach() !== true) {
+            $comment = $this->comments->handle($user, $text, $reply, $log);
+
+            return $comment === null ? $reply : $reply."\n\n".$comment;
         }
 
         try {

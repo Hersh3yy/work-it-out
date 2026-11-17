@@ -14,8 +14,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 
 /**
- * One coach message: an answer to their question, or the morning message the
- * coach wrote first. Conversation, not facts.
+ * One coach message: an answer to their question, the morning message the
+ * coach wrote first, or a comment on a log. Conversation, not facts.
  *
  * @property int $id
  * @property int $user_id
@@ -44,6 +44,19 @@ final class CoachTurn extends Model
     public function isDaily(): bool
     {
         return $this->kind === CoachTurnKind::Daily;
+    }
+
+    public function isComment(): bool
+    {
+        return $this->kind === CoachTurnKind::Comment;
+    }
+
+    /** The question this message ended with, if it ended with one. */
+    public function ask(): ?string
+    {
+        $lastLine = trim((string) last(array_filter(preg_split('/\n+/', $this->answer) ?: [], static fn (string $line): bool => trim($line) !== '')));
+
+        return str_ends_with($lastLine, '?') ? $lastLine : null;
     }
 
     /** @param  Builder<self>  $query */

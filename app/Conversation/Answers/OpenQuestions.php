@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Conversation\Answers;
 
+use App\Enums\CoachTurnKind;
 use App\Models\ActivityLog;
 use App\Models\User;
 use Carbon\CarbonInterface;
@@ -34,8 +35,9 @@ final readonly class OpenQuestions
         return $open->kind->closesWhenTheCoachSpeaks() && $this->coachSpokeSince($user, $open->log->updated_at);
     }
 
+    /** A comment on the log that asked never closes its question: it asked nothing of its own. */
     private function coachSpokeSince(User $user, CarbonInterface $askedAt): bool
     {
-        return $user->coachTurns()->where('created_at', '>', $askedAt)->exists();
+        return $user->coachTurns()->where('created_at', '>', $askedAt)->whereNot('kind', CoachTurnKind::Comment)->exists();
     }
 }
