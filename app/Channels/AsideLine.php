@@ -6,6 +6,7 @@ namespace App\Channels;
 
 use App\Interpretation\Aside;
 use App\Interpretation\AsideKind;
+use App\Services\Exercises\ExerciseAliases;
 
 /**
  * The receipt's lines for what was said beside the sets, so the person
@@ -62,9 +63,19 @@ final class AsideLine
             return $said;
         }
 
-        return $aside->day === null
-            ? 'planned: '.lcfirst($said)
-            : self::dayWord($aside).': '.lcfirst((string) preg_replace(self::LEADING_DAY, '', $said));
+        $plan = self::namingItsExercise($aside, lcfirst($aside->day === null ? $said : (string) preg_replace(self::LEADING_DAY, '', $said)));
+
+        return $aside->day === null ? 'planned: '.$plan : self::dayWord($aside).': '.$plan;
+    }
+
+    /** "1 set of 85 kg" about the bench press reads "Bench Press, 1 set of 85 kg". */
+    private static function namingItsExercise(Aside $aside, string $plan): string
+    {
+        if ($aside->exercise === null || str_contains(ExerciseAliases::key($plan), ExerciseAliases::key($aside->exercise))) {
+            return $plan;
+        }
+
+        return $aside->exercise.', '.$plan;
     }
 
     /** "tomorrow (Wed 18 Nov)", "Thu 20 Nov"; the day as they said it when it is tomorrow. */

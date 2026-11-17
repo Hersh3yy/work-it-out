@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Ai\Agents\SmartLogAgent;
 use App\Ai\SdkSmartLogParser;
+use App\Channels\AsideLine;
 use App\Channels\HandleInboundMessage;
 use App\Contracts\Ai\SmartLogParser;
 use App\Enums\MessageKind;
@@ -105,6 +106,18 @@ it('keeps the reader\'s aside items with a known kind and drops the rest, at mos
         ->and($aside[0])->toBe(['kind' => 'reason', 'said' => 'light, for mobility', 'exercise' => 'Squat', 'day' => null])
         ->and($aside[1]['day'])->toBeNull()
         ->and($aside[2]['day'])->toBe('2026-11-19');
+});
+
+it('names the exercise an intention is about when its words do not', function (): void {
+    $lines = AsideLine::forAll(Aside::fromPayload([
+        ['kind' => 'intention', 'said' => 'tomorrow you will try 1 set of 85 kg', 'exercise' => 'Bench Press', 'day' => today()->addDays(3)->toDateString()],
+        ['kind' => 'intention', 'said' => 'bench press, 1 set of 85 kg', 'exercise' => 'Bench Press', 'day' => null],
+    ]));
+
+    expect($lines)->toBe([
+        today()->addDays(3)->format('D j M').': Bench Press, you will try 1 set of 85 kg.',
+        'Planned: bench press, 1 set of 85 kg.',
+    ]);
 });
 
 it('knows which intention is for a given day', function (): void {
