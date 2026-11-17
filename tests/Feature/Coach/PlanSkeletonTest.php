@@ -27,17 +27,33 @@ it('lets a plan with its skeleton through without a word in the log', function (
 
 it('logs what a plan is missing and sends it anyway', function (): void {
     Log::spy();
-    $plan = "1. Seated Cable Row 3x10 @ 30 kg\n2. Incline treadmill walk 8 min\nHow is the back?\nAnd the knee?";
+    $plan = "1. Seated Cable Row 3x10 @ 30 kg\n2. Preacher Curl 4x3 @ 37 kg\n3. Incline treadmill walk 8 min\nHow is the back?\nAnd the knee?";
 
     expect(new PlanHasItsSkeleton()->apply($plan))->toBe($plan);
-    Log::shouldHaveReceived('notice')->once()->with('Coach plan missed its skeleton', ['missing' => ['first line saying what today is for', 'warm-up line', 'at most one question'], 'lines' => 4]);
+    Log::shouldHaveReceived('notice')->once()->with('Coach plan missed its skeleton', ['missing' => ['first line saying what today is for', 'warm-up line', 'at most one question'], 'lines' => 5]);
+});
+
+it('asks nothing of a rest day or a single weight beyond one question', function (): void {
+    Log::spy();
+    $rule = new PlanHasItsSkeleton;
+
+    $rule->apply("Rest day after yesterday's pull. Walk 20 minutes.\nWhat is your body weight today?");
+    $rule->apply('Bench: 82.5 kg for 3x5, two in the tank.');
+    Log::shouldNotHaveReceived('notice');
+});
+
+it('still holds a rest day to one question', function (): void {
+    Log::spy();
+
+    new PlanHasItsSkeleton()->apply("Rest day.\nHow is the back?\nAnd sleep?");
+    Log::shouldHaveReceived('notice')->once()->with('Coach plan missed its skeleton', ['missing' => ['at most one question'], 'lines' => 3]);
 });
 
 it('checks every plan the coach gives, not a quick tip', function (): void {
     Log::spy();
     linkedUser();
     classifierSays(MessageKind::CoachQuestion);
-    fakeCoach(new FakeCoachAdvisor('Off the table: squat. Seated cable row 3x10 at 30 kg.'));
+    fakeCoach(new FakeCoachAdvisor("Off the table: squat.\nToday: seated cable row 3x10 at 30 kg.\nThen preacher curl 4x3 at 37 kg.\nCardio: incline walk 8 min."));
     $chat = app(HandleInboundMessage::class);
 
     $chat->handle(telegramText('30 min, 3 things, go'));
