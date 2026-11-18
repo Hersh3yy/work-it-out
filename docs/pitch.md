@@ -34,7 +34,7 @@ Live for one person (Hiren) since 18 October 2026. The first outside testers are
 | The game's foundation in plain words: three energies, six qualities each with a level, a power and today's readiness, one exercise catalogue, daily snapshots | on master since 17 November |
 | Goals with a date: "rave on 13 December" is saved and its date asked when missing; /goals shows build or taper and how ready each demanded quality is | on master since 17 November |
 | The coach, the morning message and the app read the qualities and goals; the receipt says what a workout trained | on master since 17 November |
-| A conversation, not a form: the reader keeps everything said beside the sets (a past load, a reason, a plan for another day, a feeling, a question) and the receipt says it back; every log gets the coach's comment or one question back; plans are new each time and start from what was just logged | built 18 November on branch `conversation`, waits for Hiren's look |
+| A conversation, not a form: the reader keeps everything said beside the sets (a past load, a reason, a plan for another day, a feeling, a question) and the receipt says it back; every log gets the coach's comment or one question back; plans are new each time and start from what was just logged | on master since 18 November, not yet deployed |
 | The world on top: names, art, the roster and battle screens | designed, waits for the creative session |
 
 Measured: 570 automated tests on the newest branch, none of which call a model; about 4.5 seconds for a log with the coach's comment, about 2.3 for a question, on the EU model; about 2 cents per log with its comment, about $2.30 a month per person at two logs, two questions and a morning message a day.
@@ -52,7 +52,7 @@ Measured: 570 automated tests on the newest branch, none of which call a model; 
 
 | Date | What changed in the pitch |
 |---|---|
-| 2026-11-18 | A conversation, not a form: the reader keeps the rest of the message, every log gets a comment or one question back, plans are new each time and react to the day. Measured on the EU model: about 2 cents per log, $2.30 a month. On a branch until Hiren has seen the before and after. |
+| 2026-11-18 | A conversation, not a form: the reader keeps the rest of the message, every log gets a comment or one question back, plans are new each time and react to the day. Measured on the EU model: about 2 cents per log, $2.30 a month. Merged to master on Hiren's go after the before and after. |
 | 2026-11-17 | Next phase set by Hiren: all in on the game (brainstorm first), Garmin as the start, other activities and a better conversation; a free and two paid tiers come only after it impresses him. |
 | 2026-11-17 | Everything up to now is on master: MVP week 1, every workout form, the game's foundation, `user:delete` and a privacy notice. Production moves to Mistral once Hiren sets the variables. |
 | 2026-11-16 | Phase 2 built on branches and pushed: qualities with level, power and readiness, one exercise catalogue, dated goals with build or taper, the receipt and morning message naming what was trained; parsing of every common workout form. Power and mobility unscored until a test exists. |
