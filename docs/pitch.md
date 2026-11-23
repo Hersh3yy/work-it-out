@@ -41,8 +41,8 @@ Measured: 570 automated tests on the newest branch, none of which call a model; 
 
 ## What comes next
 
-1. Phase 3, all in on the game (brainstormed first, as a duo): the world on top of the foundation, names and art from the creative session, roster and battle screens in the app, promotions, the Sunday chronicle, talent points.
-2. Garmin as the start of it: the vívo's sleep, resting heart rate and activities pulled nightly through Garmin's free personal API into Root (recovery) and Current (endurance), so HP has last night's sleep in it.
+1. Phase 3, all in on the game, brainstormed as a duo and written up in `docs/game-direction-2026-11-17.md`: the creature is the movement (squat, hinge, push, pull, carry, run, hold) with the body parts underneath for HP; Level is the lifetime high-water mark of Power on a standards ladder; the home screen is the roster with today on top; a battle resolves into a verdict for an event and a result that moves power for a test; one talent point a week picks which energy leads the next block. Six of these went to a stakeholder room as a short deck; the room's answers, the starting roster, the coach split and the names and art are open.
+2. Part 1 starts now, small and testable: topic cards the coach picks up (the squat's form, legs, the big three; running's pacing) tested with zero AI calls, and the watch: Garmin's sleep, resting heart rate and runs pulled nightly through the free personal API into Root (recovery) and Current (endurance), with a 28 day resting heart rate baseline, so HP has last night in it. The roster screens follow the moment names exist.
 3. Other activities (padel, cycling, swimming, climbing, yoga, walks) with their qualities, and a better conversation: a coach that keeps a thread over days and answers from the person's own numbers.
 4. Still from the foundation: measures for power and mobility; plans toward a goal computed in code; the first two testers.
 5. Phase 4, once Feetness knocks Hiren's own socks off: a free tier and two paid tiers.
@@ -52,6 +52,7 @@ Measured: 570 automated tests on the newest branch, none of which call a model; 
 
 | Date | What changed in the pitch |
 |---|---|
+| 2026-11-23 | The game direction decided as a duo: the movement is the creature, Level is the high-water mark of Power, HP gets body parts and the watch, a verdict or a result per battle, one talent point a week, topic cards for the coach. Part 1 is topic cards and the watch; the roster waits for names. Six questions sent to the stakeholder room. |
 | 2026-11-18 | A conversation, not a form: the reader keeps the rest of the message, every log gets a comment or one question back, plans are new each time and react to the day. Measured on the EU model: about 2 cents per log, $2.30 a month. Merged to master on Hiren's go after the before and after. |
 | 2026-11-17 | Next phase set by Hiren: all in on the game (brainstorm first), Garmin as the start, other activities and a better conversation; a free and two paid tiers come only after it impresses him. |
 | 2026-11-17 | Everything up to now is on master: MVP week 1, every workout form, the game's foundation, `user:delete` and a privacy notice. Production moves to Mistral once Hiren sets the variables. |
