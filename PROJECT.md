@@ -285,6 +285,12 @@ Weekend cut (minimum to log from the phone, laptop running, no deploy): M0, M1, 
 
 <!-- Newest first. One entry per working session. Terse, factual, honest. Append only. -->
 
+### 2026-11-23 (night) — audit of the first Mistral week; sprint 24 to 30 Nov
+- Read-only audit of production (`c26b0bc`, deploy 160 of 17 Nov) from 17 Nov 16:00 to 23 Nov 22:00: 15 replies (9 messages, 6 morning messages), 1 right, 6 partly, 8 wrong; 33 Mistral Medium EU calls, none failed, no kept message, no failed job, no application log line; 24 cents for the week, $1.17 a month at that rate. Report in `storage/app/audit/audit-2026-11-23.md` with the rows beside it (gitignored).
+- New misses no branch covers: the morning message closed with the same limitation question six days running against its own brief; the reader dropped a lift's work sets when a warm-up set came first (and one of two loads of an accessory); "5m 3sec 0.57km" became 500 m in 3 minutes and the correction became a second run; a cable load "per side" was doubled; "Nearest goal" is invented because `goals` has never held a row in production. The rest is what the unpushed conversation thread addresses.
+- Server: no backup schedule, 8000/6001/6002 still open, `PermitRootLogin yes`; the Telegram poller logs a long-poll failure about once an hour, no message lost.
+- Sprint 24 to 30 Nov in ClickUp 123kjkdr0q2 (Push first, Hiren, Code one thread each, App), linked from 123kjkdqcqb. `game-direction` (one docs commit from the brainstorm) fast-forwarded into master; master is 10 commits ahead of origin, not pushed. No app code changed this session.
+
 ### 2026-11-23 — game direction decided, on `game-direction`
 - The phase 3 brainstorm written up in `docs/game-direction-2026-11-17.md`: the movement is the creature with body parts underneath for HP, Level is the lifetime high-water mark of Power, battles resolve into a verdict (events) or a result that moves power (tests), one talent point a week, topic cards the coach picks up, the watch first. Open: the room's six answers (deck in Downloads), the starting roster, what "endurance" means in Hiren's coach split, game words vs plain, the chronicle's shape. Pitch updated; ClickUp 123kjkdqjvm and 123kjkdqjvn commented. Docs only, not pushed.
 
