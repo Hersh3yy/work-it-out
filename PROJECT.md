@@ -285,6 +285,9 @@ Weekend cut (minimum to log from the phone, laptop running, no deploy): M0, M1, 
 
 <!-- Newest first. One entry per working session. Terse, factual, honest. Append only. -->
 
+### 2026-11-24 — today's messages audited on Hiren's ask ("not the happiest")
+- Addendum in `storage/app/audit/audit-2026-11-23.md`: 7 replies, 1 right, 4 partly, 1 wrong; 13 calls, none failed, 7.9 cents; prompt caching confirmed on back-to-back coach questions. The morning message denied Monday's logged session and asked the back question for the seventh day; a run saved right still got "what was the pace" (the invented `pace_seconds_per_km` field, second day running) and his answer in words closed nothing; a question plan handed back the doubled cable load of 20 Nov. Evidence added to the sprint items run-time-distance and corrections (ClickUp 123kjkdr0q2). New, prompt-level, not in the sprint: an asked plan ignores readiness 40; the bench never steps up after three completed 5x5 at 80.
+
 ### 2026-11-23 (night) — audit of the first Mistral week; sprint 24 to 30 Nov
 - Read-only audit of production (`c26b0bc`, deploy 160 of 17 Nov) from 17 Nov 16:00 to 23 Nov 22:00: 15 replies (9 messages, 6 morning messages), 1 right, 6 partly, 8 wrong; 33 Mistral Medium EU calls, none failed, no kept message, no failed job, no application log line; 24 cents for the week, $1.17 a month at that rate. Report in `storage/app/audit/audit-2026-11-23.md` with the rows beside it (gitignored).
 - New misses no branch covers: the morning message closed with the same limitation question six days running against its own brief; the reader dropped a lift's work sets when a warm-up set came first (and one of two loads of an accessory); "5m 3sec 0.57km" became 500 m in 3 minutes and the correction became a second run; a cable load "per side" was doubled; "Nearest goal" is invented because `goals` has never held a row in production. The rest is what the unpushed conversation thread addresses.
