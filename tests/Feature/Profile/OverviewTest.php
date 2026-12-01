@@ -40,3 +40,28 @@ it('pages the message history and keeps users apart', function (): void {
         ->assertJsonCount(1, 'data')
         ->assertJsonPath('data.0.entries.0.exercise_name', 'Bench Press');
 });
+
+it('breaks the week volume down by session and exercise, summing to the week total', function (): void {
+    $this->travelTo(now()->startOfWeek()->addDays(3)->setTime(12, 0));
+    $user = User::factory()->create();
+    app(RecordSmartLog::class)->handle($user, 'squats and rows', workoutFacts([
+        ['exercise_name' => 'Squat', 'sets' => 5, 'reps' => 5, 'weight_kg' => 80.0],
+        ['exercise_name' => 'Dumbbell Row', 'sets' => 5, 'reps' => 5, 'weight_kg' => 34.0],
+    ], ['logged_on' => today()->subDays(2)->toDateString()]));
+    app(RecordSmartLog::class)->handle($user, 'bench', workoutFacts([
+        ['exercise_name' => 'Bench Press', 'sets' => 5, 'reps' => 5, 'weight_kg' => 80.0],
+    ]));
+    app(RecordSmartLog::class)->handle($user, 'last week', workoutFacts([
+        ['exercise_name' => 'Deadlift', 'sets' => 1, 'reps' => 5, 'weight_kg' => 100.0],
+    ], ['logged_on' => today()->subDays(7)->toDateString()]));
+
+    $this->actingAs($user, 'sanctum')->getJson('/api/me/overview')
+        ->assertOk()
+        ->assertJsonPath('week_volume.total_kg', 4850)
+        ->assertJsonPath('facts.this_week.volume_kg', 4850)
+        ->assertJsonCount(2, 'week_volume.sessions')
+        ->assertJsonPath('week_volume.sessions.0.date', today()->subDays(2)->toDateString())
+        ->assertJsonPath('week_volume.sessions.0.total_kg', 2850)
+        ->assertJsonPath('week_volume.sessions.0.exercises.1', ['name' => 'Dumbbell Row', 'volume_kg' => 850])
+        ->assertJsonPath('week_volume.sessions.1.exercises.0', ['name' => 'Bench Press', 'volume_kg' => 2000]);
+});

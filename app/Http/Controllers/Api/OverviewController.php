@@ -11,6 +11,7 @@ use App\Http\Resources\LimitationResource;
 use App\Http\Resources\UserResource;
 use App\Models\User;
 use App\Profile\ProfileFacts;
+use App\Profile\WeekVolume;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -34,6 +35,7 @@ final class OverviewController extends Controller
             'facts' => array_diff_key($facts, array_flip(['qualities', 'goals'])),
             'qualities' => $facts['qualities'],
             'goals' => $facts['goals'],
+            'week_volume' => WeekVolume::for($user),
             'notes' => [
                 'updated_at' => $version?->created_at?->toIso8601String(),
                 'kind' => $version?->kind,
