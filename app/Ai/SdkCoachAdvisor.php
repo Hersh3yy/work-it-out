@@ -7,8 +7,8 @@ namespace App\Ai;
 use App\Ai\Agents\CoachAgent;
 use App\Coach\AnswerDepth;
 use App\Coach\CoachContext;
+use App\Coach\Voices\CoachVoice;
 use App\Contracts\Ai\CoachAdvisor;
-use App\Enums\TrainerPersona;
 use App\Exceptions\AiUnavailable;
 
 /**
@@ -23,9 +23,9 @@ final class SdkCoachAdvisor implements CoachAdvisor
     /** Telegram's limit is 4096 characters; leave room. */
     private const int MAX_CHARS = 3500;
 
-    public function answer(CoachContext $context, TrainerPersona $persona, string $question, AnswerDepth $depth): string
+    public function answer(CoachContext $context, CoachVoice $voice, string $question, AnswerDepth $depth): string
     {
-        $agent = new CoachAgent($persona, $context->toJson(), $depth);
+        $agent = new CoachAgent($voice, $context->toJson(), $depth);
         $answer = trim(ModelChain::ask(AiJob::Coach, function (?string $provider, ?string $model) use ($agent, $question): string {
             $this->usedModel = $model;
 

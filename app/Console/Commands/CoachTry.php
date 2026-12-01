@@ -8,7 +8,7 @@ use App\Ai\AiJob;
 use App\Ai\CoachTrial;
 use App\Ai\CoachTrialAnswer;
 use App\Coach\CoachContext;
-use App\Enums\TrainerPersona;
+use App\Enums\CoachTurnKind;
 use App\Models\User;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
@@ -45,11 +45,10 @@ final class CoachTry extends Command
         Event::forget(AgentFailed::class);
 
         $context = CoachContext::for($user);
-        $persona = $user->trainer_persona ?? TrainerPersona::LtSurge;
 
         foreach ($models as $spec) {
             [$provider, $model] = self::split((string) $spec);
-            $this->show($trial->ask($context, $persona, (string) $this->argument('question'), $provider, $model));
+            $this->show($trial->ask($context, CoachTurnKind::Asked->voice(), (string) $this->argument('question'), $provider, $model));
         }
 
         return self::SUCCESS;

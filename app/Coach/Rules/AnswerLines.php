@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Coach\Rules;
 
+use App\Coach\Voices\MorningHuddle;
+use App\Enums\TrainerPersona;
+
 /**
  * The lines and sentences of a coach answer, for the rules that cut what
  * the model was not supposed to write. A line the cut leaves empty goes;
@@ -44,7 +47,29 @@ final class AnswerLines
             return $line;
         }
 
-        return implode(' ', array_filter(self::sentences($line), static fn (string $sentence): bool => ! $matches($sentence)));
+        [$speaker, $said] = self::speakerAndWords($line);
+        $kept = implode(' ', array_filter(self::sentences($said), static fn (string $sentence): bool => ! $matches($sentence)));
+
+        return $kept === '' ? '' : $speaker.$kept;
+    }
+
+    /**
+     * A huddle line "Shen: ..." keeps its coach's name in front of whatever
+     * survives the cut, and goes whole when nothing does.
+     *
+     * @return array{0: string, 1: string}
+     */
+    private static function speakerAndWords(string $line): array
+    {
+        foreach (TrainerPersona::cases() as $coach) {
+            $speaker = sprintf(MorningHuddle::LINE, $coach->label());
+
+            if (str_starts_with(trim($line), $speaker)) {
+                return [$speaker, mb_substr(trim($line), mb_strlen($speaker))];
+            }
+        }
+
+        return ['', $line];
     }
 
     /** "Go light. How is the back?" loses "How is the back?"; a question inside the line stays. */

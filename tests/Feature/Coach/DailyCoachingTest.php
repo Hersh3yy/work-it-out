@@ -8,6 +8,7 @@ use App\Channels\HandleInboundMessage;
 use App\Channels\Telegram\TelegramChannel;
 use App\Coach\AnswerDepth;
 use App\Coach\CoachContext;
+use App\Coach\Voices\MorningHuddle;
 use App\Coach\YesterdayLine;
 use App\Enums\CoachTurnKind;
 use App\Enums\MessageKind;
@@ -68,7 +69,7 @@ it('queues the morning message for the people whose hour it is', function (): vo
         ->and([$later->id, $unlinked->id, $silent->id, $off->id, $alreadyToday->id])->not->toContain($due->id);
 });
 
-it('sends the coach\'s morning message on every linked chat and keeps it as a daily turn', function (): void {
+it('sends the three coaches\' morning huddle, whichever coach the person picked, on every linked chat and keeps it as a daily turn', function (): void {
     $this->travelTo(now()->setTimezone('Europe/Amsterdam')->setTime(8, 0));
     $user = activeLinkedUser();
     $user->update(['trainer_persona' => TrainerPersona::Shen]);
@@ -79,7 +80,7 @@ it('sends the coach\'s morning message on every linked chat and keeps it as a da
 
     expect($message)->toStartWith(YesterdayLine::NOTHING."\nWednesday: legs")
         ->and($channel->sent)->toBe([['chat_id' => '4242', 'text' => $message]])
-        ->and($coach->calls[0]['persona'])->toBe(TrainerPersona::Shen)
+        ->and($coach->calls[0]['voice'])->toBeInstanceOf(MorningHuddle::class)
         ->and($coach->calls[0]['depth'])->toBe(AnswerDepth::Plan)
         ->and($coach->calls[0]['question'])->toContain('Morning message for '.now()->timezone('Europe/Amsterdam')->format('l'))
         ->and($coach->calls[0]['context']['recent_logs'][0]['message'])->toBe('bench');

@@ -6,8 +6,8 @@ namespace Tests\Fakes;
 
 use App\Coach\AnswerDepth;
 use App\Coach\CoachContext;
+use App\Coach\Voices\CoachVoice;
 use App\Contracts\Ai\CoachAdvisor;
-use App\Enums\TrainerPersona;
 
 /**
  * Coach for tests: a fixed answer, every call recorded with the context it
@@ -22,9 +22,9 @@ final class FakeCoachAdvisor implements CoachAdvisor
 
     public function __construct(private string $reply = '1. Chest-supported row 3x12') {}
 
-    public function answer(CoachContext $context, TrainerPersona $persona, string $question, AnswerDepth $depth): string
+    public function answer(CoachContext $context, CoachVoice $voice, string $question, AnswerDepth $depth): string
     {
-        $this->calls[] = ['context' => $context->toArray(), 'persona' => $persona, 'question' => $question, 'depth' => $depth];
+        $this->calls[] = ['context' => $context->toArray(), 'voice' => $voice, 'question' => $question, 'depth' => $depth];
 
         $this->failIfAsked();
 

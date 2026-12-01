@@ -6,7 +6,7 @@ namespace App\Contracts\Ai;
 
 use App\Coach\AnswerDepth;
 use App\Coach\CoachContext;
-use App\Enums\TrainerPersona;
+use App\Coach\Voices\CoachVoice;
 use App\Exceptions\AiUnavailable;
 
 /**
@@ -21,7 +21,7 @@ interface CoachAdvisor
     /**
      * @throws AiUnavailable
      */
-    public function answer(CoachContext $context, TrainerPersona $persona, string $question, AnswerDepth $depth): string;
+    public function answer(CoachContext $context, CoachVoice $voice, string $question, AnswerDepth $depth): string;
 
     /** The model name stored with each answer, for later comparison. */
     public function modelName(): ?string;

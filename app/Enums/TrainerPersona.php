@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Enums;
 
+use App\Coach\Voices\CoachVoice;
 use App\Fitness\Energy;
 
 /**
@@ -14,7 +15,7 @@ use App\Fitness\Energy;
  *
  * @see https://refactoring.guru/design-patterns/strategy
  */
-enum TrainerPersona: string
+enum TrainerPersona: string implements CoachVoice
 {
     /** Tough-love drill sergeant, master of the energy that lifts */
     case LtSurge = 'lt_surge';
@@ -31,6 +32,21 @@ enum TrainerPersona: string
             self::LtSurge => 'Lt. Surge',
             self::Shen => 'Shen',
             self::Latika => 'Latika',
+        };
+    }
+
+    public function introduction(): string
+    {
+        return sprintf('You are %s, a personal trainer texting with one person on Telegram.', $this->label());
+    }
+
+    /** The qualities this coach speaks for in the morning huddle, the app's own split by energy. */
+    public function speaksFor(): string
+    {
+        return match ($this) {
+            self::LtSurge => 'strength and power',
+            self::Shen => 'endurance and core',
+            self::Latika => 'mobility, recovery and their limitations',
         };
     }
 

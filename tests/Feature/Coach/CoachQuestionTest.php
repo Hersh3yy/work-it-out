@@ -6,6 +6,7 @@ use App\Actions\Conversation\KeepMessage;
 use App\Channels\HandleInboundMessage;
 use App\Coach\AnswerDepth;
 use App\Coach\CoachContext;
+use App\Coach\Voices\Guide;
 use App\Enums\BodyArea;
 use App\Enums\MessageKind;
 use App\Enums\TrainerPersona;
@@ -31,7 +32,7 @@ it('answers a coach question from the living context and saves no log', function
 
     expect($reply)->toStartWith('1. Chest-supported row')
         ->and($coach->calls)->toHaveCount(1)
-        ->and($coach->calls[0]['persona'])->toBe(TrainerPersona::Shen)
+        ->and($coach->calls[0]['voice'])->toBeInstanceOf(Guide::class)
         ->and($coach->calls[0]['question'])->toBe('30 min, 3 things, go')
         ->and($coach->calls[0]['depth'])->toBe(AnswerDepth::Plan)
         ->and($coach->calls[0]['context']['limitations'][0]['area'])->toBe('lower back')

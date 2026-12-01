@@ -10,7 +10,6 @@ use App\Coach\CoachContext;
 use App\Coach\Rules\AnswerRule;
 use App\Contracts\Ai\CoachAdvisor;
 use App\Enums\CoachTurnKind;
-use App\Enums\TrainerPersona;
 use App\Exceptions\AiUnavailable;
 use App\Models\CoachTurn;
 use App\Models\User;
@@ -36,8 +35,7 @@ final readonly class TakeCoachTurn
     public function handle(User $user, string $prompt, AnswerDepth $depth, CoachTurnKind $kind, AnswerRule ...$rules): CoachTurn
     {
         $context = CoachContext::for($user);
-        $persona = $user->trainer_persona ?? TrainerPersona::LtSurge;
-        $answer = $this->ai->run($user, CoachAgent::class, fn (): string => $this->advisor->answer($context, $persona, $prompt, $depth));
+        $answer = $this->ai->run($user, CoachAgent::class, fn (): string => $this->advisor->answer($context, $kind->voice(), $prompt, $depth));
 
         foreach ([...$depth->rules(), ...$rules] as $rule) {
             $answer = $rule->apply($answer);

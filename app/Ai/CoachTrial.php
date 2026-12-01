@@ -7,7 +7,7 @@ namespace App\Ai;
 use App\Ai\Agents\CoachAgent;
 use App\Coach\AnswerDepth;
 use App\Coach\CoachContext;
-use App\Enums\TrainerPersona;
+use App\Coach\Voices\CoachVoice;
 use Throwable;
 
 /**
@@ -17,13 +17,13 @@ use Throwable;
  */
 final readonly class CoachTrial
 {
-    public function ask(CoachContext $context, TrainerPersona $persona, string $question, ?string $provider, string $model): CoachTrialAnswer
+    public function ask(CoachContext $context, CoachVoice $voice, string $question, ?string $provider, string $model): CoachTrialAnswer
     {
         $label = ($provider ?? 'default').':'.$model;
         $started = hrtime(true);
 
         try {
-            $response = new CoachAgent($persona, $context->toJson(), AnswerDepth::for($question))
+            $response = new CoachAgent($voice, $context->toJson(), AnswerDepth::for($question))
                 ->prompt($question, provider: $provider, model: $model);
         } catch (Throwable $e) {
             return CoachTrialAnswer::failed($label, $e::class.': '.$e->getMessage(), self::msSince($started));

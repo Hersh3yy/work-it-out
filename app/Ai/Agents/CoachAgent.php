@@ -7,7 +7,7 @@ namespace App\Ai\Agents;
 use App\Ai\Agents\Concerns\ReasonsAsItsJobSays;
 use App\Ai\AiJob;
 use App\Coach\AnswerDepth;
-use App\Enums\TrainerPersona;
+use App\Coach\Voices\CoachVoice;
 use Laravel\Ai\Attributes\Temperature;
 use Laravel\Ai\Contracts\Agent;
 use Laravel\Ai\Contracts\HasProviderOptions;
@@ -15,8 +15,9 @@ use Laravel\Ai\Promptable;
 
 /**
  * Answers one question from the person's living context (CoachContext).
- * The persona sets the voice only; facts come from the context and the
- * guard rails below are the same for every persona. The depth sets the
+ * The voice (a coach, the guide, the morning huddle) sets style and shape
+ * only; facts come from the context and the guard rails below are the same
+ * for every voice. The depth sets the
  * length instruction and the output-token budget.
  */
 #[Temperature(0.4)]
@@ -26,7 +27,7 @@ final class CoachAgent implements Agent, HasProviderOptions
     use ReasonsAsItsJobSays;
 
     public function __construct(
-        private readonly TrainerPersona $persona,
+        private readonly CoachVoice $voice,
         private readonly string $context,
         private readonly AnswerDepth $depth = AnswerDepth::Quick,
     ) {}
@@ -49,13 +50,13 @@ final class CoachAgent implements Agent, HasProviderOptions
 
     public function instructions(): string
     {
-        $name = $this->persona->label();
-        $voice = $this->persona->voice();
+        $introduction = $this->voice->introduction();
+        $voice = $this->voice->voice();
         $today = today()->toDateString();
         $length = $this->depth->instruction();
 
         return <<<INSTRUCTIONS
-You are {$name}, a personal trainer texting with one person on Telegram.
+{$introduction}
 
 YOUR VOICE (style only; it never changes facts or the rules below):
 {$voice}
