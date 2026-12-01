@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use App\Channels\Telegram\TelegramChannel;
+use App\Conversation\Answers\AlreadyInTheLogAnswer;
+use App\Conversation\Answers\EntryCorrectionAnswer;
 use App\Conversation\Answers\ExerciseQuestionAnswer;
 use App\Conversation\Answers\GoalDateAnswer;
 use App\Conversation\Answers\KeptMessageStatusAnswer;
@@ -64,6 +66,8 @@ return [
     */
     'answer_handlers' => [
         ExerciseQuestionAnswer::class,
+        EntryCorrectionAnswer::class,
+        AlreadyInTheLogAnswer::class,
         LimitationChoiceAnswer::class,
         RedFlagScreenAnswer::class,
         GoalDateAnswer::class,

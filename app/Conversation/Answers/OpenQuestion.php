@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Conversation\Answers;
 
 use App\Models\ActivityLog;
+use App\Models\ExerciseEntry;
 
 /**
  * The question a log is waiting on, with the log it belongs to.
@@ -31,6 +32,16 @@ final readonly class OpenQuestion
     public function is(OpenQuestionKind $kind): bool
     {
         return $this->kind === $kind;
+    }
+
+    /** The exercise an "exercises.N..." question is about, or null for any other question. */
+    public function entry(): ?ExerciseEntry
+    {
+        if (! preg_match('/^exercises\.(\d+)\./', (string) $this->question['field'], $index)) {
+            return null;
+        }
+
+        return $this->log->exerciseEntries()->orderBy('sort_order')->skip((int) $index[1])->first();
     }
 
     /**

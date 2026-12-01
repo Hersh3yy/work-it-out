@@ -65,6 +65,7 @@ final class FakeLimitationParser implements LimitationParser
             'duration_days' => null,
             'started_days_ago' => null,
             'note' => '',
+            'other_areas' => [],
         ];
     }
 }

@@ -8,6 +8,7 @@ use App\Ai\Agents\LimitationAgent;
 use App\Contracts\Ai\LimitationParser;
 use App\Enums\BodyArea;
 use App\Enums\LimitationSeverity;
+use App\Limitations\MentionedArea;
 
 /**
  * Laravel AI SDK adapter for the LimitationParser port. Runs on the log job's
@@ -39,6 +40,7 @@ final readonly class SdkLimitationParser implements LimitationParser
             'duration_days' => $clampDays($raw['duration_days'] ?? null),
             'started_days_ago' => $clampDays($raw['started_days_ago'] ?? null),
             'note' => mb_substr(trim((string) ($raw['note'] ?? '')), 0, 120),
+            MentionedArea::FIELD => array_map(static fn (MentionedArea $other): array => $other->toArray(), MentionedArea::allIn($raw)),
         ];
     }
 
