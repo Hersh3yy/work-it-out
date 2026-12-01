@@ -6,6 +6,7 @@ use App\Actions\SmartLog\RecordSmartLog;
 use App\Channels\ReplyComposer;
 use App\Enums\MessageKind;
 use App\Interpretation\Interpreter;
+use App\Models\ExerciseEntry;
 use Tests\Fakes\FakeSmartLogParser;
 
 /*
@@ -81,6 +82,31 @@ it('doubles plates per side and says the bar is not counted', function (): void 
         ->and($read['parsed']['exercises'][0]['notes'])->toBe('11.25 kg a side, bar not counted')
         ->and($read['question'])->toBeNull();
 });
+
+it('keeps a cable load per side as one stack, the way a dumbbell stays per hand', function (): void {
+    $read = readForm('cable fly 4x10, 12 kg per side', [
+        ['exercise_name' => 'Cable Fly', 'sets' => 4, 'reps' => 10, 'weight_kg' => null, 'per_side_kg' => 12.0, 'notes' => 'per side'],
+    ]);
+    $saved = ExerciseEntry::query()->sole();
+
+    expect((float) $saved->weight_kg)->toBe(12.0)
+        ->and($saved->setRows()->pluck('weight_kg')->map(fn ($kg): float => (float) $kg)->all())->toBe([12.0, 12.0, 12.0, 12.0])
+        ->and($saved->notes)->toBe('per side, 12 kg per side')
+        ->and($read['question'])->toBeNull()
+        ->and($read['lines'])->toBe(['Cable Fly 4x10 @ 12 kg']);
+});
+
+it('keeps a dumbbell load per side too, and still doubles plates on a bar', function (string $name, float $kg): void {
+    $read = readForm("{$name} 3x10 10 a side", [
+        ['exercise_name' => $name, 'sets' => 3, 'reps' => 10, 'per_side_kg' => 10.0],
+    ]);
+
+    expect($read['parsed']['exercises'][0]['weight_kg'])->toBe($kg);
+})->with([
+    'dumbbell' => ['Dumbbell Bench Press', 10.0],
+    'cable crossover' => ['Cable Crossover', 10.0],
+    'barbell' => ['Barbell Row', 20.0],
+]);
 
 it('works the time out from a pace and a distance', function (): void {
     $read = readForm('ran 5k at 6:00/km', [

@@ -17,6 +17,7 @@ use App\Interpretation\Rules\AssistedMachineKgIsHelp;
 use App\Interpretation\Rules\BareNumberIsNotBodyWeight;
 use App\Interpretation\Rules\BodyweightExerciseNeedsNoWeight;
 use App\Interpretation\Rules\GoalNeedsADate;
+use App\Interpretation\Rules\HandAndCableLoadsStayPerSide;
 use App\Interpretation\Rules\InterpretationRule;
 use App\Interpretation\Rules\PaceGivesTheTime;
 use App\Interpretation\Rules\PlatesPerSideMakeTheLoad;
@@ -56,6 +57,7 @@ final readonly class Interpreter
         BodyweightExerciseNeedsNoWeight::class,
         RoundsCountForEveryExerciseInTheGroup::class,
         PoundsAndMilesBecomeMetric::class,
+        HandAndCableLoadsStayPerSide::class,
         PlatesPerSideMakeTheLoad::class,
         PaceGivesTheTime::class,
         WeightedLiftNeedsSetsAndReps::class,

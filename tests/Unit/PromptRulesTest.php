@@ -22,7 +22,9 @@ it('tells the log reader what is not an exercise and what assistance is', functi
         ->toContain('is not an exercise: put it in workout_notes')
         ->toContain('assisted true with weight_kg the help (45)')
         ->toContain('"bench press barbell" are both "Bench Press"')
-        ->toContain('are logged per hand or per side, never added up');
+        ->toContain('are logged per hand or per side, never added up')
+        ->toContain('a cable machine with two stacks (cable fly, cable crossover)')
+        ->toContain('a cable or dumbbell load per side is weight_kg, never per_side_kg');
 });
 
 it('tells the log reader every way a workout is texted, and to leave the sums to the app', function (): void {
