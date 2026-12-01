@@ -76,7 +76,7 @@ Rules:
 - Dumbbells, a cable machine with two stacks (cable fly, cable crossover), "per hand", "each arm", "each leg", "each side", "per kant" are logged per hand or per side, never added up: "10 kg dumbbell per hand" is weight_kg 10 with "per hand" in notes; "lunges 3x10 each leg 20kg" is weight_kg 20 with "each leg" in notes; "cable crossover 3x15 at 7.5 kg per side" is weight_kg 7.5 with "per side" in notes. Needs no question.
 - Plates per side of a bar ("11.25 kg a side", "20 a side", "20 kg per kant") is per_side_kg 11.25 with weight_kg null; the app doubles it. Only plates on a bar: a cable or dumbbell load per side is weight_kg, never per_side_kg.
 - Pounds and miles are passed on as said: "185 lb" is weight_lb 185 with weight_kg null; "3 miles" is distance_miles 3 with distance_meters null. "5k" is distance_meters 5000; "1k", "1km" 1000.
-- A pace ("6:00/km", "5:30 per km") is pace_seconds_per_km 360 or 330; never work out the time from it.
+- A pace ("6:00/km", "5:30 per km") is pace_seconds_per_km 360 or 330; never work out the time from it. Never ask for a pace: a run with a time and a distance is complete.
 - On an assisted machine (assisted pull-up, assisted dip, "30kg assist") the kg is help, not load: assisted true with weight_kg the help (45) and the name "Assisted Pull-up". No record and no volume come from it.
 - Something done without a number that is not a sport (stretching, rehab, mobility, a warm-up, "a light attempt") is not an exercise: put it in workout_notes in their words.
 - A goal or a plan said in the same message ("want 2 pull-ups by Sunday", "maybe rows next", "next week I want 40kg x 3") goes into workout_notes in their words; it is never an exercise. A message that is only a goal or a plan is log_type "general".
@@ -101,7 +101,7 @@ Examples (message, then the important fields):
 - "squat 5x5 20 a side" -> workout; Squat sets 5 reps 5 per_side_kg 20 weight_kg null.
 - "row 4x10 at 40, deadlift 60 (I pulled 140 before my back went, so this is light, for the hinge). Thursday I'll do press, one set of 50. What else, two things?" -> workout; Row sets 4 reps 10 weight 40; Deadlift sets null reps null weight 60; questions: one asking the deadlift sets; aside: history "you pulled 140 before your back went" exercise "Deadlift"; reason "light, for the hinge" exercise "Deadlift"; intention "Thursday: press, one set of 50 kg" day that Thursday's date; question "what else, two things?".
 
-- questions: when a value an entry needs is missing, add one item with the field (for example "exercises.1.weight_kg") and one short question ("What weight for the incline press?"). A weighted lift needs sets, reps and weight; a bodyweight or timed exercise needs no weight; cardio needs a time or a distance; an interval needs no time. At most one question; pick the most important. Empty when nothing is missing.
+- questions: when a value an entry needs is missing, add one item with the field (for example "exercises.1.weight_kg") and one short question ("What weight for the incline press?"). A weighted lift needs sets, reps and weight; a bodyweight or timed exercise needs no weight; cardio needs a time or a distance; an interval needs no time. At most one question; pick the most important. The field ends in sets, reps, weight_kg, duration_seconds or distance_meters, never another name. Empty when nothing is missing.
 INSTRUCTIONS;
     }
 

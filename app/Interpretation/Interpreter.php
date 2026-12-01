@@ -19,6 +19,7 @@ use App\Interpretation\Rules\BodyweightExerciseNeedsNoWeight;
 use App\Interpretation\Rules\GoalNeedsADate;
 use App\Interpretation\Rules\HandAndCableLoadsStayPerSide;
 use App\Interpretation\Rules\InterpretationRule;
+use App\Interpretation\Rules\OnlyAskWhatTheLogCanHold;
 use App\Interpretation\Rules\PaceGivesTheTime;
 use App\Interpretation\Rules\PlatesPerSideMakeTheLoad;
 use App\Interpretation\Rules\PoundsAndMilesBecomeMetric;
@@ -53,6 +54,7 @@ final readonly class Interpreter
     /** @var list<class-string<InterpretationRule>> in order */
     private const array RULES = [
         BareNumberIsNotBodyWeight::class,
+        OnlyAskWhatTheLogCanHold::class,
         RepsTimesSetsHasTwoReadings::class,
         AssistedMachineKgIsHelp::class,
         BodyweightExerciseNeedsNoWeight::class,

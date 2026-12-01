@@ -40,6 +40,8 @@ it('tells the log reader every way a workout is texted, and to leave the sums to
         ->toContain('per_side_kg 11.25 with weight_kg null; the app doubles it')
         ->toContain('"185 lb" is weight_lb 185 with weight_kg null')
         ->toContain('never work out the time from it')
+        ->toContain('Never ask for a pace: a run with a time and a distance is complete')
+        ->toContain('The field ends in sets, reps, weight_kg, duration_seconds or distance_meters')
         ->toContain('"3 more sets of bench press 70" is Bench Press sets 3 weight 70 with the reps left empty');
 });
 

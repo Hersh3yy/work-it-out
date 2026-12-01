@@ -155,6 +155,27 @@ it('works the time out from a pace and a distance', function (): void {
         ->and($read['lines'])->toBe(['Run 5 km 30 min']);
 });
 
+it('drops a pace question on a run that has its time and distance', function (): void {
+    $read = readForm('easy run 2.4 km in 14 min', [
+        ['exercise_name' => 'Run', 'distance_meters' => 2400, 'duration_seconds' => 840],
+    ], ['questions' => [['field' => 'exercises.0.pace_seconds_per_km', 'question' => 'What was the pace per km?']]]);
+
+    expect($read['parsed']['questions'])->toBe([])
+        ->and($read['lines'])->toBe(['Run 2.4 km 14 min']);
+});
+
+it('drops a question for a value the exercise already has, and keeps one for a missing value', function (): void {
+    $read = readForm('easy run 2.4 km in 14 min, then rows 3x10', [
+        ['exercise_name' => 'Run', 'distance_meters' => 2400, 'duration_seconds' => 840],
+        ['exercise_name' => 'Seated Row', 'sets' => 3, 'reps' => 10, 'weight_kg' => null],
+    ], ['questions' => [
+        ['field' => 'exercises.0.duration_seconds', 'question' => 'What was the pace per km?'],
+        ['field' => 'exercises.1.weight_kg', 'question' => 'What weight for the rows?'],
+    ]]);
+
+    expect(array_column($read['parsed']['questions'], 'field'))->toBe(['exercises.1.weight_kg']);
+});
+
 it('still asks the reps of "3 more sets of bench press 70"', function (): void {
     $read = readForm('I did 3 more sets of bench press 70', [
         ['exercise_name' => 'Bench Press', 'sets' => 3, 'reps' => null, 'weight_kg' => 70.0],
