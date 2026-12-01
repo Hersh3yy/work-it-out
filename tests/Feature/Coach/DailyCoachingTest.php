@@ -8,6 +8,7 @@ use App\Channels\HandleInboundMessage;
 use App\Channels\Telegram\TelegramChannel;
 use App\Coach\AnswerDepth;
 use App\Coach\CoachContext;
+use App\Coach\YesterdayLine;
 use App\Enums\CoachTurnKind;
 use App\Enums\MessageKind;
 use App\Enums\TrainerPersona;
@@ -76,7 +77,7 @@ it('sends the coach\'s morning message on every linked chat and keeps it as a da
 
     $message = app(SendDailyCoaching::class)->handle($user);
 
-    expect($message)->toStartWith('Wednesday: legs')
+    expect($message)->toStartWith(YesterdayLine::NOTHING."\nWednesday: legs")
         ->and($channel->sent)->toBe([['chat_id' => '4242', 'text' => $message]])
         ->and($coach->calls[0]['persona'])->toBe(TrainerPersona::Shen)
         ->and($coach->calls[0]['depth'])->toBe(AnswerDepth::Plan)

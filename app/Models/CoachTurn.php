@@ -68,8 +68,16 @@ final class CoachTurn extends Model
 
     /** @param  Builder<self>  $query */
     #[Scope]
+    protected function daily(Builder $query): void
+    {
+        $query->where('kind', CoachTurnKind::Daily);
+    }
+
+    /** @param  Builder<self>  $query */
+    #[Scope]
     protected function dailySince(Builder $query, CarbonInterface $since): void
     {
-        $query->where('kind', CoachTurnKind::Daily)->where('created_at', '>=', $since);
+        $this->daily($query);
+        $query->where('created_at', '>=', $since);
     }
 }
