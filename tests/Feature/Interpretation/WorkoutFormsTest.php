@@ -108,6 +108,44 @@ it('keeps a dumbbell load per side too, and still doubles plates on a bar', func
     'barbell' => ['Barbell Row', 20.0],
 ]);
 
+it('saves a warm-up set and the work sets of one lift as one entry with every set', function (): void {
+    $read = readForm('warmed up on supine press, one set of 8 at 40, then 5 sets of 8 at 80', [
+        ['exercise_name' => 'Supine Press', 'sets' => 1, 'reps' => 8, 'weight_kg' => 40.0],
+        ['exercise_name' => 'Supine Press', 'sets' => 5, 'reps' => 8, 'weight_kg' => 80.0],
+    ]);
+    $saved = ExerciseEntry::query()->sole();
+
+    expect($saved->setRows()->pluck('weight_kg')->map(fn ($kg): float => (float) $kg)->all())->toBe([40.0, 80.0, 80.0, 80.0, 80.0, 80.0])
+        ->and($saved->setRows()->pluck('reps')->all())->toBe([8, 8, 8, 8, 8, 8])
+        ->and($saved->sets)->toBe(6)
+        ->and((float) $saved->weight_kg)->toBe(80.0)
+        ->and($read['lines'])->toBe(['Supine Press 6x8 @ 40, 80, 80, 80, 80, 80 kg'])
+        ->and($read['question'])->toBeNull();
+});
+
+it('joins two loads of one accessory and points a later question at the right lift', function (): void {
+    $read = readForm('cable curls 3x12 on 10 then 2x12 on 12.5, rows after', [
+        ['exercise_name' => 'Cable Curl', 'sets' => 3, 'reps' => 12, 'weight_kg' => 10.0],
+        ['exercise_name' => 'cable curl', 'set_list' => [['reps' => 12, 'weight_kg' => 12.5], ['reps' => 12, 'weight_kg' => null]], 'weight_kg' => 12.5],
+        ['exercise_name' => 'Seated Row', 'sets' => 3, 'reps' => 10, 'weight_kg' => null],
+    ], ['questions' => [['field' => 'exercises.2.weight_kg', 'question' => 'What weight for the rows?']]]);
+
+    expect(array_column($read['parsed']['exercises'], 'exercise_name'))->toBe(['Cable Curl', 'Seated Row'])
+        ->and(array_column($read['parsed']['exercises'][0]['set_list'], 'weight_kg'))->toBe([10.0, 10.0, 10.0, 12.5, 12.5])
+        ->and($read['parsed']['questions'][0]['field'])->toBe('exercises.1.weight_kg')
+        ->and(ExerciseEntry::query()->count())->toBe(2);
+});
+
+it('leaves the same lift apart when another exercise came between', function (): void {
+    $read = readForm('squat 3x5 100, lunges 3x10 20, squat 2x5 80', [
+        lift('Squat', 100.0, 3, 5),
+        lift('Lunge', 20.0, 3, 10),
+        lift('Squat', 80.0, 2, 5),
+    ]);
+
+    expect(array_column($read['parsed']['exercises'], 'exercise_name'))->toBe(['Squat', 'Lunge', 'Squat']);
+});
+
 it('works the time out from a pace and a distance', function (): void {
     $read = readForm('ran 5k at 6:00/km', [
         ['exercise_name' => 'Run', 'distance_meters' => 5000, 'pace_seconds_per_km' => 360],

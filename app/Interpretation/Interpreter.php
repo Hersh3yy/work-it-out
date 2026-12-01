@@ -24,6 +24,7 @@ use App\Interpretation\Rules\PlatesPerSideMakeTheLoad;
 use App\Interpretation\Rules\PoundsAndMilesBecomeMetric;
 use App\Interpretation\Rules\RepsTimesSetsHasTwoReadings;
 use App\Interpretation\Rules\RoundsCountForEveryExerciseInTheGroup;
+use App\Interpretation\Rules\SameLiftInARowIsOneEntry;
 use App\Interpretation\Rules\WeightedLiftNeedsSetsAndReps;
 use App\Interpretation\Rules\WorkoutNeedsAnExercise;
 use App\Limitations\LimitationContext;
@@ -60,6 +61,7 @@ final readonly class Interpreter
         HandAndCableLoadsStayPerSide::class,
         PlatesPerSideMakeTheLoad::class,
         PaceGivesTheTime::class,
+        SameLiftInARowIsOneEntry::class,
         WeightedLiftNeedsSetsAndReps::class,
         WorkoutNeedsAnExercise::class,
         GoalNeedsADate::class,
