@@ -9,6 +9,8 @@ use App\Coach\AnswerDepth;
 use App\Coach\CoachBudget;
 use App\Coach\MorningQuestion;
 use App\Coach\Rules\MorningEndsWithItsQuestion;
+use App\Coach\Rules\MorningOpensWithYesterday;
+use App\Coach\YesterdayLine;
 use App\Enums\CoachTurnKind;
 use App\Exceptions\AiUnavailable;
 use App\Exceptions\ChatUnavailable;
@@ -26,7 +28,7 @@ use App\Models\User;
  */
 final readonly class SendDailyCoaching
 {
-    private const string BRIEF = 'Morning message for %s, %s. Nobody asked; you write first. Say what today is for, given their plan (training days a week), what they trained in the last 7 days, their goal and their limitation: either one session they can walk in with, or a rest or walk instruction with its reason. A session has a warm-up line, then numbered exercises with sets x reps and a load in kg: a lift they did before moves one small step up (2.5 kg, or two reps) when its last sets were all completed, a new lift gets a starting load from a lift on record, and a lift they said they want back gets its next step and the sign that unlocks the step after. Up to 10 short lines. Start with the day, not with a greeting or their name. If the session you wrote first yesterday was not logged, do not send it again unchanged: say so and change it. Ask no question: the app adds the closing question itself. Name the qualities today is for and the nearest goal from the lines the app adds below; their numbers are computed, quote them, never change them.';
+    private const string BRIEF = 'Morning message for %s, %s. Nobody asked; you write first. Say what today is for, given their plan (training days a week), what they trained in the last 7 days, their goal and their limitation: either one session they can walk in with, or a rest or walk instruction with its reason. A session has a warm-up line, then numbered exercises with sets x reps and a load in kg: a lift they did before moves one small step up (2.5 kg, or two reps) when its last sets were all completed, a new lift gets a starting load from a lift on record, and a lift they said they want back gets its next step and the sign that unlocks the step after. Up to 10 short lines. Start with the day, not with a greeting or their name. The app opens the message with a line saying what was logged yesterday: do not say yourself whether yesterday was logged, planned or skipped. A session of yours whose logged_afterwards is no or partly is never sent again unchanged: change it. Ask no question: the app adds the closing question itself. Name the qualities today is for and the nearest goal from the lines the app adds below; their numbers are computed, quote them, never change them.';
 
     public const string COULD_NOT_WRITE = "The coach couldn't write your morning message today: the AI was busy. Ask me anything whenever you like and I'll answer.";
 
@@ -34,6 +36,7 @@ final readonly class SendDailyCoaching
         private TakeCoachTurn $coach,
         private CoachBudget $budget,
         private ChatChannels $channels,
+        private YesterdayLine $yesterday,
     ) {}
 
     /**
@@ -47,7 +50,14 @@ final readonly class SendDailyCoaching
             return null;
         }
 
-        $message = $this->coach->handle($user, $this->brief($user), AnswerDepth::Plan, CoachTurnKind::Daily, new MorningEndsWithItsQuestion(MorningQuestion::for($user)))->answer;
+        $message = $this->coach->handle(
+            $user,
+            $this->brief($user),
+            AnswerDepth::Plan,
+            CoachTurnKind::Daily,
+            new MorningOpensWithYesterday($this->yesterday->for($user)),
+            new MorningEndsWithItsQuestion(MorningQuestion::for($user)),
+        )->answer;
         $user->channelIdentities->each(fn (ChannelIdentity $identity) => $this->deliver($user, $identity, $message));
 
         return $message;
