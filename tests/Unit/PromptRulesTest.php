@@ -33,6 +33,7 @@ it('tells the log reader every way a workout is texted, and to leave the sums to
         ->toContain('"5 keer 10 met 60 kg" is sets 5, reps 10, weight 60')
         ->toContain('bodyweight: true for an exercise done with the body alone')
         ->toContain('duration_seconds the time of ONE set')
+        ->toContain('An m before seconds is minutes: "4m 10sec 0.8km" is duration_seconds 250 and distance_meters 800')
         ->toContain('every exercise in it gets group "Superset"')
         ->toContain('"to failure", "till failure" is rir 0')
         ->toContain('is ONE exercise with every set in set_list in order, never the same exercise twice')

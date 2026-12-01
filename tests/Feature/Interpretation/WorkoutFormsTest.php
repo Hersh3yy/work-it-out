@@ -155,6 +155,40 @@ it('works the time out from a pace and a distance', function (): void {
         ->and($read['lines'])->toBe(['Run 5 km 30 min']);
 });
 
+it('reads an m before seconds as minutes and saves the run as written', function (): void {
+    $read = readForm('short treadmill run today 5m 3sec 0.57km', [
+        ['exercise_name' => 'Run', 'distance_meters' => 500, 'duration_seconds' => 180],
+    ], ['questions' => [['field' => 'exercises.0.pace_seconds_per_km', 'question' => 'What was the pace per km?']]]);
+    $saved = ExerciseEntry::query()->sole();
+
+    expect($saved->distance_meters)->toBe(570)
+        ->and($saved->duration_seconds)->toBe(303)
+        ->and($read['question'])->toBeNull()
+        ->and($read['lines'])->toBe(['Run 570 m 5:03']);
+});
+
+it('pairs two written runs with the two runs in order', function (): void {
+    $read = readForm('two runs: 1.2km in 7:40, then 800 metres in 4 min 50 sec', [
+        ['exercise_name' => 'Run', 'distance_meters' => 1200, 'duration_seconds' => 460],
+        ['exercise_name' => 'Run', 'distance_meters' => 800, 'duration_seconds' => 240],
+    ]);
+
+    expect(array_column($read['parsed']['exercises'], 'duration_seconds'))->toBe([460, 290])
+        ->and(array_column($read['parsed']['exercises'], 'distance_meters'))->toBe([1200, 800]);
+});
+
+it('leaves the reader\'s time when the message names hours or more times than runs', function (string $text, int $seconds): void {
+    $read = readForm($text, [
+        ['exercise_name' => 'Run', 'distance_meters' => 10000, 'duration_seconds' => $seconds],
+    ]);
+
+    expect($read['parsed']['exercises'][0]['duration_seconds'])->toBe($seconds);
+})->with([
+    'hours' => ['ran 10k in 1h 5 min', 3900],
+    'a rest as well' => ['ran 10k in 52 min, rested 3 min, walked home', 3120],
+    'a pace' => ['ran 10k at 5:30/km', 3300],
+]);
+
 it('drops a pace question on a run that has its time and distance', function (): void {
     $read = readForm('easy run 2.4 km in 14 min', [
         ['exercise_name' => 'Run', 'distance_meters' => 2400, 'duration_seconds' => 840],

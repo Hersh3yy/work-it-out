@@ -16,6 +16,7 @@ use App\Goals\GoalReader;
 use App\Interpretation\Rules\AssistedMachineKgIsHelp;
 use App\Interpretation\Rules\BareNumberIsNotBodyWeight;
 use App\Interpretation\Rules\BodyweightExerciseNeedsNoWeight;
+use App\Interpretation\Rules\CardioTimeAndDistanceAsWritten;
 use App\Interpretation\Rules\GoalNeedsADate;
 use App\Interpretation\Rules\HandAndCableLoadsStayPerSide;
 use App\Interpretation\Rules\InterpretationRule;
@@ -54,6 +55,7 @@ final readonly class Interpreter
     /** @var list<class-string<InterpretationRule>> in order */
     private const array RULES = [
         BareNumberIsNotBodyWeight::class,
+        CardioTimeAndDistanceAsWritten::class,
         OnlyAskWhatTheLogCanHold::class,
         RepsTimesSetsHasTwoReadings::class,
         AssistedMachineKgIsHelp::class,
