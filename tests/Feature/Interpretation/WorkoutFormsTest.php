@@ -189,6 +189,31 @@ it('leaves the reader\'s time when the message names hours or more times than ru
     'a pace' => ['ran 10k at 5:30/km', 3300],
 ]);
 
+it('asks the time of a run too fast or too slow to be true and saves none', function (int $meters, int $seconds, string $question): void {
+    $read = readForm('run', [
+        ['exercise_name' => 'Run', 'distance_meters' => $meters, 'duration_seconds' => $seconds],
+    ]);
+
+    expect($read['parsed']['exercises'][0]['duration_seconds'])->toBeNull()
+        ->and($read['question'])->toBe($question)
+        ->and(ExerciseEntry::query()->sole()->duration_seconds)->toBeNull();
+})->with([
+    'faster than 25 km/h' => [3000, 300, 'How long did the 3 km run take?'],
+    'slower than 1 km/h' => [450, 3600, 'How long did the 0.45 km run take?'],
+]);
+
+it('saves a brisk run and a slow incline walk without asking', function (string $name, int $meters, int $seconds): void {
+    $read = readForm('cardio', [
+        ['exercise_name' => $name, 'distance_meters' => $meters, 'duration_seconds' => $seconds],
+    ]);
+
+    expect($read['question'])->toBeNull()
+        ->and($read['parsed']['exercises'][0]['duration_seconds'])->toBe($seconds);
+})->with([
+    'run at 13 km/h' => ['Run', 3250, 900],
+    'incline walk at 3 km/h' => ['Incline Treadmill Walk', 600, 720],
+]);
+
 it('drops a pace question on a run that has its time and distance', function (): void {
     $read = readForm('easy run 2.4 km in 14 min', [
         ['exercise_name' => 'Run', 'distance_meters' => 2400, 'duration_seconds' => 840],
