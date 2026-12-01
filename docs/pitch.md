@@ -2,7 +2,7 @@
 
 Kept current: updated at the end of every working session and whenever Hiren asks. The shareable copy is the private page "Feetness Elevator Pitch" on claude.ai (link in Hiren's notes); this file is the source.
 
-As of 23 November 2026.
+As of 1 December 2026.
 
 ## In 30 seconds
 
@@ -20,7 +20,7 @@ Why it is different. The numbers are real: every level comes from a method with 
 
 ## Where it stands
 
-Live for one person (Hiren) since 18 October 2026, on Mistral Medium (EU) since 17 November. The first outside testers wait for the sprint of 24 to 30 November (the push, HTTPS, Netlify).
+Live for one person (Hiren) since 18 October 2026, on Mistral Medium (EU) since 17 November. Outside testers and subscribers wait for a roadmap Hiren will set (ClickUp 123kjkdrdn2); until then backups and server hardening are left out on purpose, and the AI budget is 2 euros a week.
 
 | Works today | Status |
 |---|---|
@@ -28,22 +28,26 @@ Live for one person (Hiren) since 18 October 2026, on Mistral Medium (EU) since 
 | Injuries: red-flag words answered before any AI, area and severity stored, how it is going, load checks on receipts | live |
 | The coach: questions and a morning message from the person's own history, three voices | live on Mistral Medium (EU) since 17 November |
 | The written profile, rebuilt from logs with citations | live |
-| The app: home with facts, notes, injuries; the log history; sign-in by one-time link | runs locally; Netlify and HTTPS are the next steps |
+| The app: home with facts, notes, injuries, the six qualities with level, power and today's readiness, goals, and the week's volume broken down by session and exercise; the log history with sets as they were done; sign-in by one-time link | runs locally on main since 1 December; Netlify and HTTPS are the next steps |
 | Safety: no message lost when the AI is down, a per-person limit, a spend cap, danger words first | on master since 17 November |
 | Parsing every common way people text a workout: timed and distance sets, supersets with rounds, bodyweight, assisted help, effort, pounds and miles | on master since 17 November |
 | The game's foundation in plain words: three energies, six qualities each with a level, a power and today's readiness, one exercise catalogue, daily snapshots | on master since 17 November |
 | Goals with a date: "rave on 13 December" is saved and its date asked when missing; /goals shows build or taper and how ready each demanded quality is | on master since 17 November |
 | The coach, the morning message and the app read the qualities and goals; the receipt says what a workout trained | on master since 17 November |
 | A conversation, not a form: the reader keeps everything said beside the sets (a past load, a reason, a plan for another day, a feeling, a question) and the receipt says it back; every log gets the coach's comment or one question back; plans are new each time and start from what was just logged | on master since 18 November, not yet deployed |
+| Recommendations he can trust, fixed at the source: the morning message opens with what was logged yesterday, computed in code; its closing question is chosen in code (body weight, the limitation, never yesterday's again); a goal only from the goals table; a warm-up set and the work sets of one lift stay one entry; "5m 3sec 0.57km" reads right and no pace is asked; a restated entry corrects it; a cable load per side stays per side; a second body area in one message gets its own limitation | on master since 1 December, not yet deployed |
 | The world on top: names, art, the roster and battle screens | designed, waits for the creative session |
 
-Measured: 570 automated tests on the newest branch, none of which call a model; about 4.5 seconds for a log with the coach's comment, about 2.3 for a question, on the EU model; about 2 cents per log with its comment, about $2.30 a month per person at two logs, two questions and a morning message a day.
+Measured: 628 automated tests on master, none of which call a model; about 4.5 seconds for a log with the coach's comment, about 2.3 for a question, on the EU model; about 2 cents per log with its comment, about $2.30 a month per person at two logs, two questions and a morning message a day.
 
 Measured in production, 17 to 23 November (the first Mistral week): 33 model calls, none failed, every morning message out at 08:00, 24 cents for the week, so about $1.17 a month at Hiren's real rate. Judged reply by reply: of 15 replies, 1 right, 6 partly right, 8 wrong. Most of the misses are what the unpushed conversation thread is for (the coach saw nothing Hiren said beside the numbers); three are new and go into the sprint: the morning message asked the same question six days running, one lift's work sets were dropped by the reader, and a correction was logged as a second entry.
 
+Measured in production, 24 November to 1 December: 14 replies, 5 right, 7 partly, 2 wrong; every workout log read right; 26 calls, 20 cents, about $0.93 a month. Plan reasoning measured on a copy of production the same day: Medium 3.5 with reasoning "high" took 43 seconds and 6.6 cents per plan (against 2.5 seconds and 1.2 cents), one call of twelve failed, and the plans were not better at reading his numbers; the code fixes did more, so reasoning stays off.
+
 ## What comes next
 
-1. The sprint of 24 to 30 November (ClickUp 123kjkdr0q2): push the conversation thread, fix the three new misses from the audit, backups and the firewall, the app's two branches merged behind a type check in CI, the volume breakdown and the game numbers on Home.
+1. Hiren pushes master and the app's main; then tells the bot his goals once and about his shoulder. The first week of messages after the push is the test of the conversation thread and the 1 December fixes.
+2. Coaches: what Hiren means by it, then build (one coach per topic, or more voices).
 2. Phase 3, all in on the game, brainstormed as a duo and written up in `docs/game-direction-2026-11-17.md`: the creature is the movement (squat, hinge, push, pull, carry, run, hold) with the body parts underneath for HP; Level is the lifetime high-water mark of Power on a standards ladder; the home screen is the roster with today on top; a battle resolves into a verdict for an event and a result that moves power for a test; one talent point a week picks which energy leads the next block. Six of these went to a stakeholder room as a short deck; the room's answers, the starting roster, the coach split and the names and art are open.
 3. Part 1 starts now, small and testable: topic cards the coach picks up (the squat's form, legs, the big three; running's pacing) tested with zero AI calls, and the watch: Garmin's sleep, resting heart rate and runs pulled nightly through the free personal API into Root (recovery) and Current (endurance), with a 28 day resting heart rate baseline, so HP has last night in it. The roster screens follow the moment names exist.
 4. Other activities (padel, cycling, swimming, climbing, yoga, walks) with their qualities, and a better conversation: a coach that keeps a thread over days and answers from the person's own numbers.
@@ -55,6 +59,7 @@ Measured in production, 17 to 23 November (the first Mistral week): 33 model cal
 
 | Date | What changed in the pitch |
 |---|---|
+| 2026-12-01 | Hiren's new order: recommendations, seeing data and progress, coaches, a bit more spend (2 euros a week). Audit of 24 Nov to 1 Dec: 5 of 14 right (was 1 of 15). Recommendation misses fixed at the source on master; the app's Home shows the six qualities, goals and the volume breakdown; plan reasoning measured and left off. No backups or hardening while it is just Hiren. |
 | 2026-11-23 | First production week on Mistral audited: every morning message sent, nothing failed, 24 cents for the week ($1.17 a month at the real rate); 1 of 15 replies right, 8 wrong. Sprint of 24 to 30 November set (ClickUp 123kjkdr0q2); testers moved past the sprint. |
 | 2026-11-23 | The game direction decided as a duo: the movement is the creature, Level is the high-water mark of Power, HP gets body parts and the watch, a verdict or a result per battle, one talent point a week, topic cards for the coach. Part 1 is topic cards and the watch; the roster waits for names. Six questions sent to the stakeholder room. |
 | 2026-11-18 | A conversation, not a form: the reader keeps the rest of the message, every log gets a comment or one question back, plans are new each time and react to the day. Measured on the EU model: about 2 cents per log, $2.30 a month. Merged to master on Hiren's go after the before and after. |
