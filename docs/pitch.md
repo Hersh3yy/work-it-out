@@ -27,6 +27,7 @@ Live for one person (Hiren) since 18 October 2026, on Mistral Medium (EU) since 
 | Free-text logging over Telegram: sets, loads, per-set lists, runs, body weight | live |
 | Injuries: red-flag words answered before any AI, area and severity stored, how it is going, load checks on receipts | live |
 | The coach: questions and a morning message from the person's own history, three voices | live on Mistral Medium (EU) since 17 November |
+| Several coaches: the morning message is a huddle where Lt. Surge (strength, power), Shen (endurance, core) and Latika (mobility, recovery, injuries) each say one line about today; through the day the bot answers as the guide; `coach:review` lists every plan beside what was done after it with six checks | on master since 1 December, not yet deployed |
 | The written profile, rebuilt from logs with citations | live |
 | The app: home with facts, notes, injuries, the six qualities with level, power and today's readiness, goals, and the week's volume broken down by session and exercise; the log history with sets as they were done; sign-in by one-time link | runs locally on main since 1 December; Netlify and HTTPS are the next steps |
 | Safety: no message lost when the AI is down, a per-person limit, a spend cap, danger words first | on master since 17 November |
@@ -47,7 +48,7 @@ Measured in production, 24 November to 1 December: 14 replies, 5 right, 7 partly
 ## What comes next
 
 1. Hiren pushes master and the app's main; then tells the bot his goals once and about his shoulder. The first week of messages after the push is the test of the conversation thread and the 1 December fixes.
-2. Coaches: what Hiren means by it, then build (one coach per topic, or more voices).
+2. A lift book computed in code (per lift the last load, the sets done and the next step) so plans stop inventing loads; later a session coach picked from the session or with a /command.
 2. Phase 3, all in on the game, brainstormed as a duo and written up in `docs/game-direction-2026-11-17.md`: the creature is the movement (squat, hinge, push, pull, carry, run, hold) with the body parts underneath for HP; Level is the lifetime high-water mark of Power on a standards ladder; the home screen is the roster with today on top; a battle resolves into a verdict for an event and a result that moves power for a test; one talent point a week picks which energy leads the next block. Six of these went to a stakeholder room as a short deck; the room's answers, the starting roster, the coach split and the names and art are open.
 3. Part 1 starts now, small and testable: topic cards the coach picks up (the squat's form, legs, the big three; running's pacing) tested with zero AI calls, and the watch: Garmin's sleep, resting heart rate and runs pulled nightly through the free personal API into Root (recovery) and Current (endurance), with a 28 day resting heart rate baseline, so HP has last night in it. The roster screens follow the moment names exist.
 4. Other activities (padel, cycling, swimming, climbing, yoga, walks) with their qualities, and a better conversation: a coach that keeps a thread over days and answers from the person's own numbers.
@@ -59,6 +60,7 @@ Measured in production, 24 November to 1 December: 14 replies, 5 right, 7 partly
 
 | Date | What changed in the pitch |
 |---|---|
+| 2026-12-01 | Evening: several coaches as Hiren chose them, a morning huddle of the three and the guide the rest of the day; a review of every plan against what was done showed loads are the gap left. |
 | 2026-12-01 | Hiren's new order: recommendations, seeing data and progress, coaches, a bit more spend (2 euros a week). Audit of 24 Nov to 1 Dec: 5 of 14 right (was 1 of 15). Recommendation misses fixed at the source on master; the app's Home shows the six qualities, goals and the volume breakdown; plan reasoning measured and left off. No backups or hardening while it is just Hiren. |
 | 2026-11-23 | First production week on Mistral audited: every morning message sent, nothing failed, 24 cents for the week ($1.17 a month at the real rate); 1 of 15 replies right, 8 wrong. Sprint of 24 to 30 November set (ClickUp 123kjkdr0q2); testers moved past the sprint. |
 | 2026-11-23 | The game direction decided as a duo: the movement is the creature, Level is the high-water mark of Power, HP gets body parts and the watch, a verdict or a result per battle, one talent point a week, topic cards for the coach. Part 1 is topic cards and the watch; the roster waits for names. Six questions sent to the stakeholder room. |
