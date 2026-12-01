@@ -8,6 +8,7 @@ use App\Actions\Limitations\RecordLimitation;
 use App\Actions\Limitations\RecordLimitationUpdate;
 use App\Enums\LogSource;
 use App\Limitations\ExistingLimitation;
+use App\Limitations\MentionedArea;
 use App\Limitations\RedFlagScreen;
 use App\Models\ActivityLog;
 use App\Models\Limitation;
@@ -15,7 +16,8 @@ use App\Models\User;
 
 /**
  * What the bot says when someone tells it about an injury: a new limitation
- * with its follow-up question, or an update on one it already knows.
+ * with its follow-up question, or an update on one it already knows, for
+ * every body area the message names.
  */
 final readonly class LimitationConversation
 {
@@ -25,15 +27,47 @@ final readonly class LimitationConversation
     ) {}
 
     /**
+     * Every area the message names: an update on each one on file, then a
+     * new limitation for each one that is not, the message's main area last.
+     * A new limitation asks a question, and only the one asked last is the
+     * open question a "1" or a "no" answers, so it must also be read last.
+     * Which areas are on file is settled before anything is written.
+     *
      * @param  array<string, mixed>  $facts  from the LimitationParser
      */
     public function reply(User $user, string $text, array $facts, LogSource $source): string
     {
-        $existing = ExistingLimitation::for($user, $facts);
+        $areas = [...array_map(static fn (MentionedArea $other): array => $other->facts(), MentionedArea::allIn($facts)), $facts];
+        [$onFile, $new] = $this->onFileAndNew($user, $areas);
 
-        return $existing === null
-            ? $this->noteNew($user, $text, $facts, $source)
-            : $this->noteUpdate($existing, $text, $facts, $source);
+        return implode("\n\n", [
+            ...array_map(fn (array $update): string => $this->noteUpdate($update[0], $text, $update[1], $source), $onFile),
+            ...array_map(fn (array $areaFacts): string => $this->noteNew($user, $text, $areaFacts, $source), $new),
+        ]);
+    }
+
+    /**
+     * The areas with a limitation on file, each limitation once, and the rest.
+     *
+     * @param  list<array<string, mixed>>  $areas
+     * @return array{0: list<array{0: Limitation, 1: array<string, mixed>}>, 1: list<array<string, mixed>>}
+     */
+    private function onFileAndNew(User $user, array $areas): array
+    {
+        $onFile = [];
+        $new = [];
+
+        foreach ($areas as $areaFacts) {
+            $existing = ExistingLimitation::for($user, $areaFacts);
+
+            if ($existing === null) {
+                $new[] = $areaFacts;
+            } else {
+                $onFile[$existing->id] ??= [$existing, $areaFacts];
+            }
+        }
+
+        return [array_values($onFile), $new];
     }
 
     /**
