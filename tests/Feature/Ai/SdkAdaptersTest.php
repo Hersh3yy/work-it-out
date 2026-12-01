@@ -67,10 +67,13 @@ it('drops anything beyond facts and coerces types', function (): void {
         'lt_surge_feedback' => 'Solid pressing, Soldier.',
         'rpg_strength_delta' => 5,
         'rpg_stat_name' => 'Bench Press Peak',
-        'exercises' => [['exercise_name' => str_repeat('x', 300), 'sets' => '3', 'reps' => 5.0, 'weight_kg' => '80']],
+        'exercises' => [
+            ['exercise_name' => str_repeat('x', 300), 'sets' => '3', 'reps' => 5.0, 'weight_kg' => '80'],
+            ['exercise_name' => 'Seated Row', 'sets' => 3, 'reps' => 10, 'weight_kg' => null],
+        ],
         'questions' => [
-            ['field' => 'exercises.0.reps', 'question' => 'How many reps?'],
-            ['field' => 'exercises.0.sets', 'question' => 'How many sets?'],
+            ['field' => 'exercises.1.weight_kg', 'question' => 'What weight for the rows?'],
+            ['field' => 'exercises.1.weight_kg', 'question' => 'How heavy were the rows?'],
         ],
     ])]);
 

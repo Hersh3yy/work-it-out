@@ -16,13 +16,18 @@ use App\Goals\GoalReader;
 use App\Interpretation\Rules\AssistedMachineKgIsHelp;
 use App\Interpretation\Rules\BareNumberIsNotBodyWeight;
 use App\Interpretation\Rules\BodyweightExerciseNeedsNoWeight;
+use App\Interpretation\Rules\CardioTimeAndDistanceAsWritten;
 use App\Interpretation\Rules\GoalNeedsADate;
+use App\Interpretation\Rules\HandAndCableLoadsStayPerSide;
 use App\Interpretation\Rules\InterpretationRule;
+use App\Interpretation\Rules\OnlyAskWhatTheLogCanHold;
 use App\Interpretation\Rules\PaceGivesTheTime;
 use App\Interpretation\Rules\PlatesPerSideMakeTheLoad;
 use App\Interpretation\Rules\PoundsAndMilesBecomeMetric;
 use App\Interpretation\Rules\RepsTimesSetsHasTwoReadings;
 use App\Interpretation\Rules\RoundsCountForEveryExerciseInTheGroup;
+use App\Interpretation\Rules\RunSpeedOutsideHumanRangeIsAsked;
+use App\Interpretation\Rules\SameLiftInARowIsOneEntry;
 use App\Interpretation\Rules\WeightedLiftNeedsSetsAndReps;
 use App\Interpretation\Rules\WorkoutNeedsAnExercise;
 use App\Limitations\LimitationContext;
@@ -51,13 +56,18 @@ final readonly class Interpreter
     /** @var list<class-string<InterpretationRule>> in order */
     private const array RULES = [
         BareNumberIsNotBodyWeight::class,
+        CardioTimeAndDistanceAsWritten::class,
+        OnlyAskWhatTheLogCanHold::class,
         RepsTimesSetsHasTwoReadings::class,
         AssistedMachineKgIsHelp::class,
         BodyweightExerciseNeedsNoWeight::class,
         RoundsCountForEveryExerciseInTheGroup::class,
         PoundsAndMilesBecomeMetric::class,
+        HandAndCableLoadsStayPerSide::class,
         PlatesPerSideMakeTheLoad::class,
         PaceGivesTheTime::class,
+        RunSpeedOutsideHumanRangeIsAsked::class,
+        SameLiftInARowIsOneEntry::class,
         WeightedLiftNeedsSetsAndReps::class,
         WorkoutNeedsAnExercise::class,
         GoalNeedsADate::class,

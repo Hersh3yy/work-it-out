@@ -22,7 +22,9 @@ it('tells the log reader what is not an exercise and what assistance is', functi
         ->toContain('is not an exercise: put it in workout_notes')
         ->toContain('assisted true with weight_kg the help (45)')
         ->toContain('"bench press barbell" are both "Bench Press"')
-        ->toContain('are logged per hand or per side, never added up');
+        ->toContain('are logged per hand or per side, never added up')
+        ->toContain('a cable machine with two stacks (cable fly, cable crossover)')
+        ->toContain('a cable or dumbbell load per side is weight_kg, never per_side_kg');
 });
 
 it('tells the log reader every way a workout is texted, and to leave the sums to the app', function (): void {
@@ -31,11 +33,16 @@ it('tells the log reader every way a workout is texted, and to leave the sums to
         ->toContain('"5 keer 10 met 60 kg" is sets 5, reps 10, weight 60')
         ->toContain('bodyweight: true for an exercise done with the body alone')
         ->toContain('duration_seconds the time of ONE set')
+        ->toContain('An m before seconds is minutes: "4m 10sec 0.8km" is duration_seconds 250 and distance_meters 800')
         ->toContain('every exercise in it gets group "Superset"')
         ->toContain('"to failure", "till failure" is rir 0')
+        ->toContain('is ONE exercise with every set in set_list in order, never the same exercise twice')
+        ->toContain('one exercise: Leg Press sets 4, set_list 12 @ 50, 10 @ 100, 10 @ 100, 10 @ 100')
         ->toContain('per_side_kg 11.25 with weight_kg null; the app doubles it')
         ->toContain('"185 lb" is weight_lb 185 with weight_kg null')
         ->toContain('never work out the time from it')
+        ->toContain('Never ask for a pace: a run with a time and a distance is complete')
+        ->toContain('The field ends in sets, reps, weight_kg, duration_seconds or distance_meters')
         ->toContain('"3 more sets of bench press 70" is Bench Press sets 3 weight 70 with the reps left empty');
 });
 

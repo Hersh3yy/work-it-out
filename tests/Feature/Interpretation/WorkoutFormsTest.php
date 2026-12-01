@@ -6,6 +6,7 @@ use App\Actions\SmartLog\RecordSmartLog;
 use App\Channels\ReplyComposer;
 use App\Enums\MessageKind;
 use App\Interpretation\Interpreter;
+use App\Models\ExerciseEntry;
 use Tests\Fakes\FakeSmartLogParser;
 
 /*
@@ -82,6 +83,69 @@ it('doubles plates per side and says the bar is not counted', function (): void 
         ->and($read['question'])->toBeNull();
 });
 
+it('keeps a cable load per side as one stack, the way a dumbbell stays per hand', function (): void {
+    $read = readForm('cable fly 4x10, 12 kg per side', [
+        ['exercise_name' => 'Cable Fly', 'sets' => 4, 'reps' => 10, 'weight_kg' => null, 'per_side_kg' => 12.0, 'notes' => 'per side'],
+    ]);
+    $saved = ExerciseEntry::query()->sole();
+
+    expect((float) $saved->weight_kg)->toBe(12.0)
+        ->and($saved->setRows()->pluck('weight_kg')->map(fn ($kg): float => (float) $kg)->all())->toBe([12.0, 12.0, 12.0, 12.0])
+        ->and($saved->notes)->toBe('per side, 12 kg per side')
+        ->and($read['question'])->toBeNull()
+        ->and($read['lines'])->toBe(['Cable Fly 4x10 @ 12 kg']);
+});
+
+it('keeps a dumbbell load per side too, and still doubles plates on a bar', function (string $name, float $kg): void {
+    $read = readForm("{$name} 3x10 10 a side", [
+        ['exercise_name' => $name, 'sets' => 3, 'reps' => 10, 'per_side_kg' => 10.0],
+    ]);
+
+    expect($read['parsed']['exercises'][0]['weight_kg'])->toBe($kg);
+})->with([
+    'dumbbell' => ['Dumbbell Bench Press', 10.0],
+    'cable crossover' => ['Cable Crossover', 10.0],
+    'barbell' => ['Barbell Row', 20.0],
+]);
+
+it('saves a warm-up set and the work sets of one lift as one entry with every set', function (): void {
+    $read = readForm('warmed up on supine press, one set of 8 at 40, then 5 sets of 8 at 80', [
+        ['exercise_name' => 'Supine Press', 'sets' => 1, 'reps' => 8, 'weight_kg' => 40.0],
+        ['exercise_name' => 'Supine Press', 'sets' => 5, 'reps' => 8, 'weight_kg' => 80.0],
+    ]);
+    $saved = ExerciseEntry::query()->sole();
+
+    expect($saved->setRows()->pluck('weight_kg')->map(fn ($kg): float => (float) $kg)->all())->toBe([40.0, 80.0, 80.0, 80.0, 80.0, 80.0])
+        ->and($saved->setRows()->pluck('reps')->all())->toBe([8, 8, 8, 8, 8, 8])
+        ->and($saved->sets)->toBe(6)
+        ->and((float) $saved->weight_kg)->toBe(80.0)
+        ->and($read['lines'])->toBe(['Supine Press 6x8 @ 40, 80, 80, 80, 80, 80 kg'])
+        ->and($read['question'])->toBeNull();
+});
+
+it('joins two loads of one accessory and points a later question at the right lift', function (): void {
+    $read = readForm('cable curls 3x12 on 10 then 2x12 on 12.5, rows after', [
+        ['exercise_name' => 'Cable Curl', 'sets' => 3, 'reps' => 12, 'weight_kg' => 10.0],
+        ['exercise_name' => 'cable curl', 'set_list' => [['reps' => 12, 'weight_kg' => 12.5], ['reps' => 12, 'weight_kg' => null]], 'weight_kg' => 12.5],
+        ['exercise_name' => 'Seated Row', 'sets' => 3, 'reps' => 10, 'weight_kg' => null],
+    ], ['questions' => [['field' => 'exercises.2.weight_kg', 'question' => 'What weight for the rows?']]]);
+
+    expect(array_column($read['parsed']['exercises'], 'exercise_name'))->toBe(['Cable Curl', 'Seated Row'])
+        ->and(array_column($read['parsed']['exercises'][0]['set_list'], 'weight_kg'))->toBe([10.0, 10.0, 10.0, 12.5, 12.5])
+        ->and($read['parsed']['questions'][0]['field'])->toBe('exercises.1.weight_kg')
+        ->and(ExerciseEntry::query()->count())->toBe(2);
+});
+
+it('leaves the same lift apart when another exercise came between', function (): void {
+    $read = readForm('squat 3x5 100, lunges 3x10 20, squat 2x5 80', [
+        lift('Squat', 100.0, 3, 5),
+        lift('Lunge', 20.0, 3, 10),
+        lift('Squat', 80.0, 2, 5),
+    ]);
+
+    expect(array_column($read['parsed']['exercises'], 'exercise_name'))->toBe(['Squat', 'Lunge', 'Squat']);
+});
+
 it('works the time out from a pace and a distance', function (): void {
     $read = readForm('ran 5k at 6:00/km', [
         ['exercise_name' => 'Run', 'distance_meters' => 5000, 'pace_seconds_per_km' => 360],
@@ -89,6 +153,86 @@ it('works the time out from a pace and a distance', function (): void {
 
     expect($read['parsed']['exercises'][0]['duration_seconds'])->toBe(1800)
         ->and($read['lines'])->toBe(['Run 5 km 30 min']);
+});
+
+it('reads an m before seconds as minutes and saves the run as written', function (): void {
+    $read = readForm('short treadmill run today 5m 3sec 0.57km', [
+        ['exercise_name' => 'Run', 'distance_meters' => 500, 'duration_seconds' => 180],
+    ], ['questions' => [['field' => 'exercises.0.pace_seconds_per_km', 'question' => 'What was the pace per km?']]]);
+    $saved = ExerciseEntry::query()->sole();
+
+    expect($saved->distance_meters)->toBe(570)
+        ->and($saved->duration_seconds)->toBe(303)
+        ->and($read['question'])->toBeNull()
+        ->and($read['lines'])->toBe(['Run 570 m 5:03']);
+});
+
+it('pairs two written runs with the two runs in order', function (): void {
+    $read = readForm('two runs: 1.2km in 7:40, then 800 metres in 4 min 50 sec', [
+        ['exercise_name' => 'Run', 'distance_meters' => 1200, 'duration_seconds' => 460],
+        ['exercise_name' => 'Run', 'distance_meters' => 800, 'duration_seconds' => 240],
+    ]);
+
+    expect(array_column($read['parsed']['exercises'], 'duration_seconds'))->toBe([460, 290])
+        ->and(array_column($read['parsed']['exercises'], 'distance_meters'))->toBe([1200, 800]);
+});
+
+it('leaves the reader\'s time when the message names hours or more times than runs', function (string $text, int $seconds): void {
+    $read = readForm($text, [
+        ['exercise_name' => 'Run', 'distance_meters' => 10000, 'duration_seconds' => $seconds],
+    ]);
+
+    expect($read['parsed']['exercises'][0]['duration_seconds'])->toBe($seconds);
+})->with([
+    'hours' => ['ran 10k in 1h 5 min', 3900],
+    'a rest as well' => ['ran 10k in 52 min, rested 3 min, walked home', 3120],
+    'a pace' => ['ran 10k at 5:30/km', 3300],
+]);
+
+it('asks the time of a run too fast or too slow to be true and saves none', function (int $meters, int $seconds, string $question): void {
+    $read = readForm('run', [
+        ['exercise_name' => 'Run', 'distance_meters' => $meters, 'duration_seconds' => $seconds],
+    ]);
+
+    expect($read['parsed']['exercises'][0]['duration_seconds'])->toBeNull()
+        ->and($read['question'])->toBe($question)
+        ->and(ExerciseEntry::query()->sole()->duration_seconds)->toBeNull();
+})->with([
+    'faster than 25 km/h' => [3000, 300, 'How long did the 3 km run take?'],
+    'slower than 1 km/h' => [450, 3600, 'How long did the 0.45 km run take?'],
+]);
+
+it('saves a brisk run and a slow incline walk without asking', function (string $name, int $meters, int $seconds): void {
+    $read = readForm('cardio', [
+        ['exercise_name' => $name, 'distance_meters' => $meters, 'duration_seconds' => $seconds],
+    ]);
+
+    expect($read['question'])->toBeNull()
+        ->and($read['parsed']['exercises'][0]['duration_seconds'])->toBe($seconds);
+})->with([
+    'run at 13 km/h' => ['Run', 3250, 900],
+    'incline walk at 3 km/h' => ['Incline Treadmill Walk', 600, 720],
+]);
+
+it('drops a pace question on a run that has its time and distance', function (): void {
+    $read = readForm('easy run 2.4 km in 14 min', [
+        ['exercise_name' => 'Run', 'distance_meters' => 2400, 'duration_seconds' => 840],
+    ], ['questions' => [['field' => 'exercises.0.pace_seconds_per_km', 'question' => 'What was the pace per km?']]]);
+
+    expect($read['parsed']['questions'])->toBe([])
+        ->and($read['lines'])->toBe(['Run 2.4 km 14 min']);
+});
+
+it('drops a question for a value the exercise already has, and keeps one for a missing value', function (): void {
+    $read = readForm('easy run 2.4 km in 14 min, then rows 3x10', [
+        ['exercise_name' => 'Run', 'distance_meters' => 2400, 'duration_seconds' => 840],
+        ['exercise_name' => 'Seated Row', 'sets' => 3, 'reps' => 10, 'weight_kg' => null],
+    ], ['questions' => [
+        ['field' => 'exercises.0.duration_seconds', 'question' => 'What was the pace per km?'],
+        ['field' => 'exercises.1.weight_kg', 'question' => 'What weight for the rows?'],
+    ]]);
+
+    expect(array_column($read['parsed']['questions'], 'field'))->toBe(['exercises.1.weight_kg']);
 });
 
 it('still asks the reps of "3 more sets of bench press 70"', function (): void {

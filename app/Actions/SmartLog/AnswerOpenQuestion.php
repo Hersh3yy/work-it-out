@@ -40,7 +40,7 @@ final readonly class AnswerOpenQuestion
         'distance_meters' => ['', 'm', 'meter', 'meters', 'metre', 'metres', 'k', 'km'],
     ];
 
-    private const string FIELD = '/^exercises\.(\d+)\.(?:set_list\.(\d+)\.)?(weight_kg|sets|reps|duration_seconds|distance_meters)$/';
+    public const string ANSWERABLE_FIELD = '/^exercises\.(\d+)\.(?:set_list\.(\d+)\.)?(weight_kg|sets|reps|duration_seconds|distance_meters)$/';
 
     /**
      * The updated entry, or null when the reply does not answer the question.
@@ -60,7 +60,7 @@ final readonly class AnswerOpenQuestion
 
     private function fill(ActivityLog $log, NumberReply $reply): ?ExerciseEntry
     {
-        if (! preg_match(self::FIELD, (string) ($log->questions[0]['field'] ?? ''), $target)) {
+        if (! preg_match(self::ANSWERABLE_FIELD, (string) ($log->questions[0]['field'] ?? ''), $target)) {
             return null;
         }
 
