@@ -23,6 +23,7 @@ it('tells the model who speaks in the huddle, in the app\'s split, each in their
 
     expect($instructions)->toStartWith('You write the morning message for one person on Telegram. Their three coaches speak in it, one line each, in this order: Lt. Surge (strength and power), Shen (endurance and core), Latika (mobility, recovery and their limitations).')
         ->toContain('"Lt. Surge: ", "Shen: ", "Latika: "')
+        ->toContain('never another coach\'s (power is Lt. Surge\'s, core is Shen\'s)')
         ->toContain("Lt. Surge:\nStrength coach with a military background")
         ->toContain("Latika:\nCoach for recovery");
 });

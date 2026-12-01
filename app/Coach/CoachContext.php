@@ -48,6 +48,7 @@ final readonly class CoachContext
             'facts' => $facts,
             'profile_notes' => array_column($user->profileVersions()->first()?->notes ?? [], 'text'),
             'limitations' => self::limitations($user),
+            'lift_book' => LiftBook::for($user),
             'recent_logs' => self::recentLogs($user),
             'recent_exchanges' => self::recentTurns($user),
             'messages_not_handled_yet' => self::waitingMessages($user),

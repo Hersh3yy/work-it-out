@@ -59,6 +59,12 @@ class ExerciseEntry extends Model
         ];
     }
 
+    /** @return BelongsTo<ActivityLog, $this> */
+    public function activityLog(): BelongsTo
+    {
+        return $this->belongsTo(ActivityLog::class);
+    }
+
     /** @return BelongsTo<WorkoutSession, $this> */
     public function workoutSession(): BelongsTo
     {

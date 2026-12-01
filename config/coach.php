@@ -18,6 +18,9 @@ return [
         'turn_chars' => 600,
         // An intention with a day ("tomorrow bench 85") reaches the coach on that day when said within this many days.
         'planned_days' => 14,
+        // The lift book: every lift logged in this many days, at most this many, newest first (App\Coach\LiftBook).
+        'lift_book_days' => 56,
+        'lift_book_lifts' => 20,
     ],
 
     // Output budget per answer depth (App\Coach\AnswerDepth).
