@@ -35,6 +35,8 @@ it('tells the log reader every way a workout is texted, and to leave the sums to
         ->toContain('duration_seconds the time of ONE set')
         ->toContain('every exercise in it gets group "Superset"')
         ->toContain('"to failure", "till failure" is rir 0')
+        ->toContain('is ONE exercise with every set in set_list in order, never the same exercise twice')
+        ->toContain('one exercise: Leg Press sets 4, set_list 12 @ 50, 10 @ 100, 10 @ 100, 10 @ 100')
         ->toContain('per_side_kg 11.25 with weight_kg null; the app doubles it')
         ->toContain('"185 lb" is weight_lb 185 with weight_kg null')
         ->toContain('never work out the time from it')
