@@ -18,6 +18,9 @@ final class FakeChatChannel implements ChatChannel
     /** @var list<array{chat_id: string, text: string}> */
     public array $sent = [];
 
+    /** @var list<array{chat_id: string, png: string, caption: string}> */
+    public array $pictures = [];
+
     /** @var array<string, ChatUnavailable> chat id => what sending there throws */
     private array $refusals = [];
 
@@ -44,5 +47,14 @@ final class FakeChatChannel implements ChatChannel
         }
 
         $this->sent[] = ['chat_id' => $chatId, 'text' => $text];
+    }
+
+    public function sendPicture(string $chatId, string $png, string $caption): void
+    {
+        if (isset($this->refusals[$chatId])) {
+            throw $this->refusals[$chatId];
+        }
+
+        $this->pictures[] = ['chat_id' => $chatId, 'png' => $png, 'caption' => $caption];
     }
 }

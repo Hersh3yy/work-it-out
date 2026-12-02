@@ -20,4 +20,12 @@ interface ChatChannel
      * @throws ChatUnavailable when the provider did not take it this time
      */
     public function send(string $chatId, string $text): void;
+
+    /**
+     * A picture (PNG) with a short caption under it.
+     *
+     * @throws RecipientUnreachable when the person blocked the bot; stop sending
+     * @throws ChatUnavailable when the provider did not take it this time
+     */
+    public function sendPicture(string $chatId, string $png, string $caption): void;
 }

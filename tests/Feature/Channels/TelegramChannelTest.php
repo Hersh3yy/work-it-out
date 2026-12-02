@@ -30,3 +30,20 @@ it('reads any other refusal as Telegram being unavailable this time', function (
     expect($error)->toBeInstanceOf(ChatUnavailable::class)
         ->not->toBeInstanceOf(RecipientUnreachable::class);
 });
+
+it('uploads a picture to sendPhoto as multipart with its caption', function (): void {
+    Http::fake(['*/sendPhoto' => Http::response(['ok' => true, 'result' => []])]);
+
+    new TelegramChannel(new TelegramClient('test-token'))->sendPicture('4242', 'PNGBYTES', 'Your week');
+
+    Http::assertSent(fn ($request): bool => str_ends_with($request->url(), '/sendPhoto')
+        && $request->isMultipart()
+        && collect($request->data())->contains(fn (array $part): bool => $part['name'] === 'photo' && $part['contents'] === 'PNGBYTES' && $part['filename'] === 'feetness.png')
+        && collect($request->data())->contains(fn (array $part): bool => $part['name'] === 'caption' && $part['contents'] === 'Your week'));
+});
+
+it('reads a blocked bot on a picture as an unreachable person too', function (): void {
+    Http::fake(['*/sendPhoto' => Http::response(['ok' => false, 'description' => 'Forbidden'], 403)]);
+
+    new TelegramChannel(new TelegramClient('test-token'))->sendPicture('4242', 'PNGBYTES', 'Your week');
+})->throws(RecipientUnreachable::class);

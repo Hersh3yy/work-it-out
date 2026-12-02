@@ -24,8 +24,19 @@ final readonly class TelegramChannel implements ChatChannel
 
     public function send(string $chatId, string $text): void
     {
+        $this->deliver(fn () => $this->client->sendMessage($chatId, $text));
+    }
+
+    public function sendPicture(string $chatId, string $png, string $caption): void
+    {
+        $this->deliver(fn () => $this->client->sendPhoto($chatId, $png, $caption));
+    }
+
+    /** @param  callable(): void  $call */
+    private function deliver(callable $call): void
+    {
         try {
-            $this->client->sendMessage($chatId, $text);
+            $call();
         } catch (TelegramUnavailable $e) {
             throw $e->getCode() === self::BLOCKED
                 ? new RecipientUnreachable($e->getMessage(), previous: $e)

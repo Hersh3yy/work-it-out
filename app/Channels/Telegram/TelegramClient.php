@@ -15,6 +15,9 @@ final readonly class TelegramClient
 {
     private const int MAX_TEXT = 4000;
 
+    /** Telegram's limit for a photo caption. */
+    private const int MAX_CAPTION = 1024;
+
     public function __construct(
         private string $token,
     ) {}
@@ -47,6 +50,19 @@ final readonly class TelegramClient
     }
 
     /**
+     * A PNG uploaded with the request (multipart), with a caption under it.
+     *
+     * @throws TelegramUnavailable
+     */
+    public function sendPhoto(string $chatId, string $png, string $caption): void
+    {
+        $this->call('sendPhoto', [
+            'chat_id' => $chatId,
+            'caption' => mb_substr($caption, 0, self::MAX_CAPTION),
+        ], 30, ['photo', $png, 'feetness.png']);
+    }
+
+    /**
      * @return array<string, mixed> the bot's own user (id, username, first_name)
      *
      * @throws TelegramUnavailable
@@ -68,16 +84,20 @@ final readonly class TelegramClient
 
     /**
      * @param  array<string, mixed>  $payload
+     * @param  array{0: string, 1: string, 2: string}|null  $file  field, contents, file name: sent as multipart instead of JSON
      * @return array<string, mixed>
      *
      * @throws TelegramUnavailable
      */
-    private function call(string $method, array $payload, int $timeout): array
+    private function call(string $method, array $payload, int $timeout, ?array $file = null): array
     {
+        $payload = array_filter($payload, static fn (mixed $v): bool => $v !== null);
+        $request = Http::timeout($timeout);
+
         try {
-            $response = Http::timeout($timeout)
-                ->asJson()
-                ->post("https://api.telegram.org/bot{$this->token}/{$method}", array_filter($payload, static fn (mixed $v): bool => $v !== null));
+            $response = $file === null
+                ? $request->asJson()->post("https://api.telegram.org/bot{$this->token}/{$method}", $payload)
+                : $request->attach(...$file)->post("https://api.telegram.org/bot{$this->token}/{$method}", $payload);
         } catch (ConnectionException) {
             throw new TelegramUnavailable("Telegram {$method}: connection failed");
         }

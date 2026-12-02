@@ -100,6 +100,7 @@ it('sends nothing to a person over their monthly budget', function (): void {
 });
 
 it('sends to one person now from the console', function (): void {
+    $this->travelTo(now()->next('Tuesday')->setTime(8, 0));
     $user = activeLinkedUser();
     $user->update(['email' => 'hiren@example.com']);
     fakeCoach(new FakeCoachAdvisor('Tuesday: rest, walk 30 min.'));

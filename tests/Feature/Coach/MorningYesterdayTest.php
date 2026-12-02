@@ -18,7 +18,7 @@ use Tests\Fakes\FakeCoachAdvisor;
 const CLAIMS_YESTERDAY_WAS_NOT_LOGGED = "Yesterday's plan was not logged, so we change it.\nTuesday: pull, lighter.\nWarm-up: 5 min row.\n1. Dumbbell Row 3x8 @ 30 kg (yesterday you squatted)";
 
 it('opens with the squat logged yesterday and never sends the claim that it was not logged', function (): void {
-    $this->travelTo(now()->setTime(8, 0));
+    $this->travelTo(now()->next('Tuesday')->setTime(8, 0));
     $user = linkedUser();
     trainedDaysAgo($user, 1, lift('Squat', 80.0, 5, 5));
     $coach = fakeCoach(new FakeCoachAdvisor(CLAIMS_YESTERDAY_WAS_NOT_LOGGED));

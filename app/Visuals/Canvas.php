@@ -1,0 +1,99 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Visuals;
+
+use GdImage;
+use RuntimeException;
+
+/**
+ * A picture drawn with GD in the app's colours and the bundled Roboto
+ * (resources/fonts), so a chart needs no outside service and no font on
+ * the server. Coordinates in pixels; text y is the baseline.
+ */
+final class Canvas
+{
+    public const string INK = '#15191C';
+
+    public const string INK_SOFT = '#1F252A';
+
+    public const string LINE = '#2E3740';
+
+    public const string PAPER = '#F5F2EA';
+
+    public const string MIST = '#B9C0C4';
+
+    public const string MUTED = '#7C8790';
+
+    public const string CORAL = '#E8622C';
+
+    public const string TEAL = '#5CC2B9';
+
+    public const string SAGE = '#A9C79A';
+
+    private GdImage $image;
+
+    /** @var array<string, int> */
+    private array $colours = [];
+
+    public function __construct(public readonly int $width, public readonly int $height, string $background = self::INK)
+    {
+        $image = imagecreatetruecolor($width, $height);
+
+        if ($image === false) {
+            throw new RuntimeException('GD could not create the picture.');
+        }
+
+        $this->image = $image;
+        imagefilledrectangle($this->image, 0, 0, $width, $height, $this->colour($background));
+    }
+
+    public function text(int $x, int $y, string $text, int $size, string $colour = self::PAPER, bool $bold = false, bool $alignRight = false): void
+    {
+        $font = self::font($bold);
+        $left = $alignRight ? $x - $this->textWidth($text, $size, $bold) : $x;
+        imagettftext($this->image, $size, 0, $left, $y, $this->colour($colour), $font, $text);
+    }
+
+    public function textWidth(string $text, int $size, bool $bold = false): int
+    {
+        $box = imagettfbbox($size, 0, self::font($bold), $text);
+
+        return $box === false ? 0 : $box[2] - $box[0];
+    }
+
+    /** A track the full width, filled from the left by $fraction (0 to 1). */
+    public function bar(int $x, int $y, int $width, int $height, float $fraction, string $fill, string $track = self::LINE): void
+    {
+        imagefilledrectangle($this->image, $x, $y, $x + $width, $y + $height, $this->colour($track));
+        $filled = (int) round($width * max(0.0, min(1.0, $fraction)));
+
+        if ($filled > 0) {
+            imagefilledrectangle($this->image, $x, $y, $x + $filled, $y + $height, $this->colour($fill));
+        }
+    }
+
+    public function line(int $x, int $y, int $width, string $colour = self::LINE): void
+    {
+        imagefilledrectangle($this->image, $x, $y, $x + $width, $y + 1, $this->colour($colour));
+    }
+
+    public function png(): string
+    {
+        ob_start();
+        imagepng($this->image);
+
+        return (string) ob_get_clean();
+    }
+
+    private function colour(string $hex): int
+    {
+        return $this->colours[$hex] ??= (int) imagecolorallocate($this->image, (int) hexdec(substr($hex, 1, 2)), (int) hexdec(substr($hex, 3, 2)), (int) hexdec(substr($hex, 5, 2)));
+    }
+
+    private static function font(bool $bold): string
+    {
+        return resource_path('fonts/'.($bold ? 'Roboto-Medium.ttf' : 'Roboto-Regular.ttf'));
+    }
+}

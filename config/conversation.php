@@ -18,6 +18,7 @@ use App\Conversation\Commands\HelpCommand;
 use App\Conversation\Commands\LoginCommand;
 use App\Conversation\Commands\ProfileCommand;
 use App\Conversation\Commands\UndoCommand;
+use App\Conversation\Commands\WeekCommand;
 use App\Enums\ChatProvider;
 
 return [
@@ -55,6 +56,7 @@ return [
         UndoCommand::class,
         ProfileCommand::class,
         GoalsCommand::class,
+        WeekCommand::class,
         LoginCommand::class,
         BetterCommand::class,
         DailyCommand::class,
