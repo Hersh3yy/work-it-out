@@ -2,7 +2,7 @@
 
 Kept current: updated at the end of every working session and whenever Hiren asks. The shareable copy is the private page "Feetness Elevator Pitch" on claude.ai (link in Hiren's notes); this file is the source.
 
-As of 1 December 2026.
+As of 2 December 2026.
 
 ## In 30 seconds
 
@@ -36,6 +36,7 @@ Live for one person (Hiren) since 18 October 2026, on Mistral Medium (EU) since 
 | Goals with a date: "rave on 13 December" is saved and its date asked when missing; /goals shows build or taper and how ready each demanded quality is | on master since 17 November |
 | The coach, the morning message and the app read the qualities and goals; the receipt says what a workout trained | on master since 17 November |
 | A conversation, not a form: the reader keeps everything said beside the sets (a past load, a reason, a plan for another day, a feeling, a question) and the receipt says it back; every log gets the coach's comment or one question back; plans are new each time and start from what was just logged | on master since 18 November, not yet deployed |
+| /week in Telegram: a picture of this week's sessions and kilograms and how ready each of the six qualities is today, drawn on the server with no AI and no outside service | on master since 2 December, not yet deployed |
 | A lift book computed in code: every lift's last sets and its next step (2.5 kg when every set was done), which the coach copies instead of inventing loads; plans with a load from nowhere fell from 5 of 12 to 2 | on master since 1 December, not yet deployed |
 | Recommendations he can trust, fixed at the source: the morning message opens with what was logged yesterday, computed in code; its closing question is chosen in code (body weight, the limitation, never yesterday's again); a goal only from the goals table; a warm-up set and the work sets of one lift stay one entry; "5m 3sec 0.57km" reads right and no pace is asked; a restated entry corrects it; a cable load per side stays per side; a second body area in one message gets its own limitation | on master since 1 December, not yet deployed |
 | The world on top: names, art, the roster and battle screens | designed, waits for the creative session |
@@ -49,7 +50,7 @@ Measured in production, 24 November to 1 December: 14 replies, 5 right, 7 partly
 ## What comes next
 
 1. Hiren pushes master and the app's main; then tells the bot his goals once and about his shoulder. The first week of messages after the push is the test of the conversation thread and the 1 December fixes.
-2. Visuals in Telegram: /week, /lift, /crew, /plan and /body send a picture of his own numbers, drawn on the server with no AI and no outside service; later a session coach picked from the session or with a /command.
+2. More pictures in Telegram after /week: /lift, /crew, /plan and /body, drawn on the server with no AI and no outside service; later a session coach picked from the session or with a /command.
 2. Phase 3, all in on the game, brainstormed as a duo and written up in `docs/game-direction-2026-11-17.md`: the creature is the movement (squat, hinge, push, pull, carry, run, hold) with the body parts underneath for HP; Level is the lifetime high-water mark of Power on a standards ladder; the home screen is the roster with today on top; a battle resolves into a verdict for an event and a result that moves power for a test; one talent point a week picks which energy leads the next block. Six of these went to a stakeholder room as a short deck; the room's answers, the starting roster, the coach split and the names and art are open.
 3. Part 1 starts now, small and testable: topic cards the coach picks up (the squat's form, legs, the big three; running's pacing) tested with zero AI calls, and the watch: Garmin's sleep, resting heart rate and runs pulled nightly through the free personal API into Root (recovery) and Current (endurance), with a 28 day resting heart rate baseline, so HP has last night in it. The roster screens follow the moment names exist.
 4. Other activities (padel, cycling, swimming, climbing, yoga, walks) with their qualities, and a better conversation: a coach that keeps a thread over days and answers from the person's own numbers.
@@ -61,6 +62,7 @@ Measured in production, 24 November to 1 December: 14 replies, 5 right, 7 partly
 
 | Date | What changed in the pitch |
 |---|---|
+| 2026-12-02 | /week sends the week as a picture in Telegram, the first of the visuals Hiren asked for. |
 | 2026-12-01 | Night: the lift book, so plans take loads from his own logs (loads from nowhere 5 of 12 to 2); visuals in Telegram proposed. |
 | 2026-12-01 | Evening: several coaches as Hiren chose them, a morning huddle of the three and the guide the rest of the day; a review of every plan against what was done showed loads are the gap left. |
 | 2026-12-01 | Hiren's new order: recommendations, seeing data and progress, coaches, a bit more spend (2 euros a week). Audit of 24 Nov to 1 Dec: 5 of 14 right (was 1 of 15). Recommendation misses fixed at the source on master; the app's Home shows the six qualities, goals and the volume breakdown; plan reasoning measured and left off. No backups or hardening while it is just Hiren. |
