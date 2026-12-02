@@ -285,6 +285,9 @@ Weekend cut (minimum to log from the phone, laptop running, no deploy): M0, M1, 
 
 <!-- Newest first. One entry per working session. Terse, factual, honest. Append only. -->
 
+### 2026-12-02 (later) — next sprint set: gamify, with visuals in the game's look
+- Hiren: the next sprint is gamifying Feetness and better visuals inspired by it. ClickUp 123kjkdrf3y: his decisions first (plain or game words, starting roster, names and art), build steps 10 to 16 of `docs/game-direction-2026-11-17.md`, pictures (/crew, member card, promotion and battle cards, Sunday chronicle, Home as the roster), carried over (push, three row repairs, a first-week coach:review). Nothing built.
+
 ### 2026-12-02 — /week, the first picture in Telegram
 - Hiren picked `/week` first (via the coordinator, "G: week"). `App\Visuals\WeekPicture` draws this week's sessions with their kilograms and three biggest exercises, then the six qualities' readiness in each coach's colour; `App\Visuals\Canvas` wraps GD with the bundled Roboto (`resources/fonts`, Apache 2.0; the server image has GD with FreeType but no fonts). The height follows the sessions shown (at most 4). `ChatChannel::sendPicture`, `TelegramClient::sendPhoto` (multipart), `WeekCommand` sends the picture to each linked chat and answers with one line; a refused picture still gets the line. No AI, no outside service. Checked by eye on a local copy of his data; not sent through the real bot.
 - Fixed on the way: `User::activityLogs()` breaks a same-second tie by ULID, so after a message that starts two limitations a "1" answers the question asked last (the second-area test was flaky on Postgres). Two morning tests pinned to a Tuesday: their fake answer starts with "Tuesday", which the yesterday rule cuts on a Wednesday. 646 tests on SQLite and Postgres.

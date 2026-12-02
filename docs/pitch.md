@@ -50,7 +50,7 @@ Measured in production, 24 November to 1 December: 14 replies, 5 right, 7 partly
 ## What comes next
 
 1. Hiren pushes master and the app's main; then tells the bot his goals once and about his shoulder. The first week of messages after the push is the test of the conversation thread and the 1 December fixes.
-2. More pictures in Telegram after /week: /lift, /crew, /plan and /body, drawn on the server with no AI and no outside service; later a session coach picked from the session or with a /command.
+2. The next sprint (ClickUp 123kjkdrf3y): the game from the direction doc in code (plain or game words, movement members with Level as their high-water mark, body-part HP, battles, the weekly talent point) and pictures in its look: the /crew roster, a member card, promotion and battle cards, the Sunday chronicle, and the app's Home as the roster; later a session coach picked from the session or with a /command.
 2. Phase 3, all in on the game, brainstormed as a duo and written up in `docs/game-direction-2026-11-17.md`: the creature is the movement (squat, hinge, push, pull, carry, run, hold) with the body parts underneath for HP; Level is the lifetime high-water mark of Power on a standards ladder; the home screen is the roster with today on top; a battle resolves into a verdict for an event and a result that moves power for a test; one talent point a week picks which energy leads the next block. Six of these went to a stakeholder room as a short deck; the room's answers, the starting roster, the coach split and the names and art are open.
 3. Part 1 starts now, small and testable: topic cards the coach picks up (the squat's form, legs, the big three; running's pacing) tested with zero AI calls, and the watch: Garmin's sleep, resting heart rate and runs pulled nightly through the free personal API into Root (recovery) and Current (endurance), with a 28 day resting heart rate baseline, so HP has last night in it. The roster screens follow the moment names exist.
 4. Other activities (padel, cycling, swimming, climbing, yoga, walks) with their qualities, and a better conversation: a coach that keeps a thread over days and answers from the person's own numbers.
@@ -62,6 +62,7 @@ Measured in production, 24 November to 1 December: 14 replies, 5 right, 7 partly
 
 | Date | What changed in the pitch |
 |---|---|
+| 2026-12-02 | Next sprint set by Hiren: gamify it, with visuals inspired by the game. |
 | 2026-12-02 | /week sends the week as a picture in Telegram, the first of the visuals Hiren asked for. |
 | 2026-12-01 | Night: the lift book, so plans take loads from his own logs (loads from nowhere 5 of 12 to 2); visuals in Telegram proposed. |
 | 2026-12-01 | Evening: several coaches as Hiren chose them, a morning huddle of the three and the guide the rest of the day; a review of every plan against what was done showed loads are the gap left. |
