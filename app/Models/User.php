@@ -117,7 +117,8 @@ class User extends Authenticatable
      */
     public function activityLogs(): HasMany
     {
-        return $this->hasMany(ActivityLog::class)->latest();
+        // Two logs from one message share a second; the ULID keeps them in the order they were written.
+        return $this->hasMany(ActivityLog::class)->latest()->latest('id');
     }
 
     /** @return HasMany<DiaryEntry, $this> */
