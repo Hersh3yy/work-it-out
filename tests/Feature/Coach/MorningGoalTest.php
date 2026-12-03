@@ -23,6 +23,7 @@ beforeEach(function (): void {
 });
 
 it('names no goal when the goals table is empty, whatever the model wrote', function (): void {
+    $this->travelTo(now()->next('Wednesday')->setTime(8, 0));
     $user = linkedUser();
     $coach = fakeCoach(new FakeCoachAdvisor(NAMES_A_GOAL_FROM_THE_NOTES));
 
@@ -36,6 +37,7 @@ it('names no goal when the goals table is empty, whatever the model wrote', func
 });
 
 it('puts the app\'s goal line where the model named a goal of its own', function (): void {
+    $this->travelTo(now()->next('Wednesday')->setTime(8, 0));
     $user = linkedUser();
     $user->goals()->create(['kind' => GoalKind::Event, 'name' => 'rave', 'description' => 'rave in three weeks', 'target_on' => today()->addDays(21)->toDateString()]);
     $goalLine = (string) GoalFacts::for($user, QualitySheet::for($user)->power)->nearestLine();

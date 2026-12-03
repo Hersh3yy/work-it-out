@@ -17,6 +17,7 @@ use App\Enums\CoachTurnKind;
 use App\Exceptions\AiUnavailable;
 use App\Exceptions\ChatUnavailable;
 use App\Exceptions\RecipientUnreachable;
+use App\Fitness\BodyPartReadiness;
 use App\Fitness\QualitySheet;
 use App\Goals\GoalFacts;
 use App\Models\ChannelIdentity;
@@ -72,7 +73,7 @@ final readonly class SendDailyCoaching
 
         return $this->coach->handle(
             $user,
-            $this->brief($qualities, $goal),
+            $this->brief($qualities, BodyPartReadiness::for($user), $goal),
             AnswerDepth::Plan,
             CoachTurnKind::Daily,
             new GoalComesFromTheGoalsTable($goal),
@@ -82,9 +83,9 @@ final readonly class SendDailyCoaching
         )->answer;
     }
 
-    private function brief(QualitySheet $qualities, ?string $goal): string
+    private function brief(QualitySheet $qualities, BodyPartReadiness $bodyParts, ?string $goal): string
     {
-        return sprintf(self::BRIEF, now()->format('l'), today()->toDateString())."\n\n".$qualities->todayLine()."\n".($goal ?? self::NO_GOAL);
+        return sprintf(self::BRIEF, now()->format('l'), today()->toDateString())."\n\n".$qualities->todayLine()."\n".$bodyParts->line()."\n".($goal ?? self::NO_GOAL);
     }
 
     /** After the last failed try: one line instead of a day skipped in silence. */

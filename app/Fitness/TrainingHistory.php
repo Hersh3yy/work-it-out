@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Fitness;
 
+use App\Enums\BodyArea;
 use App\Models\ExerciseEntry;
 use App\Models\Limitation;
 use App\Models\User;
@@ -78,6 +79,20 @@ final readonly class TrainingHistory
         $daysAgo = $this->training($quality, (int) config('fitness.history_days'))->map($this->daysAgo(...))->min();
 
         return $daysAgo === null ? null : $this->on->subDays($daysAgo);
+    }
+
+    /**
+     * The newest entries in this history that loaded the area (by what the
+     * catalogue says each exercise loads), all from that one day.
+     *
+     * @return Collection<int, ExerciseEntry>
+     */
+    public function lastLoading(BodyArea $area): Collection
+    {
+        $loading = $this->entries->filter(static fn (ExerciseEntry $entry): bool => in_array($area, ExerciseCatalogue::areasFor($entry->exercise_name), true));
+        $newest = $loading->map($this->daysAgo(...))->min();
+
+        return $newest === null ? collect() : $loading->filter(fn (ExerciseEntry $entry): bool => $this->daysAgo($entry) === $newest)->values();
     }
 
     /** Days in the last $days without a workout session. */

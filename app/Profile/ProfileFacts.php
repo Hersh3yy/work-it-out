@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Profile;
 
 use App\Contracts\Stats\PersonalRecords;
+use App\Fitness\BodyPartReadiness;
 use App\Fitness\QualitySheet;
 use App\Goals\GoalFacts;
 use App\Models\User;
@@ -66,6 +67,7 @@ final readonly class ProfileFacts
                 ],
             ])->values()->all(),
             'qualities' => $qualities->toArray(),
+            'body_parts' => BodyPartReadiness::for($user)->recovering(),
             'goals' => GoalFacts::for($user, $qualities->power)->toArray(),
             'totals' => [
                 'workout_sessions' => $user->workoutSessions()->count(),

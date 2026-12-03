@@ -32,9 +32,10 @@ final class OverviewController extends Controller
 
         return response()->json([
             'user' => new UserResource($user),
-            'facts' => array_diff_key($facts, array_flip(['qualities', 'goals'])),
+            'facts' => array_diff_key($facts, array_flip(['qualities', 'goals', 'body_parts'])),
             'qualities' => $facts['qualities'],
             'goals' => $facts['goals'],
+            'body_parts' => $facts['body_parts'],
             'week_volume' => WeekVolume::for($user),
             'notes' => [
                 'updated_at' => $version?->created_at?->toIso8601String(),

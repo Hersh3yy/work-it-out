@@ -70,7 +70,7 @@ it('queues the morning message for the people whose hour it is', function (): vo
 });
 
 it('sends the three coaches\' morning huddle, whichever coach the person picked, on every linked chat and keeps it as a daily turn', function (): void {
-    $this->travelTo(now()->setTimezone('Europe/Amsterdam')->setTime(8, 0));
+    $this->travelTo(now()->setTimezone('Europe/Amsterdam')->next('Wednesday')->setTime(8, 0));
     $user = activeLinkedUser();
     $user->update(['trainer_persona' => TrainerPersona::Shen]);
     $coach = fakeCoach(new FakeCoachAdvisor("Wednesday: legs without the spine.\n1. Leg extension 3x12"));
