@@ -74,6 +74,16 @@ final class Canvas
         }
     }
 
+    public function circle(int $centreX, int $centreY, int $diameter, string $colour): void
+    {
+        imagefilledellipse($this->image, $centreX, $centreY, $diameter, $diameter, $this->colour($colour));
+    }
+
+    public function box(int $x, int $y, int $width, int $height, string $colour = self::INK_SOFT): void
+    {
+        imagefilledrectangle($this->image, $x, $y, $x + $width, $y + $height, $this->colour($colour));
+    }
+
     public function line(int $x, int $y, int $width, string $colour = self::LINE): void
     {
         imagefilledrectangle($this->image, $x, $y, $x + $width, $y + 1, $this->colour($colour));

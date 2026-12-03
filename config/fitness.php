@@ -26,6 +26,8 @@ return [
             'Deadlift' => 1.5,
             'Bench Press' => 1.0,
             'Overhead Press' => 0.65,
+            // Added 3 Dec for the pull member (Hiren's roster): a barbell row at about 0.9 x body weight for an intermediate lifter. From memory, to verify.
+            'Barbell Row' => 0.9,
         ],
 
         // Method card 2, measure two: WHO 2020, 150 minutes of moderate activity a week.

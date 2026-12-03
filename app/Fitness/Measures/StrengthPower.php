@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Fitness\Measures;
 
+use App\Fitness\ExerciseCatalogue;
+use App\Fitness\MovementPattern;
 use App\Fitness\PowerReading;
 use App\Fitness\TrainingHistory;
 use App\Models\ExerciseEntry;
@@ -12,10 +14,13 @@ use App\Services\Exercises\ExerciseAliases;
 
 /**
  * The best estimated one-rep max of a main lift, per kilo of body weight,
- * against that lift's standard.
+ * against that lift's standard; for one movement only the main lifts of
+ * that movement count (the squat member, the push member).
  */
 final readonly class StrengthPower implements PowerMeasure
 {
+    public function __construct(private ?MovementPattern $pattern = null) {}
+
     public function measure(TrainingHistory $history): ?PowerReading
     {
         if ($history->bodyWeightKg === null) {
@@ -55,12 +60,17 @@ final readonly class StrengthPower implements PowerMeasure
     private function standardFor(string $exercise): ?float
     {
         foreach (config('fitness.power.strength_standards') as $lift => $standard) {
-            if (ExerciseAliases::key($lift) === ExerciseAliases::key($exercise)) {
+            if (ExerciseAliases::key($lift) === ExerciseAliases::key($exercise) && $this->isOfThisMovement($lift)) {
                 return (float) $standard;
             }
         }
 
         return null;
+    }
+
+    private function isOfThisMovement(string $lift): bool
+    {
+        return $this->pattern === null || ExerciseCatalogue::renaming($lift)?->pattern === $this->pattern;
     }
 
     private function bestOneRepMax(ExerciseEntry $entry): ?float
