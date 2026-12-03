@@ -285,6 +285,10 @@ Weekend cut (minimum to log from the phone, laptop running, no deploy): M0, M1, 
 
 <!-- Newest first. One entry per working session. Terse, factual, honest. Append only. -->
 
+### 2026-12-04 — the weekly talent point
+- `/focus lifting|endurance|recovery` (or a coach's name): `App\Fitness\WeekFocusChoice`, `App\Models\WeekFocus` (`week_focuses`, additive migration `2026_12_04_000001`, `protected $table` because Laravel pluralises it to `week_foci`). A Sunday pick counts for the coming week; a second pick changes it; nothing saves up (the direction doc left this open; a saved-up point would be a currency). `CoachContext.this_week_leans_on`, a coach prompt line, the Sunday chronicle asks until it is picked, `CrewPicture::roster` and the overview's `week_focus` show it; feetness-app Home shows it.
+- On his data through Mistral EU: a lifting week planned squat 5x5 @ 82.5 and cable row 4x10 @ 54.5 (the lift book's next steps), an endurance week a 1.5 km run and an incline walk; both rested the upper body after yesterday (body-part HP). 676 tests on SQLite and Postgres.
+
 ### 2026-12-03 (night) — level-up cards and Home as the crew
 - `App\Jobs\AnnouncePromotions` after every saved log (`App\Listeners\CelebratePromotions`, 10 s after the receipt): a level-up card (`CrewPicture::promotion`) per member whose level rose since `users.crew_levels` (additive migration `2026_12_03_000001`); the first run only remembers, so the deploy sends nothing; `CREW_PROMOTIONS_ENABLED`, off in `tests/TestCase.php`. The overview sends `crew`; the chronicle counts crew levels; the roster's today line has ready, go lighter and resting.
 - feetness-app: Home is the crew (`CrewRoster`, `CrewCard`), battles under it; the qualities grid stays for an API without `crew`.

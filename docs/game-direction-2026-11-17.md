@@ -113,6 +113,7 @@ Rejected: the roster first, because screens would be built twice if decision 1 o
 - Plain words in the chat; game words (level, HP, power, battle) only in the pictures the bot sends.
 - The starting roster: squat, hinge, push, pull, run and hold. Carry joins later.
 - Plain movement names and simple shapes (a round token with the first letter in the coach's colour) until the creative session.
+- The weekly talent point does not save up (4 Dec): one pick a week, `/focus`, changeable within the week.
 - Built the same day: `App\Fitness\Member` and `Crew` (Level as the high-water mark of power in tenths of the standard, HP from the body parts of each member's signature exercise), `/crew` and `/crew <member>`, body-part HP, `/chronicle`.
 
 ## What is still open
