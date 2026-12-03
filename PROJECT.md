@@ -285,6 +285,10 @@ Weekend cut (minimum to log from the phone, laptop running, no deploy): M0, M1, 
 
 <!-- Newest first. One entry per working session. Terse, factual, honest. Append only. -->
 
+### 2026-12-04 (later) — battles
+- `App\Goals\Battle` (build step 15): a dated goal calls on the members it needs (event run and hold, distance run, lift its own member by its words, carry hinge and hold, body weight run and squat), days left, build or taper, preparedness per member. Once the date has passed: a test is won or not by the number in the goal's words against the best result of its last week; an event says how each member arrived (HP on the day). `/goals` sends `BattlePicture` (closed in the last week and ahead); the chronicle names each verdict. Log dates compared with `whereDate` (SQLite keeps a time on date columns, so a result on the day was missed).
+- 686 tests on SQLite and Postgres; the card checked by eye on made-up goals (none in production). The game sprint's code and picture items are done; left: his push, the row repairs, a first-week coach:review. The Theme strategy (step 10) is not needed for his choice of words.
+
 ### 2026-12-04 — the weekly talent point
 - `/focus lifting|endurance|recovery` (or a coach's name): `App\Fitness\WeekFocusChoice`, `App\Models\WeekFocus` (`week_focuses`, additive migration `2026_12_04_000001`, `protected $table` because Laravel pluralises it to `week_foci`). A Sunday pick counts for the coming week; a second pick changes it; nothing saves up (the direction doc left this open; a saved-up point would be a currency). `CoachContext.this_week_leans_on`, a coach prompt line, the Sunday chronicle asks until it is picked, `CrewPicture::roster` and the overview's `week_focus` show it; feetness-app Home shows it.
 - On his data through Mistral EU: a lifting week planned squat 5x5 @ 82.5 and cable row 4x10 @ 54.5 (the lift book's next steps), an endurance week a 1.5 km run and an incline walk; both rested the upper body after yesterday (body-part HP). 676 tests on SQLite and Postgres.

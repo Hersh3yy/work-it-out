@@ -36,6 +36,7 @@ Live for one person (Hiren) since 18 October 2026, on Mistral Medium (EU) since 
 | Goals with a date: "rave on 13 December" is saved and its date asked when missing; /goals shows build or taper and how ready each demanded quality is | on master since 17 November |
 | The coach, the morning message and the app read the qualities and goals; the receipt says what a workout trained | on master since 17 November |
 | A conversation, not a form: the reader keeps everything said beside the sets (a past load, a reason, a plan for another day, a feeling, a question) and the receipt says it back; every log gets the coach's comment or one question back; plans are new each time and start from what was just logged | on master since 18 November, not yet deployed |
+| Battles: a goal with a date calls on the crew members it needs; /goals shows them as a picture with days left and how prepared each member is, and after the date a verdict (won or not by his own number, or how he arrived for an event) | on master since 4 December, not yet deployed |
 | The weekly talent point: /focus lifting, endurance or recovery picks what the week leans on, and the coach plans the week that way | on master since 4 December, not yet deployed |
 | Level-up cards: a picture after the log that raises a member, once per level; the app's Home is the crew | on master and the app's main since 3 December, not yet deployed |
 | The crew: his movements (squat, hinge, push, pull, run, hold) as his own creatures, each with a level that only goes up with training, a power for now and HP for today; /crew shows the roster as a picture, /crew squat one member's card with what the next level takes | on master since 3 December, not yet deployed |
@@ -66,6 +67,7 @@ Measured in production, 24 November to 1 December: 14 replies, 5 right, 7 partly
 
 | Date | What changed in the pitch |
 |---|---|
+| 2026-12-04 | Battles with verdicts; the game sprint's building is done, the push is next. |
 | 2026-12-04 | The weekly talent point: he picks what the week leans on and the coach follows it. |
 | 2026-12-03 | Night: level-up cards in Telegram and the app's Home as the crew. |
 | 2026-12-03 | The crew: Hiren chose the roster and the words; his movements are creatures he trains, levels only go up; /crew and member cards as pictures. |
