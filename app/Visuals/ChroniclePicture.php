@@ -20,8 +20,6 @@ final readonly class ChroniclePicture
 
     private const int ROW = 46;
 
-    private const array QUALITY_NAME = ['power' => 'Explosive power'];
-
     public static function of(WeekChronicle $week): string
     {
         $items = [...self::recordLines($week), ...self::levelLines($week), ...self::battleLines($week)];
@@ -67,7 +65,7 @@ final readonly class ChroniclePicture
     /** @return list<array{0: string, 1: string}> */
     private static function levelLines(WeekChronicle $week): array
     {
-        return array_map(static fn (array $l): array => [sprintf('%s level %d to %d', self::QUALITY_NAME[$l['quality']] ?? ucfirst($l['quality']), $l['from'], $l['to']), Canvas::TEAL], $week->levels);
+        return array_map(static fn (array $l): array => [sprintf('%s reached level %d (was %d)', $l['member'], $l['to'], $l['from']), Canvas::TEAL], $week->levels);
     }
 
     /** @return list<array{0: string, 1: string}> */

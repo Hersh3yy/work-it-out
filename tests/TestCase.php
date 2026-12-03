@@ -30,6 +30,9 @@ abstract class TestCase extends BaseTestCase
 
         // Failed logins wait 200 ms on purpose against timing attacks; tests need no such wait.
         config(['auth.timebox_duration' => 0]);
+
+        // Level-up cards send pictures; the tests of promotions switch them on.
+        config(['fitness.promotions_enabled' => false]);
     }
 
     /**

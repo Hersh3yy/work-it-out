@@ -19,7 +19,7 @@ function liftedOn(User $user, CarbonImmutable $day, array $exercises): void
 
 function chronicleWeek(): User
 {
-    $user = User::factory()->create();
+    $user = User::factory()->create(['current_weight_kg' => 100]);
     $monday = CarbonImmutable::parse('2026-11-30');
     liftedOn($user, $monday->subDays(10), [lift('Squat', 70.0, 5, 5), lift('Bench Press', 80.0, 5, 5)]);
     liftedOn($user, $monday, [lift('Squat', 80.0, 5, 5)]);
@@ -35,7 +35,7 @@ it('tells the week: the days trained, the lifts that beat their best, the levels
     expect($week->sessions())->toBe(2)
         ->and(array_column($week->days, 'trained'))->toBe([['Squat'], [], [], ['Bench Press', 'Dumbbell Row'], [], [], []])
         ->and($week->records)->toBe([['lift' => 'Squat', 'kg' => 80.0, 'before' => 70.0]])
-        ->and(array_column($week->levels, 'quality'))->toContain('strength')
+        ->and($week->levels)->toBe([['member' => 'Squat', 'from' => 6, 'to' => 7]])
         ->and($week->battles)->toBe([]);
 });
 

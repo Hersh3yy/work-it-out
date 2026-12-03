@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api;
 
 use App\Actions\Limitations\ResolveLimitation;
+use App\Fitness\Crew;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ActivityLogResource;
 use App\Http\Resources\LimitationResource;
@@ -36,6 +37,7 @@ final class OverviewController extends Controller
             'qualities' => $facts['qualities'],
             'goals' => $facts['goals'],
             'body_parts' => $facts['body_parts'],
+            'crew' => Crew::for($user),
             'week_volume' => WeekVolume::for($user),
             'notes' => [
                 'updated_at' => $version?->created_at?->toIso8601String(),

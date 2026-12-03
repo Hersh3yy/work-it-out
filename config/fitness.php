@@ -52,6 +52,9 @@ return [
         ],
     ],
 
+    // A level-up card after a log that raised a crew member (App\Jobs\AnnouncePromotions).
+    'promotions_enabled' => (bool) env('CREW_PROMOTIONS_ENABLED', true),
+
     'readiness' => [
         // Convention, about 48 to 72 hours between hard sessions for the same quality (ACSM guidance, from memory, to verify): readiness on the day it worked and the days after; full from then on.
         'full' => 100,

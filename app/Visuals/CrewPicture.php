@@ -85,6 +85,31 @@ final readonly class CrewPicture
         return $canvas->png();
     }
 
+    /**
+     * A member's level-up: the old and new level, the card, and what the next one takes.
+     *
+     * @param  array{member: string, label: string, energy: string, level: int, power: float|null, hp: int, last_trained_on: string|null}  $member
+     * @param  list<string>  $lines
+     */
+    public static function promotion(array $member, int $from, array $lines): string
+    {
+        $colour = self::ENERGY_COLOUR[$member['energy']] ?? Canvas::MIST;
+        $canvas = new Canvas(self::WIDTH, 260 + self::CARD + 80 + count($lines) * 48 + 120);
+        $canvas->text(self::MARGIN, 110, 'Level up', 52, $colour, bold: true);
+        $canvas->text(self::MARGIN, 170, sprintf('%s reached level %d (was %d)', $member['label'], $member['level'], $from), 28, Canvas::PAPER);
+        self::card($canvas, $member, self::MARGIN, 230, self::WIDTH - 2 * self::MARGIN);
+        $y = 230 + self::CARD + 80;
+
+        foreach ($lines as $line) {
+            $canvas->text(self::MARGIN, $y, $line, 24, Canvas::PAPER);
+            $y += 48;
+        }
+
+        $canvas->text(self::MARGIN, $canvas->height - 44, 'Feetness · earned with your own training, no AI', 18, Canvas::MUTED);
+
+        return $canvas->png();
+    }
+
     /** @param  array{label: string}  $member */
     private static function token(Canvas $canvas, array $member, int $x, int $y, int $diameter, string $colour): void
     {
@@ -96,11 +121,13 @@ final readonly class CrewPicture
     /** @param  list<array{label: string, hp: int}>  $crew */
     private static function today(array $crew): string
     {
-        $resting = array_column(array_filter($crew, static fn (array $m): bool => $m['hp'] < 70), 'label');
         $ready = array_column(array_filter($crew, static fn (array $m): bool => $m['hp'] >= 100), 'label');
+        $lighter = array_column(array_filter($crew, static fn (array $m): bool => $m['hp'] >= 70 && $m['hp'] < 100), 'label');
+        $resting = array_column(array_filter($crew, static fn (array $m): bool => $m['hp'] < 70), 'label');
 
         return 'Today: '.implode(' · ', array_filter([
             $ready === [] ? null : implode(', ', $ready).' ready',
+            $lighter === [] ? null : implode(', ', $lighter).' go lighter',
             $resting === [] ? null : implode(', ', $resting).' resting',
         ]));
     }

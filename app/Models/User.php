@@ -19,6 +19,9 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
+/**
+ * @property array<string, int>|null $crew_levels the crew levels last announced (App\Jobs\AnnouncePromotions)
+ */
 #[Fillable([
     'name',
     'email',
@@ -56,6 +59,7 @@ class User extends Authenticatable
             'current_weight_kg' => 'decimal:2',
             'weekly_adherence_rate' => 'decimal:2',
             'last_active_at' => 'datetime',
+            'crew_levels' => 'array',
         ];
     }
 

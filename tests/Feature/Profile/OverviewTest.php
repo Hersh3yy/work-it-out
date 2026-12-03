@@ -65,3 +65,16 @@ it('breaks the week volume down by session and exercise, summing to the week tot
         ->assertJsonPath('week_volume.sessions.0.exercises.1', ['name' => 'Dumbbell Row', 'volume_kg' => 850])
         ->assertJsonPath('week_volume.sessions.1.exercises.0', ['name' => 'Bench Press', 'volume_kg' => 2000]);
 });
+
+it('gives the app the crew with level, power and HP per member', function (): void {
+    $user = User::factory()->create(['current_weight_kg' => 100]);
+    app(RecordSmartLog::class)->handle($user, 'squats', workoutFacts([lift('Squat', 100.0, 5, 5)]));
+
+    $this->actingAs($user, 'sanctum')->getJson('/api/me/overview')
+        ->assertOk()
+        ->assertJsonCount(6, 'crew')
+        ->assertJsonPath('crew.0.member', 'squat')
+        ->assertJsonPath('crew.0.level', 9)
+        ->assertJsonPath('crew.0.hp', 40)
+        ->assertJsonPath('crew.2.member', 'push');
+});

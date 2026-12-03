@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 namespace App\Profile;
 
-use App\Fitness\Quality;
-use App\Fitness\QualityLevel;
+use App\Fitness\Crew;
 use App\Models\ActivityLog;
 use App\Models\ExerciseEntry;
 use App\Models\ExerciseSet;
@@ -26,7 +25,7 @@ final readonly class WeekChronicle
     /**
      * @param  list<array{day: string, trained: list<string>}>  $days
      * @param  list<array{lift: string, kg: float, before: float}>  $records
-     * @param  list<array{quality: string, from: int, to: int}>  $levels
+     * @param  list<array{member: string, from: int, to: int}>  $levels
      * @param  list<string>  $battles
      */
     private function __construct(
@@ -98,15 +97,20 @@ final readonly class WeekChronicle
             ->values()->all();
     }
 
-    /** @return list<array{quality: string, from: int, to: int}> */
+    /**
+     * The crew members whose level rose between the eve of the week and its last day (or today).
+     *
+     * @return list<array{member: string, from: int, to: int}>
+     */
     private static function levels(User $user, CarbonImmutable $monday): array
     {
-        $start = QualityLevel::for($user, $monday->subDay());
-        $now = QualityLevel::for($user);
+        $start = array_column(Crew::for($user, $monday->subDay()), 'level', 'label');
+        $end = array_column(Crew::for($user, CarbonImmutable::today()->min($monday->endOfWeek())), 'level', 'label');
 
         return array_values(array_filter(array_map(
-            static fn (Quality $quality): array => ['quality' => $quality->value, 'from' => $start->of($quality), 'to' => $now->of($quality)],
-            Quality::cases(),
+            static fn (string $label, int $level): array => ['member' => $label, 'from' => (int) ($start[$label] ?? 0), 'to' => $level],
+            array_keys($end),
+            $end,
         ), static fn (array $row): bool => $row['to'] > $row['from']));
     }
 
