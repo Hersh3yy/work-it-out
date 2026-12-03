@@ -107,6 +107,14 @@ Pick: topic cards and the watch now, small and testable, while the creative sess
 
 Rejected: the roster first, because screens would be built twice if decision 1 or the art changes shape.
 
+## Decided by Hiren on 3 December
+
+- In his words: like that kind of world, but instead of monsters you train yourself; your own creatures need training to get a higher level. The creatures are his movements.
+- Plain words in the chat; game words (level, HP, power, battle) only in the pictures the bot sends.
+- The starting roster: squat, hinge, push, pull, run and hold. Carry joins later.
+- Plain movement names and simple shapes (a round token with the first letter in the coach's colour) until the creative session.
+- Built the same day: `App\Fitness\Member` and `Crew` (Level as the high-water mark of power in tenths of the standard, HP from the body parts of each member's signature exercise), `/crew` and `/crew <member>`, body-part HP, `/chronicle`.
+
 ## What is still open
 
 - The room's answers to the six questions of the deck.

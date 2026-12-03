@@ -285,6 +285,11 @@ Weekend cut (minimum to log from the phone, laptop running, no deploy): M0, M1, 
 
 <!-- Newest first. One entry per working session. Terse, factual, honest. Append only. -->
 
+### 2026-12-03 (later) — the crew
+- Hiren took the three defaults: plain words in chat and game words in pictures; roster squat, hinge, push, pull, run, hold; plain names and simple shapes. His framing: like that world of creatures, but you train yourself, and your own creatures need training to level. Written into `docs/game-direction-2026-11-17.md`.
+- `App\Fitness\Member` (build step 11): power per member (`StrengthPower` takes a movement: only that movement's standard lifts count; run is the endurance measure, hold the core measure), Level the highest power reached in the last year in tenths of the standard (never drops), HP the lowest body part of the member's signature exercise. `App\Fitness\Crew`, `App\Fitness\MemberStory` (best, next rung, the lift book's next step). `/crew` and `/crew <member>` (`CrewPicture`, round tokens until there is art). Added `Barbell Row` 0.9 x body weight as the pull standard, from memory, to verify (build step 18). 661 tests on SQLite; Postgres and a real-data render not run (Docker down); checked by eye on a made-up week.
+- Level sweeps every trained day of the last year through `TrainingHistory`: fine for one person, store snapshots before testers.
+
 ### 2026-12-03 — game sprint started: body-part HP and /chronicle
 - Hiren via the coordinator: "it is now next sprint, lets go" (ClickUp 123kjkdrf3y). Started on what does not wait for his three decisions (plain or game words, the starting roster, names and art).
 - Body-part HP (build step 12): `App\Fitness\BodyPartReadiness` applies the readiness step table to each `BodyArea` by the catalogue's `loads`, capped by a limitation on the area (`TrainingHistory::lastLoading`). In `ProfileFacts.body_parts` (so the coach sees it), the overview's `body_parts`, and a line in the morning brief; the coach prompt puts today's work on fresh parts. Not tried on Medium: Docker stopped mid-session, so the replay and the Postgres suite did not run.

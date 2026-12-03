@@ -36,6 +36,7 @@ Live for one person (Hiren) since 18 October 2026, on Mistral Medium (EU) since 
 | Goals with a date: "rave on 13 December" is saved and its date asked when missing; /goals shows build or taper and how ready each demanded quality is | on master since 17 November |
 | The coach, the morning message and the app read the qualities and goals; the receipt says what a workout trained | on master since 17 November |
 | A conversation, not a form: the reader keeps everything said beside the sets (a past load, a reason, a plan for another day, a feeling, a question) and the receipt says it back; every log gets the coach's comment or one question back; plans are new each time and start from what was just logged | on master since 18 November, not yet deployed |
+| The crew: his movements (squat, hinge, push, pull, run, hold) as his own creatures, each with a level that only goes up with training, a power for now and HP for today; /crew shows the roster as a picture, /crew squat one member's card with what the next level takes | on master since 3 December, not yet deployed |
 | The game, first parts: HP per body part (a squat today tires the hips and lower back for tomorrow, the shoulders stay fresh) that the coach plans around, and /chronicle, the week's chronicle as a picture (days trained, new bests, levels gained, battles closed) | on master since 3 December, not yet deployed |
 | /week in Telegram: a picture of this week's sessions and kilograms and how ready each of the six qualities is today, drawn on the server with no AI and no outside service | on master since 2 December, not yet deployed |
 | A lift book computed in code: every lift's last sets and its next step (2.5 kg when every set was done), which the coach copies instead of inventing loads; plans with a load from nowhere fell from 5 of 12 to 2 | on master since 1 December, not yet deployed |
@@ -63,6 +64,7 @@ Measured in production, 24 November to 1 December: 14 replies, 5 right, 7 partly
 
 | Date | What changed in the pitch |
 |---|---|
+| 2026-12-03 | The crew: Hiren chose the roster and the words; his movements are creatures he trains, levels only go up; /crew and member cards as pictures. |
 | 2026-12-03 | The game sprint started: HP per body part and the week's chronicle as a picture; the roster, member card and wording wait for Hiren's three decisions. |
 | 2026-12-02 | Next sprint set by Hiren: gamify it, with visuals inspired by the game. |
 | 2026-12-02 | /week sends the week as a picture in Telegram, the first of the visuals Hiren asked for. |
