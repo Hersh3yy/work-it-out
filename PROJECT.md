@@ -285,6 +285,11 @@ Weekend cut (minimum to log from the phone, laptop running, no deploy): M0, M1, 
 
 <!-- Newest first. One entry per working session. Terse, factual, honest. Append only. -->
 
+### 2026-12-03 (night) — level-up cards and Home as the crew
+- `App\Jobs\AnnouncePromotions` after every saved log (`App\Listeners\CelebratePromotions`, 10 s after the receipt): a level-up card (`CrewPicture::promotion`) per member whose level rose since `users.crew_levels` (additive migration `2026_12_03_000001`); the first run only remembers, so the deploy sends nothing; `CREW_PROMOTIONS_ENABLED`, off in `tests/TestCase.php`. The overview sends `crew`; the chronicle counts crew levels; the roster's today line has ready, go lighter and resting.
+- feetness-app: Home is the crew (`CrewRoster`, `CrewCard`), battles under it; the qualities grid stays for an API without `crew`.
+- Checked on the local copy of production (Docker back): 665 tests on SQLite and Postgres; the crew picture and the app's Home in the browser. His crew: squat 8, push 8, pull 6, hold 3, run 1, hinge 0 (no deadlift logged). His lower-back limitation was resolved on 1 Dec 19:56.
+
 ### 2026-12-03 (later) — the crew
 - Hiren took the three defaults: plain words in chat and game words in pictures; roster squat, hinge, push, pull, run, hold; plain names and simple shapes. His framing: like that world of creatures, but you train yourself, and your own creatures need training to level. Written into `docs/game-direction-2026-11-17.md`.
 - `App\Fitness\Member` (build step 11): power per member (`StrengthPower` takes a movement: only that movement's standard lifts count; run is the endurance measure, hold the core measure), Level the highest power reached in the last year in tenths of the standard (never drops), HP the lowest body part of the member's signature exercise. `App\Fitness\Crew`, `App\Fitness\MemberStory` (best, next rung, the lift book's next step). `/crew` and `/crew <member>` (`CrewPicture`, round tokens until there is art). Added `Barbell Row` 0.9 x body weight as the pull standard, from memory, to verify (build step 18). 661 tests on SQLite; Postgres and a real-data render not run (Docker down); checked by eye on a made-up week.
