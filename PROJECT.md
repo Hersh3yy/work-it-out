@@ -285,6 +285,13 @@ Weekend cut (minimum to log from the phone, laptop running, no deploy): M0, M1, 
 
 <!-- Newest first. One entry per working session. Terse, factual, honest. Append only. -->
 
+### 2026-12-03 — game sprint started: body-part HP and /chronicle
+- Hiren via the coordinator: "it is now next sprint, lets go" (ClickUp 123kjkdrf3y). Started on what does not wait for his three decisions (plain or game words, the starting roster, names and art).
+- Body-part HP (build step 12): `App\Fitness\BodyPartReadiness` applies the readiness step table to each `BodyArea` by the catalogue's `loads`, capped by a limitation on the area (`TrainingHistory::lastLoading`). In `ProfileFacts.body_parts` (so the coach sees it), the overview's `body_parts`, and a line in the morning brief; the coach prompt puts today's work on fresh parts. Not tried on Medium: Docker stopped mid-session, so the replay and the Postgres suite did not run.
+- `/chronicle`: `App\Profile\WeekChronicle` (days trained and with what, lifts that beat their best from before the week, levels gained since Monday, dated goals that closed) drawn by `App\Visuals\ChroniclePicture`; `App\Channels\SendPicture` is the one place a picture goes to the chats (`/week` uses it too). On demand only. Checked by eye on a made-up week in a scratch SQLite database.
+- Eight morning tests named a weekday in their fake answer and broke on the matching next day (the yesterday rule cuts yesterday's weekday name); the four that failed today are pinned to that weekday. 653 tests on SQLite.
+- Battle card not built: `goals` is empty in production.
+
 ### 2026-12-02 (later) — next sprint set: gamify, with visuals in the game's look
 - Hiren: the next sprint is gamifying Feetness and better visuals inspired by it. ClickUp 123kjkdrf3y: his decisions first (plain or game words, starting roster, names and art), build steps 10 to 16 of `docs/game-direction-2026-11-17.md`, pictures (/crew, member card, promotion and battle cards, Sunday chronicle, Home as the roster), carried over (push, three row repairs, a first-week coach:review). Nothing built.
 

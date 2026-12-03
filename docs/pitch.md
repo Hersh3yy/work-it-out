@@ -2,7 +2,7 @@
 
 Kept current: updated at the end of every working session and whenever Hiren asks. The shareable copy is the private page "Feetness Elevator Pitch" on claude.ai (link in Hiren's notes); this file is the source.
 
-As of 2 December 2026.
+As of 3 December 2026.
 
 ## In 30 seconds
 
@@ -36,6 +36,7 @@ Live for one person (Hiren) since 18 October 2026, on Mistral Medium (EU) since 
 | Goals with a date: "rave on 13 December" is saved and its date asked when missing; /goals shows build or taper and how ready each demanded quality is | on master since 17 November |
 | The coach, the morning message and the app read the qualities and goals; the receipt says what a workout trained | on master since 17 November |
 | A conversation, not a form: the reader keeps everything said beside the sets (a past load, a reason, a plan for another day, a feeling, a question) and the receipt says it back; every log gets the coach's comment or one question back; plans are new each time and start from what was just logged | on master since 18 November, not yet deployed |
+| The game, first parts: HP per body part (a squat today tires the hips and lower back for tomorrow, the shoulders stay fresh) that the coach plans around, and /chronicle, the week's chronicle as a picture (days trained, new bests, levels gained, battles closed) | on master since 3 December, not yet deployed |
 | /week in Telegram: a picture of this week's sessions and kilograms and how ready each of the six qualities is today, drawn on the server with no AI and no outside service | on master since 2 December, not yet deployed |
 | A lift book computed in code: every lift's last sets and its next step (2.5 kg when every set was done), which the coach copies instead of inventing loads; plans with a load from nowhere fell from 5 of 12 to 2 | on master since 1 December, not yet deployed |
 | Recommendations he can trust, fixed at the source: the morning message opens with what was logged yesterday, computed in code; its closing question is chosen in code (body weight, the limitation, never yesterday's again); a goal only from the goals table; a warm-up set and the work sets of one lift stay one entry; "5m 3sec 0.57km" reads right and no pace is asked; a restated entry corrects it; a cable load per side stays per side; a second body area in one message gets its own limitation | on master since 1 December, not yet deployed |
@@ -62,6 +63,7 @@ Measured in production, 24 November to 1 December: 14 replies, 5 right, 7 partly
 
 | Date | What changed in the pitch |
 |---|---|
+| 2026-12-03 | The game sprint started: HP per body part and the week's chronicle as a picture; the roster, member card and wording wait for Hiren's three decisions. |
 | 2026-12-02 | Next sprint set by Hiren: gamify it, with visuals inspired by the game. |
 | 2026-12-02 | /week sends the week as a picture in Telegram, the first of the visuals Hiren asked for. |
 | 2026-12-01 | Night: the lift book, so plans take loads from his own logs (loads from nowhere 5 of 12 to 2); visuals in Telegram proposed. |
