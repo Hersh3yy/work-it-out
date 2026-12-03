@@ -12,6 +12,7 @@ use App\Conversation\Answers\LimitationChoiceAnswer;
 use App\Conversation\Answers\ProfileQuestionAnswer;
 use App\Conversation\Answers\RedFlagScreenAnswer;
 use App\Conversation\Commands\BetterCommand;
+use App\Conversation\Commands\ChronicleCommand;
 use App\Conversation\Commands\DailyCommand;
 use App\Conversation\Commands\GoalsCommand;
 use App\Conversation\Commands\HelpCommand;
@@ -57,6 +58,7 @@ return [
         ProfileCommand::class,
         GoalsCommand::class,
         WeekCommand::class,
+        ChronicleCommand::class,
         LoginCommand::class,
         BetterCommand::class,
         DailyCommand::class,
