@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Profile;
 
 use App\Fitness\Crew;
+use App\Goals\Battle;
 use App\Models\ActivityLog;
 use App\Models\ExerciseEntry;
 use App\Models\ExerciseSet;
@@ -41,15 +42,15 @@ final readonly class WeekChronicle
         $monday = ($inWeek ?? CarbonImmutable::today())->startOfWeek();
         $sunday = $monday->endOfWeek();
         $logs = $user->activityLogs()->with('exerciseEntries.setRows')
-            ->whereBetween('logged_on', [$monday->toDateString(), $sunday->toDateString()])->get();
+            ->whereDate('logged_on', '>=', $monday->toDateString())->whereDate('logged_on', '<=', $sunday->toDateString())->get();
 
         return new self(
             monday: $monday,
             days: self::days($monday, $logs),
             records: self::records($user, $monday, $logs),
             levels: self::levels($user, $monday),
-            battles: $user->goals()->whereBetween('target_on', [$monday->toDateString(), $sunday->toDateString()])->get()
-                ->map(static fn (Goal $goal): string => $goal->name)->values()->all(),
+            battles: $user->goals()->whereDate('target_on', '>=', $monday->toDateString())->whereDate('target_on', '<=', $sunday->toDateString())->get()
+                ->map(static fn (Goal $goal): string => Battle::of($goal)->verdict ?? ucfirst($goal->name).' on '.$goal->target_on?->format('D j M').', still to come.')->values()->all(),
         );
     }
 

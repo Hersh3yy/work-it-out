@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Actions\SmartLog\RevertSmartLog;
 use App\Channels\HandleInboundMessage;
+use App\Channels\Telegram\TelegramChannel;
 use App\Enums\MessageKind;
 use App\Events\GoalRecorded;
 use App\Fitness\Quality;
@@ -11,6 +12,7 @@ use App\Goals\GoalKind;
 use App\Models\Goal;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Event;
+use Tests\Fakes\FakeChatChannel;
 use Tests\Fakes\FakeSmartLogParser;
 
 beforeEach(function (): void {
@@ -83,6 +85,7 @@ it('drops the goal when its message is undone', function (): void {
 
 it('lists goals with the time left, the phase and how ready each demanded quality is', function (): void {
     $user = linkedUser();
+    app()->instance(TelegramChannel::class, $channel = new FakeChatChannel);
     $user->goals()->create(['kind' => GoalKind::Event, 'name' => 'rave', 'description' => 'rave on 13 December', 'target_on' => '2026-12-13']);
     $user->goals()->create(['kind' => GoalKind::Lift, 'name' => 'squat', 'description' => 'squat 100', 'target_on' => null]);
     $user->goals()->create(['kind' => GoalKind::Event, 'name' => 'party', 'description' => 'old party', 'target_on' => '2026-11-01']);

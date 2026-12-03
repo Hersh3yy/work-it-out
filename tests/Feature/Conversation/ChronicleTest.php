@@ -43,7 +43,7 @@ it('names a battle whose date fell in the week', function (): void {
     $user = chronicleWeek();
     $user->goals()->create(['kind' => 'event', 'name' => 'Rave', 'description' => 'dance all night', 'target_on' => '2026-12-05']);
 
-    expect(WeekChronicle::for($user)->battles)->toBe(['Rave']);
+    expect(WeekChronicle::for($user)->battles)->toBe(['Rave: you arrived with Run fresh (HP 100), Hold a little tired (HP 70).']);
 });
 
 it('sends the chronicle as a picture and answers with one line', function (): void {

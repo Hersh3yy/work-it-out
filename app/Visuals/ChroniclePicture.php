@@ -71,7 +71,7 @@ final readonly class ChroniclePicture
     /** @return list<array{0: string, 1: string}> */
     private static function battleLines(WeekChronicle $week): array
     {
-        return array_map(static fn (string $battle): array => ['Battle closed: '.$battle, Canvas::SAGE], $week->battles);
+        return array_map(static fn (string $battle): array => [mb_strlen($battle) > 64 ? mb_substr($battle, 0, 63).'…' : $battle, Canvas::AMBER], $week->battles);
     }
 
     private static function sessions(int $count): string
