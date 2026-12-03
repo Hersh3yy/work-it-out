@@ -131,6 +131,14 @@ class User extends Authenticatable
         return $this->hasMany(DiaryEntry::class)->latest();
     }
 
+    /**
+     * @return HasMany<WeekFocus, $this>
+     */
+    public function weekFocuses(): HasMany
+    {
+        return $this->hasMany(WeekFocus::class);
+    }
+
     /** @return HasMany<Goal, $this> */
     public function goals(): HasMany
     {

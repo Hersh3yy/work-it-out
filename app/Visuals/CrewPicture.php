@@ -26,12 +26,16 @@ final readonly class CrewPicture
     private const array ENERGY_COLOUR = ['lift' => Canvas::CORAL, 'last' => Canvas::TEAL, 'heal' => Canvas::SAGE];
 
     /** @param  list<array{member: string, label: string, energy: string, level: int, power: float|null, hp: int, last_trained_on: string|null}>  $crew */
-    public static function roster(array $crew): string
+    public static function roster(array $crew, ?string $focus = null): string
     {
         $rows = (int) ceil(count($crew) / 2);
         $canvas = new Canvas(self::WIDTH, 300 + $rows * (self::CARD + self::GAP) + 100);
         $canvas->text(self::MARGIN, 110, 'Your crew', 44, Canvas::PAPER, bold: true);
         $canvas->text(self::MARGIN, 160, self::today($crew), 22, Canvas::MIST);
+
+        if ($focus !== null) {
+            $canvas->text(self::WIDTH - self::MARGIN, 110, $focus, 22, Canvas::AMBER, bold: true, alignRight: true);
+        }
         $width = (int) ((self::WIDTH - 2 * self::MARGIN - self::GAP) / 2);
 
         foreach ($crew as $i => $member) {

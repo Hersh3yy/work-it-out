@@ -32,6 +32,8 @@ final class Canvas
 
     public const string SAGE = '#A9C79A';
 
+    public const string AMBER = '#E9B84A';
+
     private GdImage $image;
 
     /** @var array<string, int> */

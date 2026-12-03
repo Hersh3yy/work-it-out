@@ -15,6 +15,7 @@ use App\Conversation\Commands\BetterCommand;
 use App\Conversation\Commands\ChronicleCommand;
 use App\Conversation\Commands\CrewCommand;
 use App\Conversation\Commands\DailyCommand;
+use App\Conversation\Commands\FocusCommand;
 use App\Conversation\Commands\GoalsCommand;
 use App\Conversation\Commands\HelpCommand;
 use App\Conversation\Commands\LoginCommand;
@@ -61,6 +62,7 @@ return [
         WeekCommand::class,
         CrewCommand::class,
         ChronicleCommand::class,
+        FocusCommand::class,
         LoginCommand::class,
         BetterCommand::class,
         DailyCommand::class,

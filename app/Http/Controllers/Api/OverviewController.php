@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Actions\Limitations\ResolveLimitation;
 use App\Fitness\Crew;
+use App\Fitness\WeekFocusChoice;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ActivityLogResource;
 use App\Http\Resources\LimitationResource;
@@ -38,6 +39,7 @@ final class OverviewController extends Controller
             'goals' => $facts['goals'],
             'body_parts' => $facts['body_parts'],
             'crew' => Crew::for($user),
+            'week_focus' => ($focus = WeekFocusChoice::thisWeek($user)) === null ? null : WeekFocusChoice::words($focus),
             'week_volume' => WeekVolume::for($user),
             'notes' => [
                 'updated_at' => $version?->created_at?->toIso8601String(),

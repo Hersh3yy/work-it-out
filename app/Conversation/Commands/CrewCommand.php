@@ -8,6 +8,7 @@ use App\Channels\SendPicture;
 use App\Fitness\Crew;
 use App\Fitness\Member;
 use App\Fitness\MemberStory;
+use App\Fitness\WeekFocusChoice;
 use App\Models\User;
 use App\Visuals\CrewPicture;
 
@@ -35,7 +36,7 @@ final readonly class CrewCommand implements ChatCommand
         $member = Member::tryFrom(mb_strtolower(trim($argument)));
 
         if ($member === null) {
-            $this->picture->handle($user, CrewPicture::roster($crew), 'Your crew');
+            $this->picture->handle($user, CrewPicture::roster($crew, self::focus($user)), 'Your crew');
 
             return $argument === ''
                 ? 'Your movements, each with its level (it only goes up) and how fresh it is today. Send /crew squat for one of them.'
@@ -47,5 +48,13 @@ final readonly class CrewCommand implements ChatCommand
         $this->picture->handle($user, CrewPicture::member($row, $lines), $member->label());
 
         return implode("\n", $lines);
+    }
+
+    /** The week's pick in game words, for the picture. */
+    private static function focus(User $user): ?string
+    {
+        $energy = WeekFocusChoice::thisWeek($user);
+
+        return $energy === null ? null : sprintf('Talent point: %s, %s leads', WeekFocusChoice::words($energy), $energy->coach()->label());
     }
 }

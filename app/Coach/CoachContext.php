@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Coach;
 
+use App\Fitness\Quality;
+use App\Fitness\WeekFocusChoice;
 use App\Interpretation\Aside;
 use App\Limitations\ExerciseLoads;
 use App\Models\ActivityLog;
@@ -49,6 +51,7 @@ final readonly class CoachContext
             'profile_notes' => array_column($user->profileVersions()->first()?->notes ?? [], 'text'),
             'limitations' => self::limitations($user),
             'lift_book' => LiftBook::for($user),
+            'this_week_leans_on' => self::weekFocus($user),
             'recent_logs' => self::recentLogs($user),
             'recent_exchanges' => self::recentTurns($user),
             'messages_not_handled_yet' => self::waitingMessages($user),
@@ -95,6 +98,22 @@ final readonly class CoachContext
                 array_values(array_filter($log->asides(), static fn (Aside $aside): bool => $aside->isFor($day))),
             ))
             ->values()->all();
+    }
+
+    /**
+     * The energy they picked for this week (/focus), with its coach and qualities, or null.
+     *
+     * @return array{focus: string, coach: string, qualities: list<string>}|null
+     */
+    private static function weekFocus(User $user): ?array
+    {
+        $energy = WeekFocusChoice::thisWeek($user);
+
+        return $energy === null ? null : [
+            'focus' => WeekFocusChoice::words($energy),
+            'coach' => $energy->coach()->label(),
+            'qualities' => array_map(static fn (Quality $quality): string => $quality->value, $energy->qualities()),
+        ];
     }
 
     /**
