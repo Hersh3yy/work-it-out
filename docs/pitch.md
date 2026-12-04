@@ -27,23 +27,23 @@ Live for one person (Hiren) since 18 October 2026, on Mistral Medium (EU) since 
 | Free-text logging over Telegram: sets, loads, per-set lists, runs, body weight | live |
 | Injuries: red-flag words answered before any AI, area and severity stored, how it is going, load checks on receipts | live |
 | The coach: questions and a morning message from the person's own history, three voices | live on Mistral Medium (EU) since 17 November |
-| Several coaches: the morning message is a huddle where Lt. Surge (strength, power), Shen (endurance, core) and Latika (mobility, recovery, injuries) each say one line about today; through the day the bot answers as the guide; `coach:review` lists every plan beside what was done after it with six checks | on master since 1 December, not yet deployed |
+| Several coaches: the morning message is a huddle where Lt. Surge (strength, power), Shen (endurance, core) and Latika (mobility, recovery, injuries) each say one line about today; through the day the bot answers as the guide; `coach:review` lists every plan beside what was done after it with six checks | live since 4 December |
 | The written profile, rebuilt from logs with citations | live |
 | The app: home with facts, notes, injuries, the six qualities with level, power and today's readiness, goals, and the week's volume broken down by session and exercise; the log history with sets as they were done; sign-in by one-time link | runs locally on main since 1 December; Netlify and HTTPS are the next steps |
-| Safety: no message lost when the AI is down, a per-person limit, a spend cap, danger words first | on master since 17 November |
-| Parsing every common way people text a workout: timed and distance sets, supersets with rounds, bodyweight, assisted help, effort, pounds and miles | on master since 17 November |
-| The game's foundation in plain words: three energies, six qualities each with a level, a power and today's readiness, one exercise catalogue, daily snapshots | on master since 17 November |
-| Goals with a date: "rave on 13 December" is saved and its date asked when missing; /goals shows build or taper and how ready each demanded quality is | on master since 17 November |
-| The coach, the morning message and the app read the qualities and goals; the receipt says what a workout trained | on master since 17 November |
-| A conversation, not a form: the reader keeps everything said beside the sets (a past load, a reason, a plan for another day, a feeling, a question) and the receipt says it back; every log gets the coach's comment or one question back; plans are new each time and start from what was just logged | on master since 18 November, not yet deployed |
-| Battles: a goal with a date calls on the crew members it needs; /goals shows them as a picture with days left and how prepared each member is, and after the date a verdict (won or not by his own number, or how he arrived for an event) | on master since 4 December, not yet deployed |
-| The weekly talent point: /focus lifting, endurance or recovery picks what the week leans on, and the coach plans the week that way | on master since 4 December, not yet deployed |
-| Level-up cards: a picture after the log that raises a member, once per level; the app's Home is the crew | on master and the app's main since 3 December, not yet deployed |
-| The crew: his movements (squat, hinge, push, pull, run, hold) as his own creatures, each with a level that only goes up with training, a power for now and HP for today; /crew shows the roster as a picture, /crew squat one member's card with what the next level takes | on master since 3 December, not yet deployed |
-| The game, first parts: HP per body part (a squat today tires the hips and lower back for tomorrow, the shoulders stay fresh) that the coach plans around, and /chronicle, the week's chronicle as a picture (days trained, new bests, levels gained, battles closed) | on master since 3 December, not yet deployed |
-| /week in Telegram: a picture of this week's sessions and kilograms and how ready each of the six qualities is today, drawn on the server with no AI and no outside service | on master since 2 December, not yet deployed |
-| A lift book computed in code: every lift's last sets and its next step (2.5 kg when every set was done), which the coach copies instead of inventing loads; plans with a load from nowhere fell from 5 of 12 to 2 | on master since 1 December, not yet deployed |
-| Recommendations he can trust, fixed at the source: the morning message opens with what was logged yesterday, computed in code; its closing question is chosen in code (body weight, the limitation, never yesterday's again); a goal only from the goals table; a warm-up set and the work sets of one lift stay one entry; "5m 3sec 0.57km" reads right and no pace is asked; a restated entry corrects it; a cable load per side stays per side; a second body area in one message gets its own limitation | on master since 1 December, not yet deployed |
+| Safety: no message lost when the AI is down, a per-person limit, a spend cap, danger words first | live since 17 November |
+| Parsing every common way people text a workout: timed and distance sets, supersets with rounds, bodyweight, assisted help, effort, pounds and miles | live since 17 November |
+| The game's foundation in plain words: three energies, six qualities each with a level, a power and today's readiness, one exercise catalogue, daily snapshots | live since 17 November |
+| Goals with a date: "rave on 13 December" is saved and its date asked when missing; /goals shows build or taper and how ready each demanded quality is | live since 17 November |
+| The coach, the morning message and the app read the qualities and goals; the receipt says what a workout trained | live since 17 November |
+| A conversation, not a form: the reader keeps everything said beside the sets (a past load, a reason, a plan for another day, a feeling, a question) and the receipt says it back; every log gets the coach's comment or one question back; plans are new each time and start from what was just logged | live since 18 November, not yet deployed |
+| Battles: a goal with a date calls on the crew members it needs; /goals shows them as a picture with days left and how prepared each member is, and after the date a verdict (won or not by his own number, or how he arrived for an event) | live since 4 December |
+| The weekly talent point: /focus lifting, endurance or recovery picks what the week leans on, and the coach plans the week that way | live since 4 December |
+| Level-up cards: a picture after the log that raises a member, once per level; the app's Home is the crew | live since 4 December |
+| The crew: his movements (squat, hinge, push, pull, run, hold) as his own creatures, each with a level that only goes up with training, a power for now and HP for today; /crew shows the roster as a picture, /crew squat one member's card with what the next level takes | live since 4 December |
+| The game, first parts: HP per body part (a squat today tires the hips and lower back for tomorrow, the shoulders stay fresh) that the coach plans around, and /chronicle, the week's chronicle as a picture (days trained, new bests, levels gained, battles closed) | live since 4 December |
+| /week in Telegram: a picture of this week's sessions and kilograms and how ready each of the six qualities is today, drawn on the server with no AI and no outside service | live since 4 December |
+| A lift book computed in code: every lift's last sets and its next step (2.5 kg when every set was done), which the coach copies instead of inventing loads; plans with a load from nowhere fell from 5 of 12 to 2 | live since 4 December |
+| Recommendations he can trust, fixed at the source: the morning message opens with what was logged yesterday, computed in code; its closing question is chosen in code (body weight, the limitation, never yesterday's again); a goal only from the goals table; a warm-up set and the work sets of one lift stay one entry; "5m 3sec 0.57km" reads right and no pace is asked; a restated entry corrects it; a cable load per side stays per side; a second body area in one message gets its own limitation | live since 4 December |
 | The world on top: names, art, the roster and battle screens | designed, waits for the creative session |
 
 Measured: 628 automated tests on master, none of which call a model; about 4.5 seconds for a log with the coach's comment, about 2.3 for a question, on the EU model; about 2 cents per log with its comment, about $2.30 a month per person at two logs, two questions and a morning message a day.
@@ -67,6 +67,7 @@ Measured in production, 24 November to 1 December: 14 replies, 5 right, 7 partly
 
 | Date | What changed in the pitch |
 |---|---|
+| 2026-12-04 | Pushed: everything since 17 November is live (deploy 161). |
 | 2026-12-04 | Battles with verdicts; the game sprint's building is done, the push is next. |
 | 2026-12-04 | The weekly talent point: he picks what the week leans on and the coach follows it. |
 | 2026-12-03 | Night: level-up cards in Telegram and the app's Home as the crew. |

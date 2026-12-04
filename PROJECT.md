@@ -285,6 +285,10 @@ Weekend cut (minimum to log from the phone, laptop running, no deploy): M0, M1, 
 
 <!-- Newest first. One entry per working session. Terse, factual, honest. Append only. -->
 
+### 2026-12-04 — pushed and live
+- On Hiren's go in the chat: `master` pushed `c26b0bc..e399065` (47 commits). Coolify deploy 161 finished 08:24 Amsterdam; container healthy; migrations ran (`aside`, `crew_levels`, `week_focuses`); fonts in the image; the new Telegram poller took its lock at 08:26:57 after the old container stopped. feetness-app `main` pushed `1dbb8d3..f224777`. Before: both repos level with GitHub, 686 tests on SQLite and Postgres, a read-only dump kept in `storage/app/audit/2026-12-01/`. Rollback: redeploy `c26b0bc` in Coolify (the migrations only add).
+- Still his separate go: `php artisan channel:telegram:setup` once for the menu; the three row repairs. The first real messages on the new code are the test.
+
 ### 2026-12-04 (later) — battles
 - `App\Goals\Battle` (build step 15): a dated goal calls on the members it needs (event run and hold, distance run, lift its own member by its words, carry hinge and hold, body weight run and squat), days left, build or taper, preparedness per member. Once the date has passed: a test is won or not by the number in the goal's words against the best result of its last week; an event says how each member arrived (HP on the day). `/goals` sends `BattlePicture` (closed in the last week and ahead); the chronicle names each verdict. Log dates compared with `whereDate` (SQLite keeps a time on date columns, so a result on the day was missed).
 - 686 tests on SQLite and Postgres; the card checked by eye on made-up goals (none in production). The game sprint's code and picture items are done; left: his push, the row repairs, a first-week coach:review. The Theme strategy (step 10) is not needed for his choice of words.
