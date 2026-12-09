@@ -285,6 +285,9 @@ Weekend cut (minimum to log from the phone, laptop running, no deploy): M0, M1, 
 
 <!-- Newest first. One entry per working session. Terse, factual, honest. Append only. -->
 
+### 2026-12-09 — first week after the push, audited
+- Both repos pulled (level with GitHub); production `7c97024`, healthy 5 days. Report `storage/app/audit/audit-2026-12-09.md` (gitignored): 14 replies, 3 right, 10 partly, 1 wrong. 34 calls, Mistral EU only, none failed, 32.6 cents in 5.5 days. The yesterday line, lift-book loads, the question rule and the logs held; `coach:review` on the new code fails nothing real. Misses: a request for stretches got a gym session ("suggest" forces Plan), "back felt sore" was not recorded, the morning coach lines were identical five days running, unlogged plans came back almost unchanged, the back question repeated in other words, "at 100" leaked into chat. The game commands were not used. Fix list in ClickUp.
+
 ### 2026-12-04 — pushed and live
 - On Hiren's go in the chat: `master` pushed `c26b0bc..e399065` (47 commits). Coolify deploy 161 finished 08:24 Amsterdam; container healthy; migrations ran (`aside`, `crew_levels`, `week_focuses`); fonts in the image; the new Telegram poller took its lock at 08:26:57 after the old container stopped. feetness-app `main` pushed `1dbb8d3..f224777`. Before: both repos level with GitHub, 686 tests on SQLite and Postgres, a read-only dump kept in `storage/app/audit/2026-12-01/`. Rollback: redeploy `c26b0bc` in Coolify (the migrations only add).
 - Still his separate go: `php artisan channel:telegram:setup` once for the menu; the three row repairs. The first real messages on the new code are the test.
