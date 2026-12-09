@@ -22,5 +22,8 @@ Schedule::command('ai:usage --since=7d --by=job')->weeklyOn(1, '05:00')->appendO
 // (users.daily_coaching_hour in config coach.daily.timezone).
 Schedule::command('coach:daily')->hourly()->withoutOverlapping();
 
+// Sunday evening: the week's chronicle as a picture, with the ask for next week's focus.
+Schedule::command('coach:chronicle')->weeklyOn(0, (string) config('coach.chronicle.at'))->withoutOverlapping();
+
 // App tokens expire after 30 days (config/sanctum.php); clear the dead rows.
 Schedule::command('sanctum:prune-expired --hours=24')->daily();

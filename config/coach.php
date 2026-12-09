@@ -10,10 +10,11 @@ return [
     | the same size however long someone has been logging.
     */
     'context' => [
-        'recent_logs' => (int) env('COACH_RECENT_LOGS', 12),
+        // Raised 9 Dec on Hiren's ok to spend about 25 percent more: 12 to 15 logs, 6 to 8 exchanges.
+        'recent_logs' => (int) env('COACH_RECENT_LOGS', 15),
         'message_chars' => 300,
         'limitation_updates' => 5,
-        'turns' => 6,
+        'turns' => 8,
         'turn_hours' => 72,
         'turn_chars' => 600,
         // An intention with a day ("tomorrow bench 85") reaches the coach on that day when said within this many days.
@@ -24,6 +25,12 @@ return [
     ],
 
     // Output budget per answer depth (App\Coach\AnswerDepth).
+    // The Sunday chronicle, sent by itself to everyone who gets the morning message, with the ask for next week's focus.
+    'chronicle' => [
+        'sunday_enabled' => (bool) env('CHRONICLE_SUNDAY_ENABLED', true),
+        'at' => env('CHRONICLE_SUNDAY_AT', '19:00'),
+    ],
+
     'max_tokens' => [
         'quick' => (int) env('COACH_TOKENS_QUICK', 800),
         'plan' => (int) env('COACH_TOKENS_PLAN', 1500),
