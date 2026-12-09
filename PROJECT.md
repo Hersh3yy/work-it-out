@@ -287,6 +287,7 @@ Weekend cut (minimum to log from the phone, laptop running, no deploy): M0, M1, 
 
 ### 2026-12-09 (later) — conversation fixes from the audit
 - Why "suggest" gave a workout: `AnswerDepth::for` is a word list, "suggest" means Plan, and the Plan instruction forced a session. The classifier now also returns the kind of answer asked for (session, routine, numbers, explain, quick, none); new depths `Routine` and `Numbers`; the word list is the fallback. `PainSaid` sends pain inside a question through the injury reader. `HuddleLines` writes the three morning coach lines in plain code and the brief shows them; `MorningSparesRecoveringParts` takes recovering parts out of the morning session; the brief names an undone last session. `QuestionLine`, `BodyWords`, `HealedAreas`, `AsksSomethingNew`: no question twice on one body part, none on a healed one. `PlainWordsInChat` words readiness numbers. Yoga trains core; `CorePower` counts core-pattern holds only. Context 15 logs and 8 exchanges (Hiren: about 25 percent more). `coach:chronicle` Sundays 19:00 with the /focus ask.
+- Pushed on his go: `ca5b2e5`, Coolify deploy 163 finished 22:41, poller live, `coach:chronicle` scheduled Sundays 19:00 (first on 13 Dec).
 - Replayed on his data through Mistral EU: the stretches question got stretches and put the soreness on file; the classifier picked routine, numbers and quick right; the morning got code coach lines and, the day after training everything, a walk. 727 tests on SQLite and Postgres. Not pushed.
 
 ### 2026-12-09 — first week after the push, audited
