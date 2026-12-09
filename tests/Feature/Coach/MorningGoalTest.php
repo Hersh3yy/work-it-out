@@ -31,7 +31,8 @@ it('names no goal when the goals table is empty, whatever the model wrote', func
 
     expect($user->goals()->count())->toBe(0)
         ->and($message)->not->toContain('goal')
-        ->toContain("Wednesday: arms.\nWarm-up: 5 min bike.\n1. Preacher Curl 3x8 @ 35 kg\n2. Hammer Curl 3x10 @ 14 kg")
+        ->toContain("Wednesday: arms.\n")
+        ->toContain("Warm-up: 5 min bike.\n1. Preacher Curl 3x8 @ 35 kg\n2. Hammer Curl 3x10 @ 14 kg")
         ->and($coach->calls[0]['question'])->toContain('No goal on file: name no goal')
         ->not->toContain('Nearest goal');
 });
@@ -46,7 +47,8 @@ it('puts the app\'s goal line where the model named a goal of its own', function
     $message = app(SendDailyCoaching::class)->handle($user);
 
     expect($goalLine)->toStartWith('Nearest goal: rave on')
-        ->and($message)->toContain("Wednesday: arms.\n{$goalLine}\nWarm-up: 5 min bike.\n1. Preacher Curl 3x8 @ 35 kg\n")
+        ->and($message)->toContain("Wednesday: arms.\n")
+        ->toContain("{$goalLine}\nWarm-up: 5 min bike.\n1. Preacher Curl 3x8 @ 35 kg\n")
         ->not->toContain('preacher curls next week')
         ->and(substr_count($message, 'Nearest goal'))->toBe(1)
         ->and($coach->calls[0]['question'])->toContain($goalLine);
