@@ -20,7 +20,7 @@ final readonly class CorePower implements PowerMeasure
     public function measure(TrainingHistory $history): ?PowerReading
     {
         $core = $history->training(Quality::Core, (int) config('fitness.power.core_window_days'));
-        $hold = (int) $core->reject($this->isCarry(...))->max('duration_seconds');
+        $hold = (int) $core->reject($this->isCarry(...))->filter($this->isAHold(...))->max('duration_seconds');
         $carry = (float) $core->filter($this->isCarry(...))->max('weight_kg');
 
         if ($hold === 0 && $carry <= 0.0) {
@@ -34,6 +34,12 @@ final readonly class CorePower implements PowerMeasure
             'longest_hold_seconds' => $hold > 0 ? $hold : null,
             'heaviest_carry_kg' => $carry > 0 ? $carry : null,
         ]);
+    }
+
+    /** A plank or another core hold: an hour of yoga trains the core too, but it is not a one-hour plank. */
+    private function isAHold(ExerciseEntry $entry): bool
+    {
+        return ExerciseCatalogue::hasPattern($entry->exercise_name, MovementPattern::Core);
     }
 
     private function isCarry(ExerciseEntry $entry): bool

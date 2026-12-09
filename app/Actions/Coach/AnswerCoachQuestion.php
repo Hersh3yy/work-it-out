@@ -7,6 +7,7 @@ namespace App\Actions\Coach;
 use App\Coach\AnswerDepth;
 use App\Coach\CoachBudget;
 use App\Coach\Rules\AsksSomethingNew;
+use App\Coach\Rules\PlainWordsInChat;
 use App\Enums\CoachTurnKind;
 use App\Exceptions\AiUnavailable;
 use App\Limitations\HealedAreas;
@@ -42,7 +43,7 @@ final readonly class AnswerCoachQuestion
             return "That's this month's AI budget used. Logging still works as usual; the coach is back on the 1st.";
         }
 
-        $answer = $this->coach->handle($user, $question, $asked ?? AnswerDepth::for($question), CoachTurnKind::Asked, new AsksSomethingNew($user->coachTurns()->first()?->ask(), HealedAreas::for($user)))->answer;
+        $answer = $this->coach->handle($user, $question, $asked ?? AnswerDepth::for($question), CoachTurnKind::Asked, new AsksSomethingNew($user->coachTurns()->first()?->ask(), HealedAreas::for($user)), new PlainWordsInChat)->answer;
         RateLimiter::hit(self::todaysQuestions($user), 86400);
 
         return $answer;

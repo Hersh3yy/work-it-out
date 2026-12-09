@@ -7,6 +7,7 @@ namespace App\Actions\Coach;
 use App\Coach\AnswerDepth;
 use App\Coach\CoachBudget;
 use App\Coach\Rules\CommentIsTwoLinesAndOneAsk;
+use App\Coach\Rules\PlainWordsInChat;
 use App\Enums\CoachTurnKind;
 use App\Exceptions\AiUnavailable;
 use App\Interpretation\Aside;
@@ -49,7 +50,7 @@ final readonly class CommentOnLog
         $shape = new CommentIsTwoLinesAndOneAsk($lastAsk, askingAllowed: ! $receiptAsks, healed: HealedAreas::for($user));
 
         try {
-            $comment = $this->coach->handle($user, $this->brief($said, $receipt, $log, $lastAsk, $receiptAsks), AnswerDepth::Quick, CoachTurnKind::Comment, $shape)->answer;
+            $comment = $this->coach->handle($user, $this->brief($said, $receipt, $log, $lastAsk, $receiptAsks), AnswerDepth::Quick, CoachTurnKind::Comment, $shape, new PlainWordsInChat)->answer;
         } catch (AiUnavailable) {
             return null;
         }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Coach\Rules\AsksSomethingNew;
 use App\Coach\Rules\CommentIsTwoLinesAndOneAsk;
+use App\Coach\Rules\PlainWordsInChat;
 use App\Coach\Rules\QuestionLine;
 use App\Limitations\BodyWords;
 
@@ -32,4 +33,9 @@ it('keeps a comment from asking about the back twice in other words', function (
     $shape = new CommentIsTwoLinesAndOneAsk('Good stretch for the core. How did the lower back feel during the session?');
 
     expect($shape->apply("Feeling stronger is a good sign\nHow was the lower back during yoga"))->toBe('Feeling stronger is a good sign');
+});
+
+it('words readiness numbers in the chat', function (): void {
+    expect(new PlainWordsInChat()->apply('Shoulders and upper back are still at 40 after yesterday. The lower back is at 100.'))
+        ->toBe('Shoulders and upper back are still recovering after yesterday. The lower back is fresh.');
 });

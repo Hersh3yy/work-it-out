@@ -64,3 +64,10 @@ it('tires the hinge the day after a squat through the shared hip and lower back'
         ->and(crewMember($crew, 'push')['hp'])->toBe(100)
         ->and(crewMember($crew, 'squat')['last_trained_on'])->toBe('2026-11-30');
 });
+
+it('does not count an hour of yoga as a one-hour hold', function (): void {
+    $user = User::factory()->create(['current_weight_kg' => 100]);
+    loggedAt($user, CarbonImmutable::parse('2026-12-05'), [['exercise_name' => 'Vinyasa Yoga', 'duration_seconds' => 3600], ['exercise_name' => 'Plank', 'duration_seconds' => 40]]);
+
+    expect(crewMember(Crew::for($user), 'hold')['best']['longest_hold_seconds'])->toBe(40);
+});
