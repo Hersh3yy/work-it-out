@@ -46,3 +46,13 @@ it('tells the model what the last undone morning session was', function (): void
 
     expect($coach->calls[0]['question'])->toContain('Your last morning session was not done: Cable Row, Preacher Curl. Do not send it again');
 });
+
+it('shows the model the coach lines so the session agrees with them', function (): void {
+    $user = huddleUser();
+    $coach = fakeCoach(new FakeCoachAdvisor("Thursday: pull.\n1. Cable Row 4x10 @ 54.5 kg"));
+
+    app(SendDailyCoaching::class)->handle($user);
+
+    expect($coach->calls[0]['question'])->toContain('the session must agree with them')
+        ->toContain('Lt. Surge: Push is fresh. Next: Bench Press 5x5 @ 82.5 kg.');
+});

@@ -75,18 +75,29 @@ final readonly class SendDailyCoaching
     {
         $qualities = QualitySheet::for($user);
         $goal = GoalFacts::for($user, $qualities->power)->nearestLine();
+        $coachLines = HuddleLines::for($user);
 
         return $this->coach->handle(
             $user,
-            $this->brief($qualities, BodyPartReadiness::for($user), $goal).self::notDone($user),
+            $this->brief($qualities, BodyPartReadiness::for($user), $goal).self::notDone($user).self::coachLines($coachLines),
             AnswerDepth::Plan,
             CoachTurnKind::Daily,
             new GoalComesFromTheGoalsTable($goal),
             new MorningOpensWithYesterday($this->yesterday->for($user)),
             new MorningEndsWithItsQuestion(MorningQuestion::for($user)),
-            new MorningHasItsCoachLines(HuddleLines::for($user)),
+            new MorningHasItsCoachLines($coachLines),
             new HuddleHasEachCoachOnce,
         )->answer;
+    }
+
+    /**
+     * The coach lines the app adds after the first line, so the session agrees with them.
+     *
+     * @param  list<string>  $lines
+     */
+    private static function coachLines(array $lines): string
+    {
+        return "\nThe app adds these coach lines after your first line; the session must agree with them (a part they call recovering gets no direct work):\n".implode("\n", $lines);
     }
 
     /** The last morning session when nothing of it was logged after, so today's is not the same again. */
