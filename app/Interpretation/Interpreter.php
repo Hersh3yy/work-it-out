@@ -31,6 +31,7 @@ use App\Interpretation\Rules\SameLiftInARowIsOneEntry;
 use App\Interpretation\Rules\WeightedLiftNeedsSetsAndReps;
 use App\Interpretation\Rules\WorkoutNeedsAnExercise;
 use App\Limitations\LimitationContext;
+use App\Limitations\PainSaid;
 use App\Limitations\RedFlags;
 use App\Models\User;
 use App\Services\Ai\AiCall;
@@ -98,7 +99,11 @@ final readonly class Interpreter
         }
 
         if ($classification->kind === MessageKind::CoachQuestion) {
-            return new Interpretation($classification, reply: self::COACH_LATER);
+            $facts = PainSaid::in($text) ? $this->limitationFacts($user, $text, $limitations) : null;
+
+            return $facts !== null && $facts['is_limitation']
+                ? new Interpretation($classification, limitation: $facts)
+                : new Interpretation($classification, reply: self::COACH_LATER);
         }
 
         if (! $classification->kind->isLoggable()) {
