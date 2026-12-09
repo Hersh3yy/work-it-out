@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Coach\Rules\QuestionLine;
 use App\Enums\CoachTurnKind;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -56,7 +57,7 @@ final class CoachTurn extends Model
     {
         $lastLine = trim((string) last(array_filter(preg_split('/\n+/', $this->answer) ?: [], static fn (string $line): bool => trim($line) !== '')));
 
-        return str_ends_with($lastLine, '?') ? $lastLine : null;
+        return QuestionLine::is($lastLine) ? $lastLine : null;
     }
 
     /** @param  Builder<self>  $query */

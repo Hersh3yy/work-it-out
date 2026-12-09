@@ -76,7 +76,7 @@ return [
 
     // Mobility and recovery
     ['name' => 'Stretching', 'aliases' => [], 'words' => ['stretch', 'stretches'], 'pattern' => 'mobility', 'qualities' => ['mobility', 'recovery'], 'loads' => []],
-    ['name' => 'Yoga', 'aliases' => [], 'words' => [], 'pattern' => 'mobility', 'qualities' => ['mobility', 'recovery'], 'loads' => []],
+    ['name' => 'Yoga', 'aliases' => [], 'words' => [], 'pattern' => 'mobility', 'qualities' => ['mobility', 'recovery', 'core'], 'loads' => []],
     ['name' => 'Mobility Work', 'aliases' => [], 'words' => ['mobility'], 'pattern' => 'mobility', 'qualities' => ['mobility'], 'loads' => []],
     ['name' => 'Foam Rolling', 'aliases' => [], 'words' => ['foam roll', 'foam roller'], 'pattern' => 'mobility', 'qualities' => ['recovery'], 'loads' => []],
 ];

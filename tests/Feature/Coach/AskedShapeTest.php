@@ -3,9 +3,11 @@
 declare(strict_types=1);
 
 use App\Ai\Agents\ClassifierAgent;
+use App\Ai\Agents\CoachAgent;
 use App\Ai\SdkMessageClassifier;
 use App\Channels\HandleInboundMessage;
 use App\Coach\AnswerDepth;
+use App\Coach\Voices\Guide;
 use App\Enums\MessageKind;
 use Laravel\Ai\Ai;
 use Tests\Fakes\FakeCoachAdvisor;
@@ -53,4 +55,19 @@ it('gives a routine no kilos and numbers no extra exercises', function (): void 
     expect(AnswerDepth::Routine->instruction())->toContain('no kg')
         ->and(AnswerDepth::Numbers->instruction())->toContain('Nothing else: no warm-up, no extra exercises')
         ->and(AnswerDepth::Plan->instruction())->toContain('What they asked for beats this shape');
+});
+
+it('asks nothing about a body part that healed', function (): void {
+    $user = linkedUser();
+    $user->limitations()->create(['body_area' => 'lower_back', 'note' => 'sore', 'started_on' => today()->subDays(30), 'resolved_at' => now()->subDays(8)]);
+    classifierSays(MessageKind::CoachQuestion)->asksFor(AnswerDepth::Quick);
+    fakeCoach(new FakeCoachAdvisor("Deadlift once a week works.\nHow is the lower back today?"));
+
+    $reply = app(HandleInboundMessage::class)->handle(telegramText('advice on getting back to deadlifting once a week'));
+
+    expect($reply)->toBe('Deadlift once a week works.');
+});
+
+it('tells the coach to keep game numbers out of the chat', function (): void {
+    expect(new CoachAgent(new Guide, '{}')->instructions())->toContain('never give readiness, HP, power or level numbers');
 });

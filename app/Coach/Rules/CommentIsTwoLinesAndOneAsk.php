@@ -6,7 +6,8 @@ namespace App\Coach\Rules;
 
 /**
  * A comment on a log is at most two lines with at most one question back,
- * never the question the coach's last message ended with, and no question
+ * never the question the coach's last message ended with (nor one on the
+ * same body part, nor one on a healed body part), and no question
  * at all when the receipt already asked one. Cut here in plain code, so a
  * long-winded model never costs the person a scroll at the gym.
  */
@@ -17,6 +18,8 @@ final readonly class CommentIsTwoLinesAndOneAsk implements AnswerRule
     public function __construct(
         private ?string $lastAsk = null,
         private bool $askingAllowed = true,
+        /** @var list<string> */
+        private array $healed = [],
     ) {}
 
     public function apply(string $answer): string
@@ -26,7 +29,7 @@ final readonly class CommentIsTwoLinesAndOneAsk implements AnswerRule
         $asked = false;
 
         foreach ($lines as $line) {
-            if (! str_ends_with($line, '?')) {
+            if (! QuestionLine::is($line)) {
                 $kept[] = $line;
 
                 continue;
@@ -51,7 +54,9 @@ final readonly class CommentIsTwoLinesAndOneAsk implements AnswerRule
 
     private function isTheLastAsk(string $line): bool
     {
-        return $this->lastAsk !== null && self::words($line) === self::words($this->lastAsk);
+        return ($this->lastAsk !== null && self::words($line) === self::words($this->lastAsk))
+            || QuestionLine::sameTopic($line, $this->lastAsk)
+            || QuestionLine::aboutHealed($line, $this->healed);
     }
 
     private static function words(string $line): string

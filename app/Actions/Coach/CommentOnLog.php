@@ -10,6 +10,7 @@ use App\Coach\Rules\CommentIsTwoLinesAndOneAsk;
 use App\Enums\CoachTurnKind;
 use App\Exceptions\AiUnavailable;
 use App\Interpretation\Aside;
+use App\Limitations\HealedAreas;
 use App\Models\ActivityLog;
 use App\Models\User;
 
@@ -45,7 +46,7 @@ final readonly class CommentOnLog
 
         $lastAsk = $user->coachTurns()->first()?->ask();
         $receiptAsks = str_contains($receipt, '?');
-        $shape = new CommentIsTwoLinesAndOneAsk($lastAsk, askingAllowed: ! $receiptAsks);
+        $shape = new CommentIsTwoLinesAndOneAsk($lastAsk, askingAllowed: ! $receiptAsks, healed: HealedAreas::for($user));
 
         try {
             $comment = $this->coach->handle($user, $this->brief($said, $receipt, $log, $lastAsk, $receiptAsks), AnswerDepth::Quick, CoachTurnKind::Comment, $shape)->answer;

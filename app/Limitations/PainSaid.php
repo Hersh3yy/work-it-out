@@ -14,10 +14,8 @@ final class PainSaid
 {
     private const string PAIN = '/\b(sore|soreness|hurts?|hurting|pain|painful|aches?|aching|stiff|tight|tweaked|strained|pulled|injured|niggle)\b/iu';
 
-    private const string BODY = '/\b(back|neck|shoulders?|elbows?|wrists?|chest|hips?|knees?|ankles?|feet|foot|hamstrings?|calf|calves|quads?|groin|glutes?|abs|ribs?|arms?|legs?)\b/iu';
-
     public static function in(string $text): bool
     {
-        return preg_match(self::PAIN, $text) === 1 && preg_match(self::BODY, $text) === 1;
+        return preg_match(self::PAIN, $text) === 1 && BodyWords::in($text) !== [];
     }
 }
