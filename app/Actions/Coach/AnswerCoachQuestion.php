@@ -28,7 +28,7 @@ final readonly class AnswerCoachQuestion
     /**
      * @throws AiUnavailable
      */
-    public function handle(User $user, string $question): string
+    public function handle(User $user, string $question, ?AnswerDepth $asked = null): string
     {
         $dailyLimit = (int) config('coach.daily_limit');
 
@@ -40,7 +40,7 @@ final readonly class AnswerCoachQuestion
             return "That's this month's AI budget used. Logging still works as usual; the coach is back on the 1st.";
         }
 
-        $answer = $this->coach->handle($user, $question, AnswerDepth::for($question), CoachTurnKind::Asked)->answer;
+        $answer = $this->coach->handle($user, $question, $asked ?? AnswerDepth::for($question), CoachTurnKind::Asked)->answer;
         RateLimiter::hit(self::todaysQuestions($user), 86400);
 
         return $answer;

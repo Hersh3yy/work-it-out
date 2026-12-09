@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace App\Interpretation;
 
+use App\Coach\AnswerDepth;
 use App\Enums\MessageKind;
 
 /**
- * The classify step's answer: the kind, how sure, and who decided.
+ * The classify step's answer: the kind, how sure, who decided, and (from
+ * the model) what kind of answer the message asks for, if any.
  */
 final readonly class Classification
 {
@@ -15,6 +17,7 @@ final readonly class Classification
         public MessageKind $kind,
         public float $confidence,
         public string $decidedBy,
+        public ?AnswerDepth $answer = null,
     ) {}
 
     /**

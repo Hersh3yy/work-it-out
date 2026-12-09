@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Fakes;
 
+use App\Coach\AnswerDepth;
 use App\Contracts\Ai\MessageClassifier;
 use App\Enums\MessageKind;
 use App\Interpretation\Classification;
@@ -24,9 +25,19 @@ final class FakeMessageClassifier implements MessageClassifier
         private MessageKind $modelSays = MessageKind::Workout,
     ) {}
 
+    private ?AnswerDepth $answer = null;
+
     public function says(MessageKind $kind): self
     {
         $this->modelSays = $kind;
+
+        return $this;
+    }
+
+    /** The kind of answer the model read from the message. */
+    public function asksFor(?AnswerDepth $answer): self
+    {
+        $this->answer = $answer;
 
         return $this;
     }
@@ -43,6 +54,6 @@ final class FakeMessageClassifier implements MessageClassifier
 
         $this->failIfAsked();
 
-        return new Classification($this->modelSays, 0.9, 'model');
+        return new Classification($this->modelSays, 0.9, 'model', $this->answer);
     }
 }

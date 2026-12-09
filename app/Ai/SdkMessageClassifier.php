@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Ai;
 
 use App\Ai\Agents\ClassifierAgent;
+use App\Coach\AnswerDepth;
 use App\Contracts\Ai\MessageClassifier;
 use App\Enums\MessageKind;
 use App\Exceptions\AiUnavailable;
@@ -45,6 +46,6 @@ final readonly class SdkMessageClassifier implements MessageClassifier
 
         $confidence = is_numeric($raw['confidence'] ?? null) ? (float) $raw['confidence'] : 0.0;
 
-        return new Classification($kind, max(0.0, min(1.0, $confidence)), 'model');
+        return new Classification($kind, max(0.0, min(1.0, $confidence)), 'model', AnswerDepth::askedFor((string) ($raw['answer'] ?? '')));
     }
 }

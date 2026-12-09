@@ -9,6 +9,7 @@ use App\Actions\Coach\CommentOnLog;
 use App\Actions\Goals\RecordGoal;
 use App\Actions\SmartLog\RecordSmartLog;
 use App\Channels\ReplyComposer;
+use App\Coach\AnswerDepth;
 use App\Coach\AsksTheCoach;
 use App\Enums\LogSource;
 use App\Exceptions\AiUnavailable;
@@ -54,11 +55,11 @@ final readonly class RespondToText
         $interpretation = $this->interpreter->interpret($user, $text);
 
         if ($interpretation->isLimitation()) {
-            return $this->thenTheCoach($user, $text, $this->limitations->reply($user, $text, $interpretation->limitation, $source), null);
+            return $this->thenTheCoach($user, $text, $this->limitations->reply($user, $text, $interpretation->limitation, $source), null, $interpretation->classification->answer);
         }
 
         if ($interpretation->isCoachQuestion() || ($interpretation->isNotUnderstood() && $this->coach->isTalkingWith($user))) {
-            return $this->coach->handle($user, $text);
+            return $this->coach->handle($user, $text, $interpretation->classification->answer);
         }
 
         if (! $interpretation->shouldRecord()) {
@@ -78,7 +79,7 @@ final readonly class RespondToText
             $lines[] = $this->checkIn->next($user);
         }
 
-        return $this->thenTheCoach($user, $text, implode("\n\n", array_filter($lines)), $result->log);
+        return $this->thenTheCoach($user, $text, implode("\n\n", array_filter($lines)), $result->log, $interpretation->classification->answer);
     }
 
     private function goalLine(User $user, Interpretation $interpretation, ActivityLog $log): ?string
@@ -100,7 +101,7 @@ final readonly class RespondToText
      * beside the sets), else a comment. A coach outage here must not throw:
      * the kept-message retry would replay the whole text and save it twice.
      */
-    private function thenTheCoach(User $user, string $text, string $reply, ?ActivityLog $log): string
+    private function thenTheCoach(User $user, string $text, string $reply, ?ActivityLog $log, ?AnswerDepth $asked = null): string
     {
         if (! AsksTheCoach::in($text) && $log?->asksTheCoach() !== true) {
             $comment = $this->comments->handle($user, $text, $reply, $log);
@@ -109,7 +110,7 @@ final readonly class RespondToText
         }
 
         try {
-            return $reply."\n\n".$this->coach->handle($user, $text);
+            return $reply."\n\n".$this->coach->handle($user, $text, $asked);
         } catch (AiUnavailable) {
             return $reply."\n\n".self::COACH_BUSY;
         }

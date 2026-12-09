@@ -28,6 +28,8 @@ return [
         'quick' => (int) env('COACH_TOKENS_QUICK', 800),
         'plan' => (int) env('COACH_TOKENS_PLAN', 1500),
         'explain' => (int) env('COACH_TOKENS_EXPLAIN', 2000),
+        'routine' => (int) env('COACH_TOKENS_ROUTINE', 800),
+        'numbers' => (int) env('COACH_TOKENS_NUMBERS', 400),
     ],
 
     // After a coach answer, a message the interpreter cannot place counts as a
