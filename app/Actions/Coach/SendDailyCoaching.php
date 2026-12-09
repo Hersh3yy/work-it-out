@@ -16,7 +16,9 @@ use App\Coach\Rules\HuddleHasEachCoachOnce;
 use App\Coach\Rules\MorningEndsWithItsQuestion;
 use App\Coach\Rules\MorningHasItsCoachLines;
 use App\Coach\Rules\MorningOpensWithYesterday;
+use App\Coach\Rules\MorningSparesRecoveringParts;
 use App\Coach\YesterdayLine;
+use App\Enums\BodyArea;
 use App\Enums\CoachTurnKind;
 use App\Exceptions\AiUnavailable;
 use App\Exceptions\ChatUnavailable;
@@ -39,6 +41,8 @@ final readonly class SendDailyCoaching
     private const string BRIEF = 'Morning message for %s, %s. Nobody asked; you write first. Say what today is for, given their plan (training days a week), what they trained in the last 7 days, the goal the app names below and their limitation: either one session they can walk in with, or a rest or walk instruction with its reason. A session has a warm-up line, then numbered exercises with sets x reps and a load in kg: a lift they did before moves one small step up (2.5 kg, or two reps) when its last sets were all completed, a new lift gets a starting load from a lift on record, and a lift they said they want back gets its next step and the sign that unlocks the step after. Up to 10 short lines: the day and what it is for, then the session. The app adds a line from each of the three coaches after your first line; write no coach lines yourself. Start with the day, not with a greeting or their name. The app opens the message with a line saying what was logged yesterday: do not say yourself whether yesterday was logged, planned or skipped. A session of yours whose logged_afterwards is no or partly is never sent again unchanged: change it. Ask no question: the app adds the closing question itself. Name the qualities today is for and the nearest goal from the lines the app adds below; their numbers are computed, quote them, never change them.';
 
     private const string NO_GOAL = 'No goal on file: name no goal, not even one from the profile notes.';
+
+    private const int RESTING_BELOW = 70;
 
     public const string COULD_NOT_WRITE = "The coach couldn't write your morning message today: the AI was busy. Ask me anything whenever you like and I'll answer.";
 
@@ -83,6 +87,7 @@ final readonly class SendDailyCoaching
             AnswerDepth::Plan,
             CoachTurnKind::Daily,
             new GoalComesFromTheGoalsTable($goal),
+            new MorningSparesRecoveringParts(self::resting($user)),
             new MorningOpensWithYesterday($this->yesterday->for($user)),
             new MorningEndsWithItsQuestion(MorningQuestion::for($user)),
             new MorningHasItsCoachLines($coachLines),
@@ -98,6 +103,14 @@ final readonly class SendDailyCoaching
     private static function coachLines(array $lines): string
     {
         return "\nThe app adds these coach lines after your first line; the session must agree with them (a part they call recovering gets no direct work):\n".implode("\n", $lines);
+    }
+
+    /** @return list<BodyArea> the body parts still recovering hard (below 70), which today's session leaves alone */
+    private static function resting(User $user): array
+    {
+        $parts = BodyPartReadiness::for($user);
+
+        return array_values(array_filter(BodyArea::cases(), static fn (BodyArea $area): bool => $area !== BodyArea::Other && $parts->of($area) < self::RESTING_BELOW));
     }
 
     /** The last morning session when nothing of it was logged after, so today's is not the same again. */

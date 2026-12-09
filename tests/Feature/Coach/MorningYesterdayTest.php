@@ -15,7 +15,7 @@ use Tests\Fakes\FakeCoachAdvisor;
  * logged session while the readiness line said "trained" that day.
  */
 
-const CLAIMS_YESTERDAY_WAS_NOT_LOGGED = "Yesterday's plan was not logged, so we change it.\nTuesday: pull, lighter.\nWarm-up: 5 min row.\n1. Dumbbell Row 3x8 @ 30 kg (yesterday you squatted)";
+const CLAIMS_YESTERDAY_WAS_NOT_LOGGED = "Yesterday's plan was not logged, so we change it.\nTuesday: pull, lighter.\nWarm-up: 5 min row.\n1. Lat Pulldown 3x8 @ 55 kg (yesterday you squatted)";
 
 it('opens with the squat logged yesterday and never sends the claim that it was not logged', function (): void {
     $this->travelTo(now()->next('Tuesday')->setTime(8, 0));
@@ -28,7 +28,7 @@ it('opens with the squat logged yesterday and never sends the claim that it was 
 
     expect($message)->toStartWith("Yesterday: Squat 5x5 @ 80 kg.\nTuesday: pull, lighter.")
         ->not->toContain('not logged')
-        ->toContain('1. Dumbbell Row 3x8 @ 30 kg (yesterday you squatted)')
+        ->toContain('1. Lat Pulldown 3x8 @ 55 kg (yesterday you squatted)')
         ->and($channel->sent[0]['text'])->toBe($message)
         ->and($coach->calls[0]['question'])->toContain('do not say yourself whether yesterday was logged, planned or skipped');
 });

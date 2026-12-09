@@ -32,7 +32,7 @@ it('introduces the guide as the app itself, not one of the coaches', function ()
 it('replaces the coach lines the model wrote with the ones written from the numbers', function (): void {
     $this->travelTo(now()->setTimezone('Europe/Amsterdam')->next('Tuesday')->setTime(8, 0));
     $user = activeLinkedUser();
-    fakeCoach(new FakeCoachAdvisor("Tuesday: push day.\nLt. Surge: Yesterday was not logged. Push is fresh at 60, so we press.\nShen: Endurance is at 100, a short incline walk.\nLatika: The back is at 60, keep the floor work gentle.\nWarm-up: band pull-apart 2x15.\n1. Bench Press 5x5 @ 80 kg"));
+    fakeCoach(new FakeCoachAdvisor("Tuesday: push day.\nLt. Surge: Yesterday was not logged. Push is fresh at 60, so we press.\nShen: Endurance is at 100, a short incline walk.\nLatika: The back is at 60, keep the floor work gentle.\nWarm-up: band pull-apart 2x15.\n1. Leg Extension 3x12 @ 40 kg"));
     fakeChannel();
 
     $message = app(SendDailyCoaching::class)->handle($user);
@@ -43,7 +43,7 @@ it('replaces the coach lines the model wrote with the ones written from the numb
         ->and(substr_count($message, 'Lt. Surge: '))->toBe(1)
         ->and(substr_count($message, 'Shen: '))->toBe(1)
         ->and(substr_count($message, 'Latika: '))->toBe(1)
-        ->and($message)->toContain("Warm-up: band pull-apart 2x15.\n1. Bench Press 5x5 @ 80 kg");
+        ->and($message)->toContain("Warm-up: band pull-apart 2x15.\n1. Leg Extension 3x12 @ 40 kg");
 });
 
 it('logs a huddle that missed or doubled a coach, and sends it unchanged', function (): void {
