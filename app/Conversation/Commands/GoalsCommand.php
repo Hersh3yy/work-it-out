@@ -9,6 +9,7 @@ use App\Fitness\QualityPower;
 use App\Goals\Battle;
 use App\Goals\GoalReadiness;
 use App\Goals\GoalReply;
+use App\Goals\WeekTarget;
 use App\Models\Goal;
 use App\Models\User;
 use App\Visuals\BattlePicture;
@@ -36,15 +37,16 @@ final readonly class GoalsCommand implements ChatCommand
     public function reply(User $user, string $argument = ''): string
     {
         $goals = $user->goals()->ahead()->get();
-        $this->picture->handle($user, BattlePicture::of($this->battles($user)), 'Your battles');
+        $week = WeekTarget::for($user);
+        $this->picture->handle($user, BattlePicture::of($this->battles($user), $week), 'Your battles');
 
         if ($goals->isEmpty()) {
-            return GoalReply::NONE;
+            return $week->verdict()."\n".GoalReply::NONE;
         }
 
         $power = QualityPower::for($user);
 
-        return $goals->map(static fn (Goal $goal): string => GoalReply::line(
+        return $week->verdict()."\n".$goals->map(static fn (Goal $goal): string => GoalReply::line(
             $goal,
             $goal->daysLeft() === null ? null : GoalReadiness::for($goal, $power, $goal->daysLeft()),
         ))->implode("\n");

@@ -6,6 +6,7 @@ namespace App\Profile;
 
 use App\Fitness\Crew;
 use App\Goals\Battle;
+use App\Goals\WeekTarget;
 use App\Models\ActivityLog;
 use App\Models\ExerciseEntry;
 use App\Models\ExerciseSet;
@@ -49,8 +50,8 @@ final readonly class WeekChronicle
             days: self::days($monday, $logs),
             records: self::records($user, $monday, $logs),
             levels: self::levels($user, $monday),
-            battles: $user->goals()->whereDate('target_on', '>=', $monday->toDateString())->whereDate('target_on', '<=', $sunday->toDateString())->get()
-                ->map(static fn (Goal $goal): string => Battle::of($goal)->verdict ?? ucfirst($goal->name).' on '.$goal->target_on?->format('D j M').', still to come.')->values()->all(),
+            battles: [WeekTarget::for($user, $monday)->verdict(), ...$user->goals()->whereDate('target_on', '>=', $monday->toDateString())->whereDate('target_on', '<=', $sunday->toDateString())->get()
+                ->map(static fn (Goal $goal): string => Battle::of($goal)->verdict ?? ucfirst($goal->name).' on '.$goal->target_on?->format('D j M').', still to come.')->values()->all()],
         );
     }
 

@@ -19,7 +19,7 @@ function liftedOn(User $user, CarbonImmutable $day, array $exercises): void
 
 function chronicleWeek(): User
 {
-    $user = User::factory()->create(['current_weight_kg' => 100]);
+    $user = User::factory()->create(['current_weight_kg' => 100, 'training_days_per_week' => 3]);
     $monday = CarbonImmutable::parse('2026-11-30');
     liftedOn($user, $monday->subDays(10), [lift('Squat', 70.0, 5, 5), lift('Bench Press', 80.0, 5, 5)]);
     liftedOn($user, $monday, [lift('Squat', 80.0, 5, 5)]);
@@ -36,14 +36,14 @@ it('tells the week: the days trained, the lifts that beat their best, the levels
         ->and(array_column($week->days, 'trained'))->toBe([['Squat'], [], [], ['Bench Press', 'Dumbbell Row'], [], [], []])
         ->and($week->records)->toBe([['lift' => 'Squat', 'kg' => 80.0, 'before' => 70.0]])
         ->and($week->levels)->toBe([['member' => 'Squat', 'from' => 6, 'to' => 7]])
-        ->and($week->battles)->toBe([]);
+        ->and($week->battles)->toBe(['This week: 2 of 3 training days, 1 day left.']);
 });
 
 it('names a battle whose date fell in the week', function (): void {
     $user = chronicleWeek();
     $user->goals()->create(['kind' => 'event', 'name' => 'Rave', 'description' => 'dance all night', 'target_on' => '2026-12-05']);
 
-    expect(WeekChronicle::for($user)->battles)->toBe(['Rave: you arrived with Run fresh (HP 100), Hold a little tired (HP 70).']);
+    expect(WeekChronicle::for($user)->battles)->toContain('Rave: you arrived with Run fresh (HP 100), Hold a little tired (HP 70).');
 });
 
 it('sends the chronicle as a picture and answers with one line', function (): void {
