@@ -52,6 +52,17 @@ return [
         ],
     ],
 
+    // Body-part scores (App\Fitness\MuscleScores): hard sets a muscle group gets in a week.
+    'muscles' => [
+        // Schoenfeld, Ogborn and Krieger 2017 (J Sports Sci 35:1073), dose-response meta-analysis: 10 or more weekly sets per muscle group for growth.
+        'weekly_sets' => 10,
+        // Pelland et al. 2024 (SportRxiv, meta-regression of weekly volume): counting a set 1 for the muscles it mainly works and 0.5 for helpers fit best. To verify against the published version.
+        'main_set' => 1.0,
+        'helper_set' => 0.5,
+        'window_days' => 7,
+        // Convention (Feetness, 10 Dec): legs are the mean of their set share and their cardio share against fitness.power.cardio_minutes_guideline (WHO 2020).
+    ],
+
     // A level-up card after a log that raised a crew member (App\Jobs\AnnouncePromotions).
     'promotions_enabled' => (bool) env('CREW_PROMOTIONS_ENABLED', true),
 

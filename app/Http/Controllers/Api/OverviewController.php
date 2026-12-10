@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Actions\Limitations\ResolveLimitation;
 use App\Fitness\Crew;
+use App\Fitness\MuscleScores;
 use App\Fitness\WeekFocusChoice;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ActivityLogResource;
@@ -34,11 +35,12 @@ final class OverviewController extends Controller
 
         return response()->json([
             'user' => new UserResource($user),
-            'facts' => array_diff_key($facts, array_flip(['qualities', 'goals', 'body_parts'])),
+            'facts' => array_diff_key($facts, array_flip(['qualities', 'goals', 'body_parts', 'muscle_groups'])),
             'qualities' => $facts['qualities'],
             'goals' => $facts['goals'],
             'body_parts' => $facts['body_parts'],
             'crew' => Crew::for($user),
+            'muscle_groups' => MuscleScores::for($user),
             'week_focus' => ($focus = WeekFocusChoice::thisWeek($user)) === null ? null : WeekFocusChoice::words($focus),
             'week_volume' => WeekVolume::for($user),
             'notes' => [
