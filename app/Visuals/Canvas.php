@@ -91,6 +91,22 @@ final class Canvas
         imagefilledrectangle($this->image, $x, $y, $x + $width, $y + 1, $this->colour($colour));
     }
 
+    public function outline(int $x, int $y, int $width, int $height, string $colour, int $thickness = 4): void
+    {
+        imagesetthickness($this->image, $thickness);
+        imagerectangle($this->image, $x, $y, $x + $width, $y + $height, $this->colour($colour));
+        imagesetthickness($this->image, 1);
+    }
+
+    /** A colour between two, t from 0 (the first) to 1 (the second). */
+    public static function mix(string $from, string $to, float $t): string
+    {
+        $t = max(0.0, min(1.0, $t));
+        $channel = static fn (int $i): int => (int) round(hexdec(substr($from, $i, 2)) + (hexdec(substr($to, $i, 2)) - hexdec(substr($from, $i, 2))) * $t);
+
+        return sprintf('#%02X%02X%02X', $channel(1), $channel(3), $channel(5));
+    }
+
     public function png(): string
     {
         ob_start();
