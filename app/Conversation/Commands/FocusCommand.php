@@ -28,14 +28,21 @@ final readonly class FocusCommand implements ChatCommand
         $energy = WeekFocusChoice::energyFor($argument);
 
         if ($energy === null) {
-            $current = WeekFocusChoice::thisWeek($user);
+            $week = WeekFocusChoice::weekPickedNow();
+            $current = WeekFocusChoice::forWeek($user, $week)?->energy;
 
-            return ($current === null ? '' : 'This week leans on '.WeekFocusChoice::words($current).'. ').self::ASK;
+            return ($current === null ? '' : self::weekWords($week).' leans on '.WeekFocusChoice::words($current).'. ').self::ASK;
         }
 
         $focus = WeekFocusChoice::choose($user, $energy);
-        $week = CarbonImmutable::parse($focus->week_of)->isSameDay(CarbonImmutable::today()->startOfWeek()) ? 'This week' : 'The week of '.$focus->week_of->format('j M');
+        $week = self::weekWords(CarbonImmutable::parse($focus->week_of));
 
         return sprintf('%s leans on %s: %s plans it with you. Change it any time this week with /focus.', $week, WeekFocusChoice::words($energy), $energy->coach()->label());
+    }
+
+    /** "This week", or on a Sunday "The week of 14 Dec", the week a pick made now counts for. */
+    private static function weekWords(CarbonImmutable $monday): string
+    {
+        return $monday->isSameDay(CarbonImmutable::today()->startOfWeek()) ? 'This week' : 'The week of '.$monday->format('j M');
     }
 }

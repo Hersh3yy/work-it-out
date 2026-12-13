@@ -34,6 +34,7 @@ it('picks this week on a weekday, the coming week on a Sunday, and changes on a 
 });
 
 it('answers an unknown word with the choice and what this week leans on', function (): void {
+    $this->travelTo(CarbonImmutable::parse('2026-12-09 10:00'));
     $user = User::factory()->create();
     app(FocusCommand::class)->reply($user, 'lifting');
 
@@ -41,6 +42,7 @@ it('answers an unknown word with the choice and what this week leans on', functi
 });
 
 it('tells the coach what the week leans on, and how to plan it', function (): void {
+    $this->travelTo(CarbonImmutable::parse('2026-12-09 10:00'));
     $user = User::factory()->create();
     expect(CoachContext::for($user)->toArray()['this_week_leans_on'])->toBeNull();
 
@@ -59,4 +61,12 @@ it('asks for the coming week in the Sunday chronicle until it is picked', functi
     app(FocusCommand::class)->reply($user, 'lifting');
 
     expect(app(ChronicleCommand::class)->reply($user))->not->toContain('/focus');
+});
+
+it('on a Sunday, speaks of the coming week', function (): void {
+    $this->travelTo(CarbonImmutable::parse('2026-12-13 19:30'));
+    $user = User::factory()->create();
+    app(FocusCommand::class)->reply($user, 'lifting');
+
+    expect(app(FocusCommand::class)->reply($user))->toBe('The week of 14 Dec leans on lifting. '.FocusCommand::ASK);
 });
