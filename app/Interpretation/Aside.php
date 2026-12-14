@@ -16,6 +16,9 @@ final readonly class Aside
 {
     private const int MAX_PER_LOG = 6;
 
+    /** An intention dated further back than this was dated in the wrong year. */
+    private const int PAST_PLAN_DAYS = 30;
+
     private const int MAX_CHARS = 200;
 
     public function __construct(
@@ -92,7 +95,18 @@ final readonly class Aside
             $kind,
             mb_substr($said, 0, self::MAX_CHARS),
             $exercise === '' ? null : mb_substr($exercise, 0, 100),
-            preg_match('/^\d{4}-\d{2}-\d{2}$/', $day) ? CarbonImmutable::createFromFormat('!Y-m-d', $day) ?: null : null,
+            self::day($kind, $day),
         );
+    }
+
+    /**
+     * A plan is for a day ahead: "4th Jan" said in December that the reader
+     * dated in the year now ending is next year's (13 Dec: "Sun 4 Jan" 2026).
+     */
+    private static function day(AsideKind $kind, string $day): ?CarbonImmutable
+    {
+        $date = preg_match('/^\d{4}-\d{2}-\d{2}$/', $day) ? CarbonImmutable::createFromFormat('!Y-m-d', $day) ?: null : null;
+
+        return $date !== null && $kind === AsideKind::Intention && $date->lt(today()->subDays(self::PAST_PLAN_DAYS)) ? $date->addYear() : $date;
     }
 }
