@@ -6,6 +6,7 @@ namespace App\Channels;
 
 use App\Actions\SmartLog\SmartLogResult;
 use App\Enums\LogType;
+use App\Fitness\Measures\EstimatedMax;
 use App\Models\ExerciseEntry;
 use App\Services\Exercises\ExerciseLine;
 
@@ -35,6 +36,7 @@ final readonly class ReplyComposer
 
         if ($log->log_type === LogType::Workout) {
             $lines[] = ExerciseLine::trained($result->entries);
+            $lines = [...$lines, ...self::newBests($result->entries)];
         }
 
         foreach ($log->questions ?? [] as $question) {
@@ -57,5 +59,22 @@ final readonly class ReplyComposer
     public function entries(iterable $entries): string
     {
         return implode(', ', $this->lines->forAll($entries));
+    }
+
+    /**
+     * A lift whose estimated max beats every earlier log of it (never the
+     * first log of a lift: that is a start, not a best).
+     *
+     * @param  list<ExerciseEntry>  $entries
+     * @return list<string>
+     */
+    private static function newBests(array $entries): array
+    {
+        return array_values(array_filter(array_map(static function (ExerciseEntry $entry): ?string {
+            $now = EstimatedMax::ofEntry($entry);
+            $before = $now === null ? null : EstimatedMax::bestBefore($entry);
+
+            return $before === null || $now <= $before ? null : sprintf('New best: %s, estimated max about %s kg (was %s).', $entry->exercise_name, ExerciseLine::number($now), ExerciseLine::number($before));
+        }, $entries)));
     }
 }

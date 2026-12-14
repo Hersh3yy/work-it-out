@@ -20,6 +20,7 @@ use App\Conversation\Commands\DailyCommand;
 use App\Conversation\Commands\FocusCommand;
 use App\Conversation\Commands\GoalsCommand;
 use App\Conversation\Commands\HelpCommand;
+use App\Conversation\Commands\LiftCommand;
 use App\Conversation\Commands\LoginCommand;
 use App\Conversation\Commands\ProfileCommand;
 use App\Conversation\Commands\UndoCommand;
@@ -64,6 +65,7 @@ return [
         WeekCommand::class,
         CrewCommand::class,
         BodyCommand::class,
+        LiftCommand::class,
         ChronicleCommand::class,
         FocusCommand::class,
         LoginCommand::class,

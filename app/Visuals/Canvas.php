@@ -91,6 +91,14 @@ final class Canvas
         imagefilledrectangle($this->image, $x, $y, $x + $width, $y + 1, $this->colour($colour));
     }
 
+    /** A straight stroke between two points, for a curve drawn point to point. */
+    public function segment(int $fromX, int $fromY, int $toX, int $toY, string $colour, int $thickness = 4): void
+    {
+        imagesetthickness($this->image, $thickness);
+        imageline($this->image, $fromX, $fromY, $toX, $toY, $this->colour($colour));
+        imagesetthickness($this->image, 1);
+    }
+
     public function outline(int $x, int $y, int $width, int $height, string $colour, int $thickness = 4): void
     {
         imagesetthickness($this->image, $thickness);
