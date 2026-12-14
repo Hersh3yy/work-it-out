@@ -38,6 +38,12 @@ return [
 
     // Output budget per answer depth (App\Coach\AnswerDepth).
     // The Sunday chronicle, sent by itself to everyone who gets the morning message, with the ask for next week's focus.
+    // The /body picture every other day, asked or not (Hiren, 14 Dec); 0 turns it off.
+    'body' => [
+        'every_days' => (int) env('COACH_BODY_EVERY_DAYS', 2),
+        'at' => env('COACH_BODY_AT', '18:00'),
+    ],
+
     'chronicle' => [
         'sunday_enabled' => (bool) env('CHRONICLE_SUNDAY_ENABLED', true),
         'at' => env('CHRONICLE_SUNDAY_AT', '19:00'),

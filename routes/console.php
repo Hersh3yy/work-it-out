@@ -25,5 +25,8 @@ Schedule::command('coach:daily')->hourly()->withoutOverlapping();
 // Sunday evening: the week's chronicle as a picture, with the ask for next week's focus.
 Schedule::command('coach:chronicle')->weeklyOn(0, (string) config('coach.chronicle.at'))->withoutOverlapping();
 
+// Every other day: the /body picture, asked or not.
+Schedule::command('coach:body')->dailyAt((string) config('coach.body.at'))->withoutOverlapping();
+
 // App tokens expire after 30 days (config/sanctum.php); clear the dead rows.
 Schedule::command('sanctum:prune-expired --hours=24')->daily();
