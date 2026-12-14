@@ -285,6 +285,11 @@ Weekend cut (minimum to log from the phone, laptop running, no deploy): M0, M1, 
 
 <!-- Newest first. One entry per working session. Terse, factual, honest. Append only. -->
 
+### 2026-12-14 (afternoon) — gamify round 2: sport battles and /lift
+- Hiren: remake the gamify ticket with RM; snowboarding tonight is a battle. ClickUp 123kjkdtt5p (round 1, 123kjkdrf3y, closed).
+- Sport battles (pushed c002e95 on his word, live 14:41): `GoalKind::Sport`, `App\Goals\SportCrew` (snowboarding calls on squat, hinge, hold), tonight/later today/this evening read as today, the talking coach offers a sport day as a battle (also from a question, no log needed) and readies its members; a yes answers with the crew's HP. Checked on Mistral EU: legs rested, battle offered, set on yes.
+- `/lift squat`: `EstimatedMax` (Epley per entry, per day, before), `LiftLevel` (next level kg from crew_levels and the standard), `LiftPicture`; the receipt says a new estimated best. On his data: squat about 93 kg now (105 in October), level 9 at 118 kg; bench 93.3, push level 9 at 94.5. Not done: estimated bests in the Sunday chronicle, RM tests.
+
 ### 2026-12-14 — the talking coach
 - Audit of 10 to 14 Dec (gitignored `storage/app/audit/audit-2026-12-14.md`): plan requests got the morning session again, ignored a sport the next day and days off, and intentions were saved as goals. Hiren: rethink, a coach that talks and reads how much the person wants suggested. His history: about 55 plain logs, 14 asks that bring his own outline, 8 open asks, 7 questions; morning plans not trained.
 - Built `App\Conversation\TalkingReply` behind `coach.talking.enabled` (on): the interpreter still saves logs and limitations, then one `TalkingCoachAgent` call (structured output) over the context with the chat so far picks a `SuggestLevel` and replies; `BarelyIsAFewLines`, `KeepsTheirExercises`, `PlanHasItsSkeleton` check it. Goals are offered and saved on a yes. Nothing new is stored: the chat is rebuilt from logs and coach turns. An intention dated in the past year rolls to next year.

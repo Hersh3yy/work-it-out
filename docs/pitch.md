@@ -47,6 +47,8 @@ Live for one person (Hiren) since 18 October 2026, on Mistral Medium (EU) since 
 | Body-part scores from science: hard sets per muscle group in the last 7 days against the 10 a week research links to growth, helper muscles counting half, legs also counting cardio minutes against the WHO's 150; /body shows them on a front and back figure, and the coach leans a free plan toward a fresh, low group | live since 13 December |
 | The weekly battle: training days this week against his own target, on top of /goals and in the Sunday chronicle, which now arrives by itself on Sunday evening | live since 13 December |
 | The talking coach: one reply per message that reads the chat so far (a sport tomorrow, days off, a pace that felt too fast) and decides how much to suggest: a line after a log, his own outline kept and filled, a full session only when he leaves it to the coach; goals are offered and saved on a yes | built 14 December, replayed on 17 of his real messages |
+| Sport battles: "snowboarding tonight" is a battle the coach offers, calling on the crew members the sport needs (squat, hinge and hold for snowboarding), readied before and kept fresh on the day | live since 14 December |
+| /lift squat: his estimated one-rep max per session as a curve, the kg the next level takes, and a "new best" line on the receipt when a log beats every earlier one | built 14 December |
 | The world on top: names, art, the roster and battle screens | designed, waits for the creative session |
 
 Measured: 628 automated tests on master, none of which call a model; about 4.5 seconds for a log with the coach's comment, about 2.3 for a question, on the EU model; about 2 cents per log with its comment, about $2.30 a month per person at two logs, two questions and a morning message a day.
@@ -70,6 +72,7 @@ Measured in production, 24 November to 1 December: 14 replies, 5 right, 7 partly
 
 | Date | What changed in the pitch |
 |---|---|
+| 2026-12-14 | Gamify round 2: sport days are battles for the crew, and his estimated max shows as a curve with the next level marked. |
 | 2026-12-14 | The talking coach: after a week of plans that ignored what he said, one coach that reads the conversation and suggests barely, partly or fully. |
 | 2026-12-13 | Pushed: body-part scores, the weekly battle and /body; the first Sunday chronicle went out on its own. |
 | 2026-12-09 | Pushed: the first-week fixes (answers shaped by what he asks for, soreness heard, plain words in chat, the morning spares recovering parts). |
