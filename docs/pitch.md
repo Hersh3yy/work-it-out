@@ -44,6 +44,9 @@ Live for one person (Hiren) since 18 October 2026, on Mistral Medium (EU) since 
 | /week in Telegram: a picture of this week's sessions and kilograms and how ready each of the six qualities is today, drawn on the server with no AI and no outside service | live since 4 December |
 | A lift book computed in code: every lift's last sets and its next step (2.5 kg when every set was done), which the coach copies instead of inventing loads; plans with a load from nowhere fell from 5 of 12 to 2 | live since 4 December |
 | Recommendations he can trust, fixed at the source: the morning message opens with what was logged yesterday, computed in code; its closing question is chosen in code (body weight, the limitation, never yesterday's again); a goal only from the goals table; a warm-up set and the work sets of one lift stay one entry; "5m 3sec 0.57km" reads right and no pace is asked; a restated entry corrects it; a cable load per side stays per side; a second body area in one message gets its own limitation | live since 4 December |
+| Body-part scores from science: hard sets per muscle group in the last 7 days against the 10 a week research links to growth, helper muscles counting half, legs also counting cardio minutes against the WHO's 150; /body shows them on a front and back figure, and the coach leans a free plan toward a fresh, low group | live since 13 December |
+| The weekly battle: training days this week against his own target, on top of /goals and in the Sunday chronicle, which now arrives by itself on Sunday evening | live since 13 December |
+| The talking coach: one reply per message that reads the chat so far (a sport tomorrow, days off, a pace that felt too fast) and decides how much to suggest: a line after a log, his own outline kept and filled, a full session only when he leaves it to the coach; goals are offered and saved on a yes | built 14 December, replayed on 17 of his real messages |
 | The world on top: names, art, the roster and battle screens | designed, waits for the creative session |
 
 Measured: 628 automated tests on master, none of which call a model; about 4.5 seconds for a log with the coach's comment, about 2.3 for a question, on the EU model; about 2 cents per log with its comment, about $2.30 a month per person at two logs, two questions and a morning message a day.
@@ -67,6 +70,9 @@ Measured in production, 24 November to 1 December: 14 replies, 5 right, 7 partly
 
 | Date | What changed in the pitch |
 |---|---|
+| 2026-12-14 | The talking coach: after a week of plans that ignored what he said, one coach that reads the conversation and suggests barely, partly or fully. |
+| 2026-12-13 | Pushed: body-part scores, the weekly battle and /body; the first Sunday chronicle went out on its own. |
+| 2026-12-09 | Pushed: the first-week fixes (answers shaped by what he asks for, soreness heard, plain words in chat, the morning spares recovering parts). |
 | 2026-12-04 | Pushed: everything since 17 November is live (deploy 161). |
 | 2026-12-04 | Battles with verdicts; the game sprint's building is done, the push is next. |
 | 2026-12-04 | The weekly talent point: he picks what the week leans on and the coach follows it. |
