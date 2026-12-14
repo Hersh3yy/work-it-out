@@ -7,6 +7,7 @@ use App\Conversation\Answers\AlreadyInTheLogAnswer;
 use App\Conversation\Answers\EntryCorrectionAnswer;
 use App\Conversation\Answers\ExerciseQuestionAnswer;
 use App\Conversation\Answers\GoalDateAnswer;
+use App\Conversation\Answers\GoalOfferAnswer;
 use App\Conversation\Answers\KeptMessageStatusAnswer;
 use App\Conversation\Answers\LimitationChoiceAnswer;
 use App\Conversation\Answers\ProfileQuestionAnswer;
@@ -81,6 +82,7 @@ return [
         LimitationChoiceAnswer::class,
         RedFlagScreenAnswer::class,
         GoalDateAnswer::class,
+        GoalOfferAnswer::class,
         ProfileQuestionAnswer::class,
         KeptMessageStatusAnswer::class,
     ],

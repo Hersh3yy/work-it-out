@@ -9,6 +9,18 @@ return [
     | whole context goes into every coach call, so it has to stay cheap and
     | the same size however long someone has been logging.
     */
+    /*
+    | The talking coach (App\Conversation\TalkingReply, 14 Dec): one reply per
+    | message that decides how much to suggest, over the chat of the last
+    | hours. Off, the earlier pipeline answers (RespondToText).
+    */
+    'talking' => [
+        'enabled' => (bool) env('COACH_TALKING', true),
+        'messages' => 20,
+        'hours' => 72,
+        'max_tokens' => 1500,
+    ],
+
     'context' => [
         // Raised 9 Dec on Hiren's ok to spend about 25 percent more: 12 to 15 logs, 6 to 8 exchanges.
         'recent_logs' => (int) env('COACH_RECENT_LOGS', 15),

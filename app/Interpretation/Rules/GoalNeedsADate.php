@@ -6,7 +6,8 @@ namespace App\Interpretation\Rules;
 
 /**
  * A goal without a day cannot be planned toward: the goal is saved and the
- * day asked for, never guessed (2026-10-06: ask while unclear).
+ * day asked for, never guessed (2026-10-06: ask while unclear). The talking
+ * coach asks about goals itself, so with it on this asks nothing.
  */
 final class GoalNeedsADate implements InterpretationRule
 {
@@ -18,7 +19,7 @@ final class GoalNeedsADate implements InterpretationRule
     {
         $goal = $parsed['goal'] ?? null;
 
-        if (! is_array($goal) || $goal['target_on'] !== null) {
+        if (! is_array($goal) || $goal['target_on'] !== null || config('coach.talking.enabled')) {
             return RuleResult::continue($parsed);
         }
 

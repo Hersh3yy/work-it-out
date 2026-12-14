@@ -23,6 +23,10 @@ use Illuminate\Support\Facades\RateLimiter;
  */
 final readonly class AnswerCoachQuestion
 {
+    public const string DAILY_LIMIT_USED = "That's today's %d coach questions used. Logging still works as usual; ask me again tomorrow.";
+
+    public const string BUDGET_USED = "That's this month's AI budget used. Logging still works as usual; the coach is back on the 1st.";
+
     public function __construct(
         private TakeCoachTurn $coach,
         private CoachBudget $budget,
@@ -36,11 +40,11 @@ final readonly class AnswerCoachQuestion
         $dailyLimit = (int) config('coach.daily_limit');
 
         if (RateLimiter::tooManyAttempts(self::todaysQuestions($user), $dailyLimit)) {
-            return "That's today's {$dailyLimit} coach questions used. Logging still works as usual; ask me again tomorrow.";
+            return sprintf(self::DAILY_LIMIT_USED, $dailyLimit);
         }
 
         if ($this->budget->exhaustedFor($user)) {
-            return "That's this month's AI budget used. Logging still works as usual; the coach is back on the 1st.";
+            return self::BUDGET_USED;
         }
 
         $answer = $this->coach->handle($user, $question, $asked ?? AnswerDepth::for($question), CoachTurnKind::Asked, new AsksSomethingNew($user->coachTurns()->first()?->ask(), HealedAreas::for($user)), new PlainWordsInChat)->answer;
@@ -55,7 +59,7 @@ final readonly class AnswerCoachQuestion
         return $user->coachTurns()->where('created_at', '>=', now()->subMinutes((int) config('coach.follow_up_minutes')))->exists();
     }
 
-    private static function todaysQuestions(User $user): string
+    public static function todaysQuestions(User $user): string
     {
         return 'coach-questions:'.$user->id.':'.today()->toDateString();
     }

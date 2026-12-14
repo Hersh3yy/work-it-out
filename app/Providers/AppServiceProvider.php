@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Ai\SdkCoachAdvisor;
+use App\Ai\SdkCoachChat;
 use App\Ai\SdkLimitationParser;
 use App\Ai\SdkMessageClassifier;
 use App\Ai\SdkProfileBuilder;
@@ -14,6 +15,7 @@ use App\Ai\SystemOneMessageClassifier;
 use App\Channels\Telegram\TelegramChannel;
 use App\Channels\Telegram\TelegramClient;
 use App\Contracts\Ai\CoachAdvisor;
+use App\Contracts\Ai\CoachChat;
 use App\Contracts\Ai\LimitationParser;
 use App\Contracts\Ai\MessageClassifier;
 use App\Contracts\Ai\ProfileBuilder;
@@ -46,6 +48,7 @@ class AppServiceProvider extends ServiceProvider
         });
         $this->app->bind(LimitationParser::class, SdkLimitationParser::class);
         $this->app->bind(CoachAdvisor::class, SdkCoachAdvisor::class);
+        $this->app->bind(CoachChat::class, SdkCoachChat::class);
         $this->app->bind(PersonalRecords::class, PersonalRecordService::class);
 
         $this->app->bind(TelegramClient::class, fn (): TelegramClient => new TelegramClient((string) config('services.telegram.bot_token')));

@@ -47,6 +47,12 @@ final class CoachTurn extends Model
         return $this->kind === CoachTurnKind::Daily;
     }
 
+    /** Its question is what they sent, not a brief the app wrote. */
+    public function isTheirMessage(): bool
+    {
+        return $this->kind === CoachTurnKind::Asked || $this->kind === CoachTurnKind::Talk;
+    }
+
     public function isComment(): bool
     {
         return $this->kind === CoachTurnKind::Comment;
@@ -64,7 +70,7 @@ final class CoachTurn extends Model
     #[Scope]
     protected function asked(Builder $query): void
     {
-        $query->where('kind', CoachTurnKind::Asked);
+        $query->whereIn('kind', [CoachTurnKind::Asked, CoachTurnKind::Talk]);
     }
 
     /** @param  Builder<self>  $query */

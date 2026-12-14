@@ -61,6 +61,7 @@
         <env name="LAYA_API_KEY" value="" force="true"/>
         <env name="TELEGRAM_BOT_TOKEN" value="" force="true"/>
         <env name="AI_FALLBACKS" value="" force="true"/>
+        <env name="COACH_TALKING" value="false" force="true"/>
         <server name="GEMINI_API_KEY" value="" force="true"/>
         <server name="OPENAI_API_KEY" value="" force="true"/>
         <server name="ANTHROPIC_API_KEY" value="" force="true"/>

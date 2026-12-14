@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests;
 
 use App\Contracts\Ai\CoachAdvisor;
+use App\Contracts\Ai\CoachChat;
 use App\Contracts\Ai\LimitationParser;
 use App\Contracts\Ai\MessageClassifier;
 use App\Contracts\Ai\ProfileBuilder;
@@ -12,6 +13,7 @@ use App\Contracts\Ai\SmartLogParser;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Support\Facades\Http;
 use Tests\Fakes\FakeCoachAdvisor;
+use Tests\Fakes\FakeCoachChat;
 use Tests\Fakes\FakeLimitationParser;
 use Tests\Fakes\FakeMessageClassifier;
 use Tests\Fakes\FakeProfileBuilder;
@@ -44,6 +46,7 @@ abstract class TestCase extends BaseTestCase
         $this->app->instance(SmartLogParser::class, FakeSmartLogParser::workout());
         $this->app->instance(LimitationParser::class, new FakeLimitationParser);
         $this->app->instance(CoachAdvisor::class, new FakeCoachAdvisor);
+        $this->app->instance(CoachChat::class, new FakeCoachChat);
         $this->app->instance(ProfileBuilder::class, new FakeProfileBuilder);
     }
 }

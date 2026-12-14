@@ -29,7 +29,8 @@ use App\Profile\ProfileCheckIn;
  * coach answers the same message after it. A message that logs and asks
  * nothing gets the coach's comment after the receipt. Used by the chat front desk and,
  * when the AI was down, by the job that retries a kept message, so both
- * take exactly the same path.
+ * take exactly the same path. With the talking coach on, TalkingReply
+ * answers instead.
  */
 final readonly class RespondToText
 {
@@ -45,6 +46,7 @@ final readonly class RespondToText
         private AnswerCoachQuestion $coach,
         private CommentOnLog $comments,
         private RecordGoal $goals,
+        private TalkingReply $talking,
     ) {}
 
     /**
@@ -52,6 +54,10 @@ final readonly class RespondToText
      */
     public function reply(User $user, string $text, LogSource $source): string
     {
+        if (config('coach.talking.enabled')) {
+            return $this->talking->reply($user, $text, $source);
+        }
+
         $interpretation = $this->interpreter->interpret($user, $text);
 
         if ($interpretation->isLimitation()) {

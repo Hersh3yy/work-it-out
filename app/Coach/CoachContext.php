@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Coach;
 
+use App\Coach\Talk\ChatSoFar;
+use App\Coach\Talk\TheirHabits;
 use App\Fitness\Quality;
 use App\Fitness\WeekFocusChoice;
 use App\Interpretation\Aside;
@@ -114,6 +116,18 @@ final readonly class CoachContext
             'coach' => $energy->coach()->label(),
             'qualities' => array_map(static fn (Quality $quality): string => $quality->value, $energy->qualities()),
         ];
+    }
+
+    /**
+     * For the talking coach: the conversation so far and their habits stand
+     * in for the last exchanges.
+     */
+    public static function forTalking(User $user): self
+    {
+        $data = self::for($user)->data;
+        unset($data['recent_exchanges']);
+
+        return new self([...$data, 'their_habits' => TheirHabits::for($user), 'conversation' => ChatSoFar::for($user)]);
     }
 
     /**
@@ -252,7 +266,7 @@ final readonly class CoachContext
      */
     private static function loggedAfterwards(CoachTurn $turn, Collection $logs): ?string
     {
-        if ($turn->depth !== AnswerDepth::Plan->value) {
+        if ($turn->depth !== AnswerDepth::Plan->value && SuggestLevel::tryFrom((string) $turn->depth)?->isAPlan() !== true) {
             return null;
         }
 
