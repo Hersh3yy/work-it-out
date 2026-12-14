@@ -19,7 +19,8 @@ use Illuminate\Support\Collection;
  * it demands, how prepared each is, the time left and its phase; once the
  * date has passed, the verdict. A test (a lift, a distance) is won when a
  * logged result in its last week reached the number in the goal's words;
- * an event is how ready each member arrived. Plain code, no model.
+ * an event or a sport day is how ready each member arrived (SportCrew says
+ * which members a sport calls on). Plain code, no model.
  */
 final readonly class Battle
 {
@@ -69,6 +70,7 @@ final readonly class Battle
             GoalKind::Carry => [Member::Hinge, Member::Hold],
             GoalKind::Bodyweight => [Member::Run, Member::Squat],
             GoalKind::Lift => [self::liftMember($goal)],
+            GoalKind::Sport => SportCrew::for($goal->name),
         };
     }
 

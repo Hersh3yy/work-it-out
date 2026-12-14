@@ -12,6 +12,10 @@ use App\Enums\CoachTurnKind;
 use App\Enums\LogSource;
 use App\Enums\MessageKind;
 use App\Exceptions\AiUnavailable;
+use App\Fitness\Member;
+use App\Goals\Battle;
+use App\Goals\GoalKind;
+use App\Goals\GoalReader;
 use App\Interpretation\Aside;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Log;
@@ -170,3 +174,46 @@ it('dates a plan for 4 January said in December in the coming year', function ()
     expect($asides[0]->day?->toDateString())->toBe('2027-01-04')
         ->and($asides[1]->day?->toDateString())->toBe('2026-01-04');
 });
+
+it('offers snowboarding tonight as a same-day battle and sets it on a yes, with the crew it calls on', function (): void {
+    $user = linkedUser();
+    classifierSays(MessageKind::CoachQuestion);
+    talkingCoach(new FakeCoachChat("Snowboarding tonight, so the legs rest.\n1. Pull-up 4x6", SuggestLevel::Fully, offerGoal: true));
+
+    $reply = app(HandleInboundMessage::class)->handle(telegramText('snowboarding tonight, prep me, 40 min'));
+
+    expect($reply)->toEndWith('Make snowboarding today a battle? Reply yes.')
+        ->and($user->goals()->count())->toBe(0);
+
+    $set = app(HandleInboundMessage::class)->handle(telegramText('yes'));
+
+    $goal = $user->goals()->sole();
+    expect($goal->kind)->toBe(GoalKind::Sport)
+        ->and($goal->target_on?->toDateString())->toBe('2026-12-13')
+        ->and($goal->activity_log_id)->toBeNull()
+        ->and($set)->toBe('Battle set: snowboarding on Sun 13 Dec, today. Your crew going in: Squat (HP 100), Hinge (HP 100), Hold (HP 100). /goals shows it.')
+        ->and(Battle::demanded($goal))->toBe([Member::Squat, Member::Hinge, Member::Hold]);
+});
+
+it('tells the coach which members a battle calls on', function (): void {
+    $user = linkedUser();
+    $user->goals()->create(['kind' => GoalKind::Sport, 'name' => 'padel', 'description' => 'padel saturday', 'target_on' => '2026-12-19']);
+    classifierSays(MessageKind::CoachQuestion);
+    $coach = talkingCoach(new FakeCoachChat('Push and run stay fresh for Saturday.', SuggestLevel::Answer));
+
+    app(HandleInboundMessage::class)->handle(telegramText('what should I train this week?'));
+
+    expect($coach->calls[0]['context']['facts']['goals'][0]['calls_on'])->toBe(['Push', 'Run', 'Hold']);
+});
+
+it('reads a sport day before a lift word, and tonight as today', function (string $text, string $kind, ?string $day): void {
+    $goal = GoalReader::read($text);
+
+    expect($goal?->kind->value)->toBe($kind)
+        ->and($goal?->targetOn?->toDateString())->toBe($day);
+})->with([
+    ['snowboarding tonight, light squats today', 'sport', '2026-12-13'],
+    ['padel on saturday', 'sport', '2026-12-19'],
+    ['I want to squat 100 by march', 'lift', '2027-03-01'],
+    ['ski trip in 2 weeks', 'event', '2026-12-27'],
+]);

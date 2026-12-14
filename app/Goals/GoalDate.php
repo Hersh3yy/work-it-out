@@ -19,6 +19,9 @@ final class GoalDate
 
     private const array NUMBERS = ['a' => 1, 'an' => 1, 'one' => 1, 'two' => 2, 'three' => 3, 'four' => 4, 'five' => 5, 'six' => 6, 'seven' => 7, 'eight' => 8, 'nine' => 9, 'ten' => 10, 'eleven' => 11, 'twelve' => 12];
 
+    /** A same-day battle: "snowboarding tonight". A bare "today" is left out: "today I did squats" is a log. */
+    private const string LATER_TODAY = '/\b(tonight|later today|this (afternoon|evening))\b/';
+
     private const array WEEKDAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
 
     public static function in(string $text): ?CarbonImmutable
@@ -31,7 +34,8 @@ final class GoalDate
             ?? self::fromNow($text, $today)
             ?? self::weekday($text, $today)
             ?? self::startOfMonth($text, $today)
-            ?? (preg_match('/\btomorrow\b/', $text) === 1 ? $today->addDay() : null);
+            ?? (preg_match('/\btomorrow\b/', $text) === 1 ? $today->addDay() : null)
+            ?? (preg_match(self::LATER_TODAY, $text) === 1 ? $today : null);
     }
 
     private static function isoDate(string $text): ?CarbonImmutable

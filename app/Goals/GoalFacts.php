@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Goals;
 
+use App\Fitness\Member;
 use App\Fitness\QualityPower;
 use App\Models\Goal;
 use App\Models\User;
@@ -38,7 +39,7 @@ final readonly class GoalFacts
     }
 
     /**
-     * @return list<array{name: string, kind: string, in_their_words: string, date: string|null, readiness: array{phase: string, days_left: int, qualities: array<string, string>}|null}>
+     * @return list<array{name: string, kind: string, in_their_words: string, date: string|null, readiness: array{phase: string, days_left: int, qualities: array<string, string>}|null, calls_on: list<string>}>
      */
     public function toArray(): array
     {
@@ -48,6 +49,7 @@ final readonly class GoalFacts
             'in_their_words' => $row['goal']->description,
             'date' => $row['goal']->target_on?->toDateString(),
             'readiness' => $row['readiness']?->toArray(),
+            'calls_on' => array_map(static fn (Member $member): string => $member->label(), Battle::demanded($row['goal'])),
         ], $this->goals);
     }
 }

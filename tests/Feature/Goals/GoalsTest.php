@@ -38,7 +38,7 @@ it('stores "rave on 13 December" as an event goal demanding endurance, recovery 
         ->and($goal->name)->toBe('rave')
         ->and($goal->target_on?->toDateString())->toBe('2026-12-13')
         ->and($goal->kind->demands())->toBe([Quality::Endurance, Quality::Recovery, Quality::Mobility])
-        ->and($reply)->toContain('Goal saved: rave on Sun 13 Dec, 28 days to go.');
+        ->and($reply)->toContain('Battle set: rave on Sun 13 Dec, 28 days to go. Your crew going in: Run (HP 100), Hold (HP 100).');
     Event::assertDispatched(GoalRecorded::class);
 });
 
@@ -60,7 +60,7 @@ it('asks for the date when a goal has none, and takes the answer', function (): 
 
     expect($asked)->toContain('When is it?')
         ->and($user->goals()->sole()->target_on?->toDateString())->toBe('2026-12-13')
-        ->and($answered)->toBe('Goal saved: rave on Sun 13 Dec, 28 days to go.')
+        ->and($answered)->toBe('Battle set: rave on Sun 13 Dec, 28 days to go. Your crew going in: Run (HP 100), Hold (HP 100). /goals shows it.')
         ->and($user->activityLogs()->sole()->questions)->toBeNull();
 });
 

@@ -71,7 +71,7 @@ final readonly class TalkWithCoach
             RateLimiter::hit(AnswerCoachQuestion::todaysQuestions($user), 86400);
         }
 
-        $offer = $talk->offerGoal && $log !== null && $goalHeard?->targetOn !== null ? $this->offers->offer($user, $log, $goalHeard) : null;
+        $offer = $talk->offerGoal && $goalHeard?->targetOn !== null ? $this->offers->offer($user, $log, $goalHeard) : null;
         $words = implode("\n\n", array_filter([$reply, $offer]));
 
         return $words === '' ? null : $words;

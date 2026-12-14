@@ -10,6 +10,7 @@ use App\Channels\ReplyComposer;
 use App\Coach\AsksTheCoach;
 use App\Enums\LogSource;
 use App\Exceptions\AiUnavailable;
+use App\Goals\GoalReader;
 use App\Goals\GoalReading;
 use App\Interpretation\Interpreter;
 use App\Limitations\LimitationCheck;
@@ -47,7 +48,7 @@ final readonly class TalkingReply
         }
 
         if ($interpretation->isCoachQuestion() || ($interpretation->isNotUnderstood() && $this->coach->isTalkingWith($user))) {
-            return (string) $this->coach->handle($user, $text);
+            return (string) $this->coach->handle($user, $text, goalHeard: GoalReader::read($text));
         }
 
         if (! $interpretation->shouldRecord()) {

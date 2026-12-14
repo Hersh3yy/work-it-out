@@ -15,6 +15,7 @@ use App\Fitness\Quality;
 enum GoalKind: string
 {
     case Event = 'event';
+    case Sport = 'sport';
     case Distance = 'distance';
     case Carry = 'carry';
     case Lift = 'lift';
@@ -28,11 +29,12 @@ enum GoalKind: string
     public function words(): array
     {
         return match ($this) {
-            self::Event => ['rave', 'festival', 'party', 'wedding', 'concert', 'gig', 'trip', 'holiday', 'vacation', 'hike', 'ski', 'dance', 'event'],
+            self::Event => ['rave', 'festival', 'party', 'wedding', 'concert', 'gig', 'trip', 'holiday', 'vacation', 'hike', 'dance', 'event'],
             self::Distance => ['half marathon', 'marathon', 'triathlon', '5k', '10k', 'race', 'km', 'mile'],
             self::Carry => ['fridge', 'couch', 'sofa', 'furniture', 'boxes', 'move house', 'moving', 'carry'],
             self::Lift => ['deadlift', 'squat', 'bench', 'overhead press', 'pull-up', 'pullup', 'chin-up', 'clean'],
             self::Bodyweight => ['body weight', 'bodyweight', 'weigh', 'lose'],
+            self::Sport => ['snowboarding', 'skiing', 'surfing', 'climbing', 'bouldering', 'swimming', ...SportCrew::words()],
         };
     }
 
@@ -47,6 +49,7 @@ enum GoalKind: string
             self::Carry => [Quality::Strength, Quality::Core],
             self::Lift => [Quality::Strength, Quality::Core],
             self::Bodyweight => [Quality::Endurance, Quality::Strength],
+            self::Sport => [Quality::Strength, Quality::Endurance, Quality::Core],
         };
     }
 

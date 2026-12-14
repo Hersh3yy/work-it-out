@@ -56,6 +56,7 @@ it('puts goals in the facts with the time left and how ready each demanded quali
         'in_their_words' => 'rave on 13 December',
         'date' => '2026-12-13',
         'readiness' => ['phase' => 'build', 'days_left' => 28, 'qualities' => ['endurance' => 'not_measured', 'recovery' => 'ready', 'mobility' => 'not_measured']],
+        'calls_on' => ['Run', 'Hold'],
     ]]);
 });
 
