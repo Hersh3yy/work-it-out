@@ -17,7 +17,8 @@ final readonly class HelpCommand implements ChatCommand
         ."/me shows your profile, /goals your goals, /login opens the app.\n\n"
         ."Ask me anything about your training: \"30 min, 3 things, go\", \"foam roller for my back?\"\n\n"
         ."Tell me about an injury (\"hurt my back, going slow for 2 weeks\") and how it is going (\"back is better today\"); /better when it has healed.\n\n"
-        .'Every morning at 8 the coach texts you what today is for; /daily 7 moves it, /daily off stops it.';
+        ."Every morning at 8 the coach texts you what today is for; /daily 7 moves it, /daily off stops it.\n\n"
+        .'/commands lists every command.';
 
     public function names(): array
     {

@@ -15,6 +15,7 @@ use App\Conversation\Answers\RedFlagScreenAnswer;
 use App\Conversation\Commands\BetterCommand;
 use App\Conversation\Commands\BodyCommand;
 use App\Conversation\Commands\ChronicleCommand;
+use App\Conversation\Commands\CommandsCommand;
 use App\Conversation\Commands\CrewCommand;
 use App\Conversation\Commands\DailyCommand;
 use App\Conversation\Commands\FocusCommand;
@@ -59,6 +60,7 @@ return [
     */
     'commands' => [
         HelpCommand::class,
+        CommandsCommand::class,
         UndoCommand::class,
         ProfileCommand::class,
         GoalsCommand::class,
